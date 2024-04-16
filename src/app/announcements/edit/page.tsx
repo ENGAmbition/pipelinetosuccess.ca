@@ -1,5 +1,7 @@
 import { JSX } from "react";
 
+const { data: session, status: sessionStatus } = useSession();
+
 export default function Page(): JSX.Element {
   return (
     <>
