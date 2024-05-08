@@ -1,12 +1,32 @@
 # pipelinetosuccess.ca
+Welcome to the website for Pipeline to Success!
 
-pipelinetosuccess.ca
+## Contributors
+A massive thanks to all of the Engineering Ambition team member for contributing to the project this semester!
+
+### Lead
+- Tristan Simpson @realTristan
+
+### Design Team
+- Mobeen Qasim @QasMob
+- Arpit @magnifiques
+- Mahibah Imran @mahiibah
+
+### Software Team 
+- Duaa Imran @duaaimran
+- Arpit @magnifiques
+- Faiz Mustansar @faizm10
+- Sriharish Eswarathas @harishe182
+- Kaelem Van Raay @Kaelem-Van-Raay
+- Mahibah Imran @mahiibah
+- Maya Saltzman @mayasaltzman
+- Moulik @Moulik-Budhiraja
 
 ## Design
+This is the Figma design by @QasMob @magnifiques and @mahiibah
 https://www.figma.com/file/eau6aU9mmStKtNRYPOCm6a/Pipeline-Project?type=design&node-id=1%3A9&mode=design&t=G3LMlQuTWZqVXcR5-1
 
 ## GitHub Workflow
-
 When making changes to the library, you should create a new branch for your changes.
 
 ### Making Changes
