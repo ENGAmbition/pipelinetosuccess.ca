@@ -10,7 +10,21 @@ const config = {
     "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        "brand-neutral": {
+          50: "#F3F7F8",
+          200: "#C3D8DE",
+          400: "#6996A7",
+          600: "#446776",
+          700: "#3A5360",
+          950: "#131A1E",
+        },
+      },
+      fontFamily: {
+        poppins: ["Poppins", "sans-serif"],
+      },
+    },
   },
   darkMode: "class",
   plugins: [nextui()],

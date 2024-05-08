@@ -4,14 +4,13 @@ import { JSX, useState } from "react";
 import { SessionProvider, signOut, useSession } from "next-auth/react";
 import { hasAdminPermissions } from "@/lib/utils/permissions";
 import { Button, Input, NextUIProvider, Spinner } from "@nextui-org/react";
-import AnnouncementCard from "@/components/AnnouncementCard";
-import { Announcement } from "@prisma/client";
+import AnnouncementCard from "@/components/ui/AnnouncementCard/AnnouncementCard";
 import Link from "next/link";
-import { User } from "next-auth";
 import { trpc } from "@/lib/trpc/client";
 import Provider from "@/lib/trpc/Provider";
 import { Permission } from "@/types/permission";
 import { useRouter } from "next/navigation";
+import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 
 export default function Page(): JSX.Element {
   return (
@@ -95,11 +94,13 @@ function Components() {
        */}
       <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
         <div className="flex w-full flex-col items-start justify-start gap-12">
-          <div className="flex w-full flex-col items-start justify-start gap-1">
-            <h1 className="text-2xl font-bold">Dashboard</h1>
+          <div className="flex w-full flex-col items-center justify-center gap-1">
+            <PipelineLogoLong className="-m-7" />
 
-            <p className="w-full max-w-lg text-base">{session.user.email}</p>
-            <p className="w-full max-w-lg truncate text-xs text-gray-500">
+            <p className="w-full max-w-lg text-center text-base">
+              {session.user.email}
+            </p>
+            <p className="text-brand-neutral-400 w-full max-w-lg truncate text-center text-xs">
               {session.user.id}
             </p>
           </div>

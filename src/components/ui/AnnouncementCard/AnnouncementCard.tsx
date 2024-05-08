@@ -1,12 +1,9 @@
 "use client";
 
-import { trpc } from "@/lib/trpc/client";
-import { Status } from "@/types/status";
 import {
   Button,
   Card,
   CardBody,
-  CardFooter,
   CardHeader,
   Dropdown,
   DropdownTrigger,
@@ -21,19 +18,21 @@ import {
   useDisclosure,
   Spinner,
 } from "@nextui-org/react";
-import { Announcement } from "@prisma/client";
-import { User } from "next-auth";
-import { useRouter } from "next/navigation";
-import { FC, JSX, useState } from "react";
-// import dropdown icon from react-icons
+import { FC, JSX } from "react";
 import { FaChevronDown } from "react-icons/fa";
+import { AnnouncementCardProps } from "./AnnouncementCard.types";
+import { trpc } from "@/lib/trpc/client";
 
-type Props = {
-  announcement: Announcement;
-  user: User;
-};
-
-const AnnouncementCard: FC<Props> = (props): JSX.Element => {
+/**
+ * AnnouncementCard Component
+ *
+ * @param {AnnouncementCardProps} props - Component props
+ * @returns JSX.Element
+ *
+ * @example
+ * <AnnouncementCard announcement={announcement} user={user} />
+ */
+const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
   const { announcement, user } = props;
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -43,7 +42,10 @@ const AnnouncementCard: FC<Props> = (props): JSX.Element => {
 
   return (
     <>
-      <Card className="w-full border border-gray-200 p-4" shadow="none">
+      <Card
+        className="border-brand-neutral-200 w-full border p-4"
+        shadow="none"
+      >
         <CardHeader className="flex flex-col items-start justify-start">
           <div className="flex w-full items-center justify-between">
             <h3 className="text-2xl">{announcement.title}</h3>
