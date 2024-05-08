@@ -7,14 +7,14 @@ const ProgramsSection: FC = (): JSX.Element => {
   return (
     <section
       id="programs"
-      className="bg-brand-neutral-50 flex w-screen flex-col p-12"
+      className="flex w-screen flex-col bg-brand-neutral-50 p-12"
     >
       {/**
        *
        * Header
        *
        */}
-      <div className="text-brand-neutral-600 z-0 flex w-full flex-col items-center gap-1.5 py-12">
+      <div className="z-0 flex w-full flex-col items-center gap-1.5 py-12 text-brand-neutral-600">
         <h3 className="text-xs text-gray-500">Programs</h3>
         <h2 className="text-4xl font-bold text-black">
           Explore Our <GradientText>Programs!</GradientText>
@@ -39,7 +39,7 @@ const ProgramsSection: FC = (): JSX.Element => {
          */}
         <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
           <Image
-            src="/images/Programs/MCAT.png"
+            src="/images/programs/MCAT.png"
             width={489}
             height={300}
             alt="MCAT Image"
@@ -49,7 +49,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             <h1 className="text-xl font-bold text-black">
               MCAT Mastery Sessions at Guelph
             </h1>
-            <p className="text-brand-neutral-600 text-sm">
+            <p className="text-sm text-brand-neutral-600">
               Begin MCAT prep early at MCAT@Guelph! Our current leads are
               content experts or high achievers on the MCAT (90+ percentile,
               including a top scorer). Each session costs only $2. Check our{" "}
@@ -71,7 +71,7 @@ const ProgramsSection: FC = (): JSX.Element => {
          */}
         <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
           <Image
-            src="/images/Programs/Clinical Experience.png"
+            src="/images/programs/clinical_experience.png"
             width={489}
             height={300}
             alt="Clinical Experience Image"
@@ -83,7 +83,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             <h1 className="text-xl font-bold text-black">
               Pipeline to Clinical Experience
             </h1>
-            <p className="text-brand-neutral-600 text-sm">
+            <p className="text-sm text-brand-neutral-600">
               We connect students to volunteer opportunities in local healthcare
               clinics in Guelph. Volunteers get training and experience with
               entry-level clinical tasks, and learn about the day-to-day
@@ -104,7 +104,7 @@ const ProgramsSection: FC = (): JSX.Element => {
          */}
         <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
           <Image
-            src="/images/Programs/Pipeline Research.png"
+            src="/images/programs/pipeline_research.png"
             width={489}
             height={300}
             alt="Pipeline Research Image"
@@ -116,7 +116,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             <h1 className="text-xl font-bold text-black">
               Pipeline to Research
             </h1>
-            <p className="text-brand-neutral-600 text-sm">
+            <p className="text-sm text-brand-neutral-600">
               We link first and second year students to research opportunities
               in various departments, aiming to provide early research
               experience and exposure in their university career.
