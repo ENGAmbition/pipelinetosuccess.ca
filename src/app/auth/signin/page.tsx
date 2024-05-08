@@ -35,7 +35,7 @@ function Components() {
               email: data.email,
               password: data.password,
               redirect: true,
-              callbackUrl: "/",
+              callbackUrl: "/dashboard",
             });
           }}
         >
