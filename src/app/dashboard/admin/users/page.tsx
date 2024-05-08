@@ -174,7 +174,7 @@ function Components() {
       {/**
        * Sidebar with the user profile and logout button
        */}
-      <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
+      <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4">
         <div className="flex w-full flex-col items-start justify-start gap-12">
           <div className="flex w-full flex-col items-center justify-center gap-1">
             <PipelineLogoLong className="-m-7" />
