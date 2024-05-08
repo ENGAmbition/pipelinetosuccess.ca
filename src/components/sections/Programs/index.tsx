@@ -7,14 +7,14 @@ const ProgramsSection: FC = (): JSX.Element => {
   return (
     <section
       id="programs"
-      className="flex w-screen flex-col bg-brand-neutral-50 p-12"
+      className="flex w-screen flex-col bg-brand-neutral-50 p-12 py-20"
     >
       {/**
        *
        * Header
        *
        */}
-      <div className="z-0 flex w-full flex-col items-center gap-1.5 py-12 text-brand-neutral-600">
+      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-brand-neutral-600">
         <h3 className="text-xs text-gray-500">Programs</h3>
         <h2 className="text-4xl font-bold text-black">
           Explore Our <GradientText>Programs!</GradientText>

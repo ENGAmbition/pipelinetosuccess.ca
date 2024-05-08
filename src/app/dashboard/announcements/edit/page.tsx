@@ -211,7 +211,7 @@ function Components() {
             .then(() => {
               setUpdateStatus("success");
 
-              router.push("/");
+              router.push("/dashboard");
             })
             .catch(() => {
               setUpdateStatus("error");

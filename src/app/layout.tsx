@@ -12,6 +12,36 @@ export const metadata: Metadata = {
   title: "Pipeline to Success",
   description:
     "Pipeline to Success is a non-profit organization at the University of Guelph.",
+  keywords: [
+    "pipeline to success",
+    "non-profit",
+    "organization",
+    "student",
+    "university",
+    "guelph",
+    "MCAT",
+    "mastery",
+    "clinical",
+    "experience",
+    "research",
+    "volunteer",
+    "connect",
+    "training",
+    "healthcare",
+    "initiative",
+    "opportunities",
+    "departments",
+    "exposure",
+    "workshops",
+    "seminars",
+    "resources",
+  ],
+  authors: [
+    {
+      name: "Pipeline to Success",
+      url: "https://pipelinetosuccess.ca",
+    },
+  ],
 };
 
 export default function RootLayout({

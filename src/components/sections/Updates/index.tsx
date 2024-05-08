@@ -10,7 +10,7 @@ const UpdatesSection: FC = (): JSX.Element => {
   return (
     <section
       id="updates"
-      className="relative flex w-full flex-col items-center justify-center gap-7 p-20"
+      className="relative flex w-full flex-col items-center justify-center gap-7 p-12 py-20"
     >
       <BackgroundLineWave className="absolute left-0 top-0 -z-10" />
 
@@ -35,7 +35,7 @@ const UpdatesSection: FC = (): JSX.Element => {
         <PipelineButton
           as={Link}
           href="#"
-          className="font-poppins flex h-12 w-full max-w-32 flex-col items-center justify-center text-center font-normal"
+          className="flex h-12 w-full max-w-32 flex-col items-center justify-center text-center font-poppins font-normal"
         >
           Join Now
         </PipelineButton>

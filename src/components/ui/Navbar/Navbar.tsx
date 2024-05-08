@@ -1,9 +1,18 @@
-import { cn } from "@/lib/utils/cn";
-import { JSX, FC, DetailedHTMLProps, HTMLAttributes } from "react";
+import { JSX, FC, useState } from "react";
 import { HTMLNavbarProps } from "./Navbar.types";
 import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 import { PipelineButton } from "../PipelineButton";
-import { Link, LinkProps } from "@nextui-org/react";
+import {
+  Navbar as NextUINavbar,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
+  NavbarMenuToggle,
+  NavbarMenu,
+  NavbarMenuItem,
+  Link,
+  LinkProps,
+} from "@nextui-org/react";
 
 /**
  * Navbar Component
@@ -15,6 +24,8 @@ import { Link, LinkProps } from "@nextui-org/react";
  * <Navbar />
  */
 const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const NavbarButton: FC<LinkProps> = (props): JSX.Element => (
     <div className="group relative flex flex-col items-center justify-center px-6 py-2">
       <Link
@@ -29,36 +40,99 @@ const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
   );
 
   return (
-    <nav
-      {...props}
-      className={cn(
-        "fixed left-0 top-0 z-50 flex w-screen flex-row items-center justify-between bg-white p-2 md:p-4",
-        props.className,
-      )}
+    <NextUINavbar
+      onMenuOpenChange={setIsMenuOpen}
+      position="sticky"
+      maxWidth="full"
+      height="100px"
+      isBlurred={false}
     >
-      <div className="flex flex-row items-center justify-start gap-4 pl-4 md:pl-0">
-        <PipelineLogoLong className="-my-10" />
+      <NavbarContent justify="start" className="flex flex-row justify-between">
+        <NavbarBrand>
+          <PipelineLogoLong className="-mx-7 h-12" />
+        </NavbarBrand>
 
-        <NavbarButton href="/">Home</NavbarButton>
-        <NavbarButton href="/#about">About</NavbarButton>
-        <NavbarButton href="/#programs">Programs</NavbarButton>
-        <NavbarButton href="/#initiatives">Initiatives</NavbarButton>
-        <NavbarButton href="/#updates">Updates</NavbarButton>
-      </div>
+        <NavbarMenuItem className="hidden lg:flex">
+          <NavbarButton href="/">Home</NavbarButton>
+        </NavbarMenuItem>
+        <NavbarMenuItem className="hidden lg:flex">
+          <NavbarButton href="/#about">About</NavbarButton>
+        </NavbarMenuItem>
+        <NavbarMenuItem className="hidden lg:flex">
+          <NavbarButton href="/#programs">Programs</NavbarButton>
+        </NavbarMenuItem>
+        <NavbarMenuItem className="hidden lg:flex">
+          <NavbarButton href="/#initiatives">Initiatives</NavbarButton>
+        </NavbarMenuItem>
+        <NavbarMenuItem className="hidden lg:flex">
+          <NavbarButton href="/#updates">Updates</NavbarButton>
+        </NavbarMenuItem>
 
-      <div className="flex flex-row items-center justify-end gap-2">
-        <PipelineButton buttonVariant="outlined" as={Link} href="/auth/signin">
-          Sign In
-        </PipelineButton>
-        <PipelineButton
-          buttonVariant="blue-gradient"
-          as={Link}
-          href="/#programs"
-        >
-          Get Started
-        </PipelineButton>
-      </div>
-    </nav>
+        <NavbarMenuToggle
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          className="sm:hidden"
+        />
+      </NavbarContent>
+
+      <NavbarContent justify="end" className="hidden sm:flex">
+        <NavbarItem>
+          <PipelineButton
+            buttonVariant="outlined"
+            as={Link}
+            href="/auth/signin"
+          >
+            Sign in
+          </PipelineButton>
+        </NavbarItem>
+        <NavbarItem>
+          <PipelineButton
+            buttonVariant="blue-gradient"
+            as={Link}
+            href="/#programs"
+          >
+            Get Started
+          </PipelineButton>
+        </NavbarItem>
+      </NavbarContent>
+
+      <NavbarMenu>
+        <NavbarMenuItem>
+          <Link href="/" className="hover:underline">
+            Home
+          </Link>
+        </NavbarMenuItem>
+        <NavbarMenuItem>
+          <Link href="/#about" className="hover:underline">
+            About
+          </Link>
+        </NavbarMenuItem>
+        <NavbarMenuItem>
+          <Link href="/#programs" className="hover:underline">
+            Programs
+          </Link>
+        </NavbarMenuItem>
+        <NavbarMenuItem>
+          <Link href="/#initiatives" className="hover:underline">
+            Initiatives
+          </Link>
+        </NavbarMenuItem>
+        <NavbarMenuItem>
+          <Link href="/#updates" className="hover:underline">
+            Updates
+          </Link>
+        </NavbarMenuItem>
+        <NavbarMenuItem>
+          <PipelineButton
+            buttonVariant="outlined"
+            as={Link}
+            href="/auth/signin"
+            className="mt-4"
+          >
+            Sign in
+          </PipelineButton>
+        </NavbarMenuItem>
+      </NavbarMenu>
+    </NextUINavbar>
   );
 };
 

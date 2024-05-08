@@ -1,11 +1,5 @@
 import { FC, JSX } from "react";
-import Image from "next/image";
-import {
-  FaFacebookF,
-  FaTwitter,
-  FaLinkedinIn,
-  FaArrowRight,
-} from "react-icons/fa";
+import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 import Link from "next/link";
 import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 
@@ -13,12 +7,12 @@ const FooterSection: FC = (): JSX.Element => {
   return (
     <section
       id="footer"
-      className="bg-brand-neutral-50 mx-auto flex w-full flex-col items-center justify-center pb-12 pl-12 pr-8"
+      className="mx-auto flex w-full flex-col items-center justify-center bg-brand-neutral-50 pb-12 pl-12 pr-8"
     >
       <div className="grid w-full max-w-4xl grid-cols-1 gap-10 py-20 lg:grid-cols-2 lg:gap-20 xl:max-w-5xl 2xl:max-w-7xl">
         <div className="flex w-full max-w-sm flex-col items-start justify-start gap-4">
           <PipelineLogoLong className="-mx-3 -my-14" />
-          <p className="text-brand-neutral-600 max-w-sm text-left">
+          <p className="max-w-sm text-left text-brand-neutral-600">
             Connecting academia and career with practical experiences that shape
             the future of students at Guelph and beyond.
           </p>
@@ -58,32 +52,32 @@ const FooterSection: FC = (): JSX.Element => {
             <ul className="list-disc pl-4">
               <li>
                 <Link
-                  href="#"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   New
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Blog
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   FAQ
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/contact"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Tutorials
                 </Link>
@@ -97,32 +91,32 @@ const FooterSection: FC = (): JSX.Element => {
             <ul className="list-disc pl-4">
               <li>
                 <Link
-                  href="/programs"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#programs"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Programs
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/initiatives"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#initiatives"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Initiatives
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#testimonials"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#testimonials"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Testimonials
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#about"
-                  className="text-brand-neutral-600 text-sm hover:underline"
+                  href="/#about"
+                  className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   About Us
                 </Link>
@@ -135,7 +129,7 @@ const FooterSection: FC = (): JSX.Element => {
 
             <Link
               href="#updates"
-              className="text-brand-neutral-600 text-sm hover:underline"
+              className="text-sm text-brand-neutral-600 hover:underline"
             >
               Subscribe to our newsletter
             </Link>
@@ -145,19 +139,19 @@ const FooterSection: FC = (): JSX.Element => {
 
       <hr className="my-2 w-full border-gray-400" />
 
-      <div className="text-brand-neutral-600 mt-8 flex w-full justify-between text-sm">
-        <div>@2024 Pipeline Ltd, all rights reserved</div>
+      <div className="mt-8 flex w-full justify-between text-sm text-brand-neutral-600">
+        <div>@2024 Pipeline to Success, all rights reserved</div>
         <br />
         <div>
           <Link
             href="/privacy-policy"
-            className="text-brand-neutral-600 mr-4 text-sm hover:underline"
+            className="mr-4 text-sm text-brand-neutral-600 hover:underline"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms-of-use"
-            className="text-brand-neutral-600 mr-4 text-sm hover:underline"
+            className="mr-4 text-sm text-brand-neutral-600 hover:underline"
           >
             Terms of Use
           </Link>

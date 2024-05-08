@@ -43,32 +43,41 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
   return (
     <>
       <Card
-        className="border-brand-neutral-200 w-full border p-4"
+        className="w-full border border-brand-neutral-200 p-4"
         shadow="none"
       >
         <CardHeader className="flex flex-col items-start justify-start">
           <div className="flex w-full items-center justify-between">
             <h3 className="text-2xl">{announcement.title}</h3>
+
             <Dropdown>
               <DropdownTrigger>
                 <Button className="bg-transparent" size="sm">
                   <FaChevronDown />
                 </Button>
               </DropdownTrigger>
+
               <DropdownMenu>
                 <DropdownSection>
                   <DropdownItem
-                    href={`/announcements/edit?id=${announcement.id}`}
+                    href={`/dashboard/announcements/edit?id=${announcement.id}`}
                   >
                     Edit
                   </DropdownItem>
-                  <DropdownItem onPress={onOpen}>Delete</DropdownItem>
+
+                  <DropdownItem
+                    className="text-danger"
+                    color="danger"
+                    onPress={onOpen}
+                  >
+                    Delete
+                  </DropdownItem>
                 </DropdownSection>
               </DropdownMenu>
             </Dropdown>
           </div>
 
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-brand-neutral-400">
             {announcement.author} posted on{" "}
             {new Date(announcement.createdAt).toUTCString()}
           </p>
@@ -87,8 +96,8 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
               </ModalHeader>
               <ModalBody>
                 <p>
-                  Are you sure you want to delete the announcement titled{" "}
-                  {announcement.title}?
+                  Are you sure you want to delete the announcement{" "}
+                  <strong>{announcement.title}</strong>?
                 </p>
               </ModalBody>
               <ModalFooter>

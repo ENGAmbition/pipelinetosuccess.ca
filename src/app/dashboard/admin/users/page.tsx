@@ -6,19 +6,11 @@ import {
   Button,
   Input,
   NextUIProvider,
-  Navbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarItem,
   Spinner,
-  NavbarMenu,
-  NavbarMenuItem,
-  NavbarMenuToggle,
   Modal,
   ModalHeader,
   ModalBody,
   ModalFooter,
-  Skeleton,
   useDisclosure,
   ModalContent,
 } from "@nextui-org/react";
@@ -131,7 +123,7 @@ function Components() {
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Invalid session. Please sign in.
           </h1>
-          <p className="text-brand-neutral-400 text-center text-sm">
+          <p className="text-center text-sm text-brand-neutral-400">
             You need to sign in to view this page.
           </p>
         </div>
@@ -160,7 +152,7 @@ function Components() {
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Unauthorized.
           </h1>
-          <p className="text-brand-neutral-400 text-center text-sm">
+          <p className="text-center text-sm text-brand-neutral-400">
             You don&apos;t have permission to see this page. Admin is required.
           </p>
         </div>
@@ -190,7 +182,7 @@ function Components() {
             <p className="w-full max-w-lg text-center text-base">
               {session.user.email}
             </p>
-            <p className="text-brand-neutral-400 w-full max-w-lg truncate text-center text-xs">
+            <p className="w-full max-w-lg truncate text-center text-xs text-brand-neutral-400">
               {session.user.id}
             </p>
           </div>
@@ -232,7 +224,7 @@ function Components() {
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Admin Dashboard
           </h1>
-          <p className="text-brand-neutral-400 text-sm">
+          <p className="text-sm text-brand-neutral-400">
             Manage users and other admin settings.
           </p>
         </div>
@@ -241,7 +233,7 @@ function Components() {
           <div className="flex w-full flex-col items-start justify-start gap-4">
             <div className="flex w-full flex-col items-start justify-start gap-1">
               <h2 className="text-xl font-bold">Create a new user</h2>
-              <p className="text-brand-neutral-400 w-full max-w-xl text-sm">
+              <p className="w-full max-w-xl text-sm text-brand-neutral-400">
                 Enter the email of the user you would like to create. A
                 temporary password will be generated which they can use to login
                 and change their password.
@@ -250,6 +242,7 @@ function Components() {
 
             <Input
               label="Email"
+              placeholder="Enter the email of the user to create"
               type="email"
               // create a config for this (zod + react-hook-form)
               minLength={8}
@@ -331,7 +324,7 @@ function Components() {
 
           <div className="flex w-full flex-col items-start justify-start gap-1">
             <h2 className="text-xl font-bold">Users</h2>
-            <p className="text-brand-neutral-400 text-sm">
+            <p className="text-sm text-brand-neutral-400">
               View and manage all users in the system.
             </p>
             <Input
@@ -350,20 +343,20 @@ function Components() {
               .map((user) => (
                 <div
                   key={user.id}
-                  className="bg-brand-neutral-50 relative flex h-full max-h-72 w-full min-w-fit flex-col items-start justify-start gap-3 rounded-xl p-4 lg:max-w-72"
+                  className="relative flex h-full max-h-72 w-full min-w-fit flex-col items-start justify-start gap-3 rounded-xl bg-brand-neutral-50 p-4 lg:max-w-72"
                 >
                   <div className="flex flex-row items-center justify-start gap-2">
                     {user.permissions.length > 0 ? (
                       user.permissions.map((permission) => (
                         <p
                           key={permission}
-                          className="text-brand-neutral-700 rounded-xl border px-2 py-1 text-xs"
+                          className="rounded-xl border px-2 py-1 text-xs text-brand-neutral-700"
                         >
                           {permission.toUpperCase()}
                         </p>
                       ))
                     ) : (
-                      <p className="text-brand-neutral-700 rounded-xl border px-2 py-1 text-xs">
+                      <p className="rounded-xl border px-2 py-1 text-xs text-brand-neutral-700">
                         USER
                       </p>
                     )}
@@ -373,12 +366,12 @@ function Components() {
                     <h1 className="text-2xl font-bold">
                       {user.email.split("@")[0]}
                     </h1>
-                    <p className="text-brand-neutral-400 text-sm">
+                    <p className="text-sm text-brand-neutral-400">
                       {user.email}
                     </p>
                   </div>
 
-                  <p className="text-brand-neutral-400 w-full truncate text-xs lg:max-w-72">
+                  <p className="w-full truncate text-xs text-brand-neutral-400 lg:max-w-72">
                     This user was created{" "}
                     {new Date(user.createdAt).toLocaleDateString()} by
                     <br />
@@ -452,7 +445,7 @@ function Components() {
                     password again.
                   </p>
 
-                  <p className="text-brand-neutral-400 mt-4 text-sm">
+                  <p className="mt-4 text-sm text-brand-neutral-400">
                     Password for {email}:
                   </p>
                   <div className="flex flex-row items-center justify-between gap-2 rounded-xl border p-2">
