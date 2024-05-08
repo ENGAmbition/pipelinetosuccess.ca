@@ -1,14 +1,14 @@
 import { JSX, FC } from "react";
-import { HTMLCardProps } from "./Card.types";
+import { HTMLCardProps } from "./TeamCard.types";
 
 /**
- * Card Component
+ * TeamCard Component
  *
  * @param {HTMLCardProps} props - Component props
  * @returns JSX.Element
  *
  * @example
- * <Card
+ * <TeamCard
  *  title="Card Title"
  *  content="Card Content"
  *  icon="https://via.placeholder.com/150"
@@ -16,7 +16,7 @@ import { HTMLCardProps } from "./Card.types";
  * />
  */
 
-const Card: FC<HTMLCardProps> = (props): JSX.Element => (
+const TeamCard: FC<HTMLCardProps> = (props): JSX.Element => (
   <div
     className="relative flex flex-col items-center justify-start gap-5 rounded-lg border border-solid border-gray-200 bg-gray-100 px-7 py-10 text-center shadow-md"
     style={{ height: "450px", width: "400px" }}
@@ -32,4 +32,4 @@ const Card: FC<HTMLCardProps> = (props): JSX.Element => (
   </div>
 );
 
-export default Card;
+export default TeamCard;

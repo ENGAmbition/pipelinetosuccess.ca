@@ -2,7 +2,7 @@ import BrainIcon from "@/components/icons/BrainIcon";
 import DNAIcon from "@/components/icons/DNAIcon";
 import PeerHelpIcon from "@/components/icons/PeerHelpIcon";
 import { PipelineButton } from "@/components/ui/PipelineButton";
-import { Card } from "@/components/ui/Card";
+import { TeamCard } from "@/components/ui/TeamCard";
 import { GradientText } from "@/components/ui/GradientText";
 import { FC, JSX } from "react";
 
@@ -10,9 +10,9 @@ const TeamsSection: FC = (): JSX.Element => {
   return (
     <section
       id="teams"
-      className="bg-brand-neutral-50 text-brand-neutral-600 relative z-0 flex w-screen flex-col items-center p-12 py-20"
+      className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 p-12 py-20 text-brand-neutral-600"
     >
-      <div className="text-brand-neutral-600 z-0 flex flex-col items-center justify-center pb-12">
+      <div className="z-0 flex flex-col items-center justify-center pb-12 text-brand-neutral-600">
         <h3 className="text-xs text-gray-500">Our Team</h3>
         <h2 className="mt-1 text-center text-4xl font-bold text-black">
           Join Our Wonderful <GradientText>Team!</GradientText>
@@ -25,7 +25,7 @@ const TeamsSection: FC = (): JSX.Element => {
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-7">
-        <Card
+        <TeamCard
           title="Web/Graphics Designer"
           content="Join us if you love crafting visually
                  stunning websites and graphics.
@@ -34,12 +34,12 @@ const TeamsSection: FC = (): JSX.Element => {
                  leave a lasting impression."
           icon={<PeerHelpIcon />}
           button={
-            <PipelineButton className="font-poppins rounded-full">
+            <PipelineButton className="rounded-full font-poppins">
               Apply Now
             </PipelineButton>
           }
         />
-        <Card
+        <TeamCard
           title="Social Media"
           content="Be the voice of our brand across
                  social platforms! Join our team to
@@ -49,12 +49,12 @@ const TeamsSection: FC = (): JSX.Element => {
                  community."
           icon={<DNAIcon />}
           button={
-            <PipelineButton className="font-poppins rounded-full">
+            <PipelineButton className="rounded-full font-poppins">
               Apply Now
             </PipelineButton>
           }
         />
-        <Card
+        <TeamCard
           title="Academics"
           content="Dive into the world of knowledge
                with us! you'll contribute your
@@ -64,7 +64,7 @@ const TeamsSection: FC = (): JSX.Element => {
                 resources and workshops."
           icon={<BrainIcon />}
           button={
-            <PipelineButton className="font-poppins rounded-full">
+            <PipelineButton className="rounded-full font-poppins">
               Apply Now
             </PipelineButton>
           }
