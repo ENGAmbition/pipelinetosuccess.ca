@@ -9,33 +9,21 @@ const ProgramsSection: FC = (): JSX.Element => {
       id="programs"
       className="flex w-screen flex-col bg-brand-neutral-50 p-12 py-20"
     >
-      {/**
-       *
-       * Header
-       *
-       */}
-      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-brand-neutral-600">
-        <h3 className="text-xs text-gray-500">Programs</h3>
+      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
+        <h3 className="text-xs text-brand-neutral-600">Programs</h3>
         <h2 className="text-4xl font-bold text-black">
           Explore Our <GradientText>Programs!</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-center">
+        <p className="mt-1.5 max-w-2xl">
           Discover the possibilities within our exclusive PIPELINE programs,
           each tailored to bridge the gap between academic theory and
           professional practice.
         </p>
       </div>
 
-      {/**
-       *
-       * Programs
-       *
-       */}
-      <div className="flex w-full flex-col justify-center gap-10">
+      <div className="mt-12 flex w-full flex-col justify-center gap-10 lg:mt-16">
         {/**
-         *
          * MCAT Mastery Sessions at Guelph
-         *
          */}
         <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
           <Image
@@ -65,9 +53,7 @@ const ProgramsSection: FC = (): JSX.Element => {
         <hr className="border-brand-neutral-100 border-t-2" />
 
         {/**
-         *
          * Pipeline to Clinical Experience
-         *
          */}
         <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
           <Image
@@ -98,9 +84,7 @@ const ProgramsSection: FC = (): JSX.Element => {
         <hr className="border-brand-neutral-100 border-t-2" />
 
         {/**
-         *
          * Pipeline to Research
-         *
          */}
         <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
           <Image

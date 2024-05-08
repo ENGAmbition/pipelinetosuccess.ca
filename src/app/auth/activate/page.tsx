@@ -55,7 +55,7 @@ function Components() {
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Invalid session. Please sign in.
           </h1>
-          <p className="text-center text-sm text-gray-500">
+          <p className="text-center text-sm text-brand-neutral-600">
             You need to sign in to view this page.
           </p>
         </div>
@@ -77,7 +77,7 @@ function Components() {
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Account already activated.
           </h1>
-          <p className="text-center text-sm text-gray-500">
+          <p className="text-center text-sm text-brand-neutral-600">
             Your account has already been activated. You can now access the
             dashboard.
           </p>
@@ -95,7 +95,7 @@ function Components() {
       <div className="flex w-full flex-col items-start justify-center gap-4 bg-gray-50 p-6 sm:p-8 md:p-12 lg:w-[30rem]">
         <div className="flex w-full flex-col items-start justify-center gap-2">
           <h1 className="text-4xl font-bold">Activate Account</h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-brand-neutral-600">
             Update your password to activate your account.
             <br />
             <br />

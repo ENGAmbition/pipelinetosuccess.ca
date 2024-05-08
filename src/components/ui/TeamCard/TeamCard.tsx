@@ -25,7 +25,7 @@ const TeamCard: FC<HTMLCardProps> = (props): JSX.Element => (
 
     <div className="flex flex-col gap-1">
       <h2 className="text-lg font-semibold">{props.title}</h2>
-      <p className="text-base text-gray-500">{props.content}</p>
+      <p className="text-base text-brand-neutral-600">{props.content}</p>
     </div>
 
     {props.button}
