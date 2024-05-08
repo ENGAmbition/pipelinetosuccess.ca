@@ -9,13 +9,13 @@ const InitiativesSection: FC = (): JSX.Element => {
   return (
     <section
       id="initiatives"
-      className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 py-6 text-brand-neutral-600"
+      className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 p-12 py-20 text-brand-neutral-600"
     >
       <h3 className="text-xs text-gray-500">Initiatives</h3>
       <h2 className="mt-1 text-center text-4xl font-bold text-black">
         Expanding Horizons: Our <GradientText>Initiatives</GradientText>
       </h2>
-      <p className="mt-4 w-full max-w-[30rem] text-center">
+      <p className="mt-4 w-full max-w-lg text-center">
         Explore our specialized initiatives that seamlessly connect academic
         learning with real-world application, preparing you for professional
         excellence.
