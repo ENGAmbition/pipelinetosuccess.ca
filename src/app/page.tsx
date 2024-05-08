@@ -33,7 +33,7 @@ function Components() {
     <>
       <Navbar />
 
-      <main className="mx-auto mt-20 flex min-h-screen w-fit flex-col lg:w-fit">
+      <main className="mx-auto flex min-h-screen w-fit flex-col lg:w-fit">
         <HeroSection />
         <ProgramsSection />
         <AboutSection />

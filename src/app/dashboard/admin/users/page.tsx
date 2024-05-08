@@ -242,6 +242,7 @@ function Components() {
 
             <Input
               label="Email"
+              placeholder="Enter the email of the user to create"
               type="email"
               // create a config for this (zod + react-hook-form)
               minLength={8}

@@ -1,8 +1,9 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
-import { Button, Input, NextUIProvider } from "@nextui-org/react";
+import { Button, Input, NextUIProvider, Spinner } from "@nextui-org/react";
+import { Status } from "@/types/status";
 
 export default function Page(): JSX.Element {
   return (
@@ -13,10 +14,33 @@ export default function Page(): JSX.Element {
 }
 
 function Components() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState({
     email: "",
     password: "",
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get("error");
+
+    switch (error) {
+      case "CredentialsSignin": {
+        setStatus("error");
+        setError("Invalid credentials. Please try again.");
+        break;
+      }
+      default: {
+        setStatus("error");
+        setError(error);
+      }
+    }
+  }, []);
 
   return (
     <main className="flex min-h-screen w-screen flex-col items-center justify-center p-24">
@@ -31,19 +55,29 @@ function Components() {
           onSubmit={async (e) => {
             e.preventDefault();
 
+            setStatus("loading");
+
             await signIn("credentials", {
               email: data.email,
               password: data.password,
               redirect: true,
               callbackUrl: "/dashboard",
-            });
+            })
+              .then(() => {
+                setError(null);
+                setStatus("success");
+              })
+              .catch(() => {
+                setStatus("error");
+              });
           }}
         >
           <Input
             type="email"
             label="Email"
             placeholder="Email"
-            className="w-full"
+            className="w-full disabled:opacity-50"
+            disabled={status === "loading"}
             onChange={(e) => setData({ ...data, email: e.target.value })}
           />
 
@@ -51,14 +85,26 @@ function Components() {
             type="password"
             label="Password"
             placeholder="Password"
-            className="w-full"
+            className="w-full disabled:opacity-50"
+            disabled={status === "loading"}
             onChange={(e) => setData({ ...data, password: e.target.value })}
           />
 
-          <Button color="primary" type="submit" className="w-full">
-            Sign in
+          <Button
+            color="primary"
+            type="submit"
+            className="w-full disabled:opacity-50"
+            disabled={status === "loading"}
+          >
+            {status === "loading" ? (
+              <Spinner size="sm" color="white" />
+            ) : (
+              "Sign in"
+            )}
           </Button>
         </form>
+
+        {error && <p className="text-sm text-red-500">{error}</p>}
       </div>
     </main>
   );
