@@ -139,19 +139,19 @@ const FooterSection: FC = (): JSX.Element => {
 
       <hr className="my-2 w-full border-gray-400" />
 
-      <div className="mt-8 flex w-full justify-between text-sm text-brand-neutral-600">
+      <div className="mt-8 flex w-full flex-row justify-between text-sm text-brand-neutral-600">
         <div>@2024 Pipeline to Success, all rights reserved</div>
-        <br />
-        <div>
+
+        <div className="mx-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
           <Link
             href="/privacy-policy"
-            className="mr-4 text-sm text-brand-neutral-600 hover:underline"
+            className="mtext-sm text-brand-neutral-600 hover:underline"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms-of-use"
-            className="mr-4 text-sm text-brand-neutral-600 hover:underline"
+            className="text-sm text-brand-neutral-600 hover:underline"
           >
             Terms of Use
           </Link>
