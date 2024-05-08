@@ -43,10 +43,7 @@ const AnnouncementCard: FC<Props> = (props): JSX.Element => {
 
   return (
     <>
-      <Card
-        className="w-full max-w-4xl border border-gray-200 p-4"
-        shadow="none"
-      >
+      <Card className="w-full border border-gray-200 p-4" shadow="none">
         <CardHeader className="flex flex-col items-start justify-start">
           <div className="flex w-full items-center justify-between">
             <h3 className="text-2xl">{announcement.title}</h3>

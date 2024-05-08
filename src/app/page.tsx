@@ -1,7 +1,7 @@
 "use client";
 
 import { JSX, useState } from "react";
-import { SessionProvider, useSession } from "next-auth/react";
+import { SessionProvider, signOut, useSession } from "next-auth/react";
 import { hasAdminPermissions } from "@/lib/utils/permissions";
 import { Button, Input, NextUIProvider, Spinner } from "@nextui-org/react";
 import AnnouncementCard from "@/components/AnnouncementCard";
@@ -67,51 +67,104 @@ function Components() {
   }
 
   return (
-    <main className="flex min-h-screen w-screen flex-col items-start justify-start gap-6 p-24">
-      <div className="flex w-full flex-col items-start justify-start gap-1">
-        <h1 className="text-5xl font-bold">Announcements</h1>
-        <p className="w-full max-w-lg text-base">
-          Welcome to the announcements page! Here you can view all of the
-          announcements that have been made.
-        </p>
+    <main className="flex w-full flex-row items-start justify-start gap-6">
+      {/**
+       * Sidebar with the user profile and logout button
+       */}
+      <div className="flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
+        <div className="flex w-full flex-col items-start justify-start gap-12">
+          <div className="flex w-full flex-col items-start justify-start gap-1">
+            <h1 className="text-2xl font-bold">Dashboard</h1>
 
-        <div className="mt-2 flex w-full flex-row items-center justify-start gap-2">
-          <Button as={Link} href="/announcements/create" color="primary">
-            Create Announcement
-          </Button>
-          <Input
-            type="search"
-            placeholder="Search"
-            className="w-1/4"
-            onChange={(e) => setQuery(e.target.value)}
-          />
+            <p className="w-full max-w-lg text-base">{session.user.email}</p>
+            <p className="w-full max-w-lg truncate text-xs text-gray-500">
+              {session.user.id}
+            </p>
+          </div>
+
+          <div className="flex w-full flex-col items-start justify-start gap-2">
+            <Button
+              color="default"
+              className="w-full disabled:opacity-50"
+              disabled={true}
+            >
+              Announcements
+            </Button>
+
+            <Button
+              as={Link}
+              href={`/users`}
+              color="default"
+              className="w-full"
+            >
+              Manage Users
+            </Button>
+          </div>
         </div>
+
+        <Button
+          onClick={async () => await signOut()}
+          color="primary"
+          className="w-full"
+        >
+          Sign Out
+        </Button>
       </div>
 
-      {announcements && announcements.length > 0 ? (
-        announcements.map((announcement) => {
-          if (
-            query.length > 0 &&
-            !(announcement.title + announcement.content).includes(query)
-          ) {
-            return null;
-          }
+      {/**
+       * Main Content
+       */}
+      <section className="flex w-full flex-col items-start justify-start gap-6 p-12">
+        <div className="flex w-full flex-col items-start justify-start gap-1">
+          <h1 className="text-5xl font-bold">Announcements</h1>
+          <p className="w-full max-w-lg text-base">
+            Welcome to the announcements page! Here you can view all of the
+            announcements that have been made.
+          </p>
 
-          return (
-            <AnnouncementCard
-              key={announcement.id}
-              announcement={{
-                ...announcement,
-                createdAt: new Date(announcement.createdAt),
-                updatedAt: new Date(announcement.updatedAt),
-              }}
-              user={session.user}
+          <div className="mt-2 flex w-full flex-row items-center justify-start gap-2">
+            <Button
+              as={Link}
+              href="/announcements/create"
+              color="primary"
+              className="w-full max-w-52 disabled:opacity-50 sm:max-w-72"
+            >
+              Create Announcement
+            </Button>
+            <Input
+              type="search"
+              placeholder="Search"
+              className="w-full"
+              onChange={(e) => setQuery(e.target.value)}
             />
-          );
-        })
-      ) : (
-        <p>No announcements have been made yet.</p>
-      )}
+          </div>
+        </div>
+
+        {announcements && announcements.length > 0 ? (
+          announcements.map((announcement) => {
+            if (
+              query.length > 0 &&
+              !(announcement.title + announcement.content).includes(query)
+            ) {
+              return null;
+            }
+
+            return (
+              <AnnouncementCard
+                key={announcement.id}
+                announcement={{
+                  ...announcement,
+                  createdAt: new Date(announcement.createdAt),
+                  updatedAt: new Date(announcement.updatedAt),
+                }}
+                user={session.user}
+              />
+            );
+          })
+        ) : (
+          <p>No announcements have been made yet.</p>
+        )}
+      </section>
     </main>
   );
 }
