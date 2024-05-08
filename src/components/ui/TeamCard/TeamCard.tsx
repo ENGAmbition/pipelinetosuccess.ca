@@ -17,10 +17,7 @@ import { HTMLCardProps } from "./TeamCard.types";
  */
 
 const TeamCard: FC<HTMLCardProps> = (props): JSX.Element => (
-  <div
-    className="relative flex flex-col items-center justify-start gap-5 rounded-lg border border-solid border-gray-200 bg-gray-100 px-7 py-10 text-center shadow-md"
-    style={{ height: "450px", width: "400px" }}
-  >
+  <div className="relative flex h-96 w-full max-w-96 flex-col items-center justify-start gap-5 rounded-lg border border-solid border-gray-200 bg-gray-100 px-7 py-10 text-center shadow-md">
     {props.icon}
 
     <div className="flex flex-col gap-1">

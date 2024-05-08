@@ -24,7 +24,7 @@ const InitiativesSection: FC = (): JSX.Element => {
       </div>
 
       <div className="mt-12 grid items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:mt-16 lg:grid-cols-2">
-        <div className="w-full max-w-lg rounded-lg bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7]  p-[0.8px] sm:w-[500px] ">
+        <div className="w-full max-w-lg rounded-lg bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-[0.8px] sm:w-[500px]">
           <div className="relative left-[0.8px] top-[0.8px] flex flex-col items-start gap-y-2 rounded-lg bg-brand-neutral-50 p-8">
             <div className="flex flex-row items-center">
               <h1 className="pr-4 text-xl font-semibold lg:text-2xl">

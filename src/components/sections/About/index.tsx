@@ -36,7 +36,7 @@ const AboutSection: FC = (): JSX.Element => {
            * These images are hidden on desktop
            *
            */}
-          <div className="flex flex-row gap-4 lg:hidden">
+          <div className="hidden flex-row gap-4 sm:flex lg:hidden">
             <Image
               className="h-full w-full max-w-60 rounded-lg"
               src="/images/about/image-1.png"
