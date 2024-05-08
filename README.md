@@ -1,6 +1,9 @@
-# dashboard.pipelinetosuccess.ca
+# pipelinetosuccess.ca
 
-dashboard.pipelinetosuccess.ca
+pipelinetosuccess.ca
+
+## Design
+https://www.figma.com/file/eau6aU9mmStKtNRYPOCm6a/Pipeline-Project?type=design&node-id=1%3A9&mode=design&t=G3LMlQuTWZqVXcR5-1
 
 ## GitHub Workflow
 

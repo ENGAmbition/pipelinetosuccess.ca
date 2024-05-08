@@ -1,160 +1,193 @@
 "use client";
 
-import React, { FC, JSX, useState } from "react";
+import { JSX, useState } from "react";
+import { SessionProvider, signOut, useSession } from "next-auth/react";
+import { hasAdminPermissions } from "@/lib/utils/permissions";
+import { Button, Input, NextUIProvider, Spinner } from "@nextui-org/react";
+import AnnouncementCard from "@/components/ui/AnnouncementCard/AnnouncementCard";
+import Link from "next/link";
+import { trpc } from "@/lib/trpc/client";
+import Provider from "@/lib/trpc/Provider";
+import { Permission } from "@/types/permission";
+import { useRouter } from "next/navigation";
+import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 
-/**
- * The user interface
- */
-interface User {
-  name: string;
-  email: string;
-  image: string;
-  permissions: string[];
+export default function Page(): JSX.Element {
+  return (
+    <Provider>
+      <NextUIProvider>
+        <SessionProvider>
+          <Components />
+        </SessionProvider>
+      </NextUIProvider>
+    </Provider>
+  );
 }
 
-/**
- * The test users
- */
-const testUsers: User[] = [
-  {
-    name: "AdminUser",
-    email: "faiz@example.com",
-    image: "https://via.placeholder.com/150",
-    permissions: ["create", "edit", "delete"],
-  },
-  {
-    name: "EmployeeUser",
-    email: "tristian@example.com",
-    image: "https://via.placeholder.com/150",
-    permissions: ["edit", "delete"],
-  },
-];
+function Components() {
+  const { data: session, status: sessionStatus } = useSession();
 
-/**
- * The dashboard page
- *
- * @returns JSX.Element
- */
-const DashboardPage: FC = (): JSX.Element => {
-  return (
-    <>
-      <Components />
-    </>
-  );
-};
+  // trpc query to get all of the announcements
+  const { data: announcements, status } =
+    trpc.getAllAnnouncementsQuery.useQuery();
 
-/**
- * The components for the dashboard page
- *
- * @returns JSX.Element
- */
-const Components: FC = (): JSX.Element => {
-  const [content, setContent] = useState<string>("");
-  const [announcements, setAnnouncements] = useState<string[]>([]);
+  const router = useRouter();
+
+  const [query, setQuery] = useState<string>("");
+
+  if (status === "loading" || sessionStatus === "loading") {
+    return (
+      <main className="flex min-h-screen w-screen items-center justify-center">
+        <Spinner size="lg" color="primary" />
+      </main>
+    );
+  }
 
   /**
-   * Handles the creation of an announcement
-   *
-   * @returns void
+   * If the user hasn't activated their account, route them to /auth/activate
    */
-  const handleCreateAnnouncement = (): void => {
-    if (!content.trim()) {
-      return;
-    }
+  if (session?.user.permissions.includes(Permission.PENDING_ACTIVATION)) {
+    router.push("/auth/activate");
 
-    setAnnouncements((prevAnnouncements) => [...prevAnnouncements, content]);
-    setContent("");
-  };
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-24">
+        <Spinner color="primary" size="md" />
+      </main>
+    );
+  }
+
+  /**
+   * Verify whether the user has the required permissions to access the page.
+   *
+   * Required: ADMIN or SUPERADMIN
+   */
+  if (!session || !hasAdminPermissions(session.user.permissions)) {
+    return (
+      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-24">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
+          <div className="flex flex-col items-center gap-1">
+            <h1 className="text-center text-4xl font-bold">
+              Invalid permissions
+            </h1>
+            <p className="text-center text-lg">
+              You do not have the required permissions to access this page.
+            </p>
+          </div>
+
+          <Button
+            color="primary"
+            as={Link}
+            href="/auth/signin"
+            className="w-full"
+          >
+            Sign in
+          </Button>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <main className="container flex flex-col gap-8 p-24">
+    <main className="flex min-h-screen w-full flex-row items-start justify-start gap-6">
       {/**
-       * Header section
+       * Sidebar with the user profile and logout button
        */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-4xl font-bold">Dashboard</h1>
-        <button className="rounded bg-red-500 px-4 py-2 text-white hover:bg-red-600">
-          Logout
-        </button>
-      </div>
+      <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
+        <div className="flex w-full flex-col items-start justify-start gap-12">
+          <div className="flex w-full flex-col items-center justify-center gap-1">
+            <PipelineLogoLong className="-m-7" />
 
-      {/**
-       * User information section
-       */}
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-0">
-          <h2 className="text-xl font-semibold">User Information</h2>
-          <p className="text-gray-600">
-            Welcome back, <span className="font-semibold">AdminUser</span>
-          </p>
-        </div>
-
-        {/**
-         * Render the users
-         */}
-        {testUsers.map((user, index) => (
-          <div key={index} className="flex items-center">
-            <img
-              src={user.image}
-              alt="Profile"
-              className="mr-4 h-12 w-12 rounded-full"
-            />
-            <div>
-              <p className="text-lg font-semibold">{user.name}</p>
-              <p className="text-gray-600">{user.email}</p>
-              <p className="text-gray-600">
-                Permissions: {user.permissions.join(", ")}
-              </p>
-            </div>
+            <p className="w-full max-w-lg text-center text-base">
+              {session.user.email}
+            </p>
+            <p className="text-brand-neutral-400 w-full max-w-lg truncate text-center text-xs">
+              {session.user.id}
+            </p>
           </div>
-        ))}
-      </div>
 
-      {/**
-       * Create announcement section
-       */}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-0">
-          <h2 className="text-xl font-semibold">Create Announcement</h2>
-          <p className="text-gray-600">
-            Create an announcement to be displayed on the dashboard
-          </p>
+          <div className="flex w-full flex-col items-start justify-start gap-2">
+            <Button
+              color="default"
+              className="w-full disabled:opacity-50"
+              disabled={true}
+            >
+              Announcements
+            </Button>
+
+            <Button
+              as={Link}
+              href="/dashboard/admin/users"
+              color="default"
+              className="w-full"
+            >
+              Manage Users
+            </Button>
+          </div>
         </div>
 
-        <textarea
-          className="mt-1 block w-full rounded-md border border-gray-300 p-2 text-black"
-          placeholder="Enter your announcement here"
-          rows={2} // Adjust if needed
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-        ></textarea>
-
-        <button
-          onClick={handleCreateAnnouncement}
-          className="rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+        <Button
+          onClick={async () => await signOut()}
+          color="primary"
+          className="w-full"
         >
-          Create
-        </button>
+          Sign Out
+        </Button>
       </div>
 
       {/**
-       * Render the announcements
+       * Main Content
        */}
-      {announcements.length > 0 && (
-        <>
-          {announcements.map((announcement) => (
-            <div
-              key={Math.random()}
-              className="flex flex-col gap-2 rounded-md border-2 p-4"
+      <section className="ml-80 flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12">
+        <div className="flex w-full flex-col items-start justify-start gap-1">
+          <h1 className="text-5xl font-bold">Announcements</h1>
+          <p className="w-full max-w-lg text-base">
+            Welcome to the announcements page! Here you can view all of the
+            announcements that have been made.
+          </p>
+
+          <div className="mt-2 flex w-full flex-row items-center justify-start gap-2">
+            <Button
+              as={Link}
+              href="/dashboard/announcements/create"
+              color="primary"
+              className="w-full max-w-52 disabled:opacity-50 sm:max-w-72"
             >
-              <h1 className="text-xl font-semibold">Announcement</h1>
-              {announcement}
-            </div>
-          ))}
-        </>
-      )}
+              Create Announcement
+            </Button>
+            <Input
+              type="search"
+              placeholder="Search"
+              className="w-full"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        {announcements && announcements.length > 0 ? (
+          announcements.map((announcement) => {
+            if (
+              query.length > 0 &&
+              !(announcement.title + announcement.content).includes(query)
+            ) {
+              return null;
+            }
+
+            return (
+              <AnnouncementCard
+                key={announcement.id}
+                announcement={{
+                  ...announcement,
+                  createdAt: new Date(announcement.createdAt),
+                  updatedAt: new Date(announcement.updatedAt),
+                }}
+                user={session.user}
+              />
+            );
+          })
+        ) : (
+          <p>No announcements have been made yet.</p>
+        )}
+      </section>
     </main>
   );
-};
-
-export default DashboardPage;
+}
