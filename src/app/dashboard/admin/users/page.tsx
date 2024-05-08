@@ -177,7 +177,7 @@ function Components() {
   }
 
   return (
-    <main className="flex w-full flex-row items-start justify-start gap-6">
+    <main className="flex min-h-screen w-full flex-row items-start justify-start gap-6">
       {/**
        * Sidebar with the user profile and logout button
        */}
@@ -194,7 +194,7 @@ function Components() {
 
           <div className="flex w-full flex-col items-start justify-start gap-2">
             <Button
-              href="/"
+              href="/dashboard"
               as={Link}
               color="default"
               className="w-full disabled:opacity-50"
@@ -224,7 +224,7 @@ function Components() {
       {/**
        * Main Content
        */}
-      <section className="ml-80 flex w-full flex-col items-start justify-start gap-6 p-12">
+      <section className="ml-80 flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12">
         <div className="flex w-full flex-col items-start justify-start gap-2">
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Admin Dashboard

@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { JSX, useEffect, useState } from "react";
 import { SessionProvider, useSession } from "next-auth/react";
 import { hasAdminPermissions } from "@/lib/utils/permissions";
 import {
@@ -15,9 +15,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import { trpc } from "@/lib/trpc/client";
+import { Announcement } from "@prisma/client";
+import { Status } from "@/types/status";
 import Provider from "@/lib/trpc/Provider";
 import { useRouter } from "next/navigation";
-import { Status } from "@/types/status";
 import { Permission } from "@/types/permission";
 
 export default function Page(): JSX.Element {
@@ -35,10 +36,17 @@ export default function Page(): JSX.Element {
 function Components() {
   const { data: session, status: sessionStatus } = useSession();
 
-  const { mutateAsync: createAnnouncement } =
-    trpc.createAnnouncement.useMutation();
+  const { mutateAsync: getAnnouncement } =
+    trpc.getAnnouncementMutation.useMutation();
 
   const router = useRouter();
+
+  const [announcement, setAnnouncement] = useState<Announcement | null>(null);
+  const [fetchStatus, setFetchStatus] = useState<Status>("idle");
+  const [updateStatus, setUpdateStatus] = useState<Status>("idle");
+
+  const { mutateAsync: updateAnnouncement } =
+    trpc.updateAnnouncement.useMutation();
 
   const schema = z.object({
     title: z.string().min(1).max(100),
@@ -51,16 +59,55 @@ function Components() {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      title: "",
-      content: "",
+      title: announcement?.title,
+      content: announcement?.content,
     },
     resolver: zodResolver(schema),
   });
 
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string>("");
+  useEffect(() => {
+    if (fetchStatus !== "idle") {
+      return;
+    }
 
-  if (sessionStatus === "loading") {
+    // get the announcement id from the url params
+    const urlParams = new URLSearchParams(window.location.search);
+    const announcementId = urlParams.get("id");
+
+    if (!announcementId) {
+      setFetchStatus("error");
+
+      return;
+    }
+
+    setFetchStatus("loading");
+
+    getAnnouncement({ id: announcementId })
+      .then((data) => {
+        if (!data) {
+          setFetchStatus("error");
+
+          return;
+        }
+
+        setAnnouncement({
+          ...data,
+          createdAt: new Date(data.createdAt),
+          updatedAt: new Date(data.updatedAt),
+        });
+
+        // set the form values
+        register("title", { value: data.title });
+        register("content", { value: data.content });
+
+        setFetchStatus("success");
+      })
+      .catch((e) => {
+        setFetchStatus("error");
+      });
+  }, []);
+
+  if (fetchStatus === "loading" || sessionStatus === "loading") {
     return (
       <main className="flex min-h-screen w-screen items-center justify-center">
         <Spinner size="lg" color="primary" />
@@ -112,12 +159,38 @@ function Components() {
     );
   }
 
+  if (!announcement || fetchStatus === "error") {
+    return (
+      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-24">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
+          <div className="flex flex-col items-center gap-1">
+            <h1 className="text-center text-4xl font-bold">
+              Invalid announcement
+            </h1>
+            <p className="text-center text-lg">
+              The announcement you are looking for does not exist.
+            </p>
+          </div>
+
+          <Button
+            color="primary"
+            as={Link}
+            href="/dashboard"
+            className="w-full"
+          >
+            Go back
+          </Button>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="flex min-h-screen w-screen flex-col items-start justify-start gap-10 p-24">
       <div className="flex w-full flex-col items-start justify-start gap-1">
-        <h1 className="text-5xl font-bold">Create Announcement</h1>
+        <h1 className="text-5xl font-bold">Edit Announcement</h1>
         <p className="w-full max-w-lg text-base">
-          Welcome to the create announcement page! Here you can create a new
+          Welcome to the edit announcement page! Here you can edit an existing
           announcement.
         </p>
       </div>
@@ -125,32 +198,37 @@ function Components() {
       <form
         className="flex w-full flex-col items-start justify-start gap-4"
         onSubmit={handleSubmit((data) => {
-          setStatus("loading");
+          setUpdateStatus("loading");
 
-          createAnnouncement({ auth: session.user.secret, announcement: data })
+          updateAnnouncement({
+            auth: session.user.secret,
+            announcement: {
+              id: announcement.id,
+              title: data.title || "",
+              content: data.content || "",
+            },
+          })
             .then(() => {
-              setStatus("success");
+              setUpdateStatus("success");
 
               router.push("/");
             })
-            .catch((error) => {
-              setStatus("error");
-
-              setError(error.message);
+            .catch(() => {
+              setUpdateStatus("error");
             });
         })}
       >
         <Input
           label="Title"
           placeholder="Enter the title of the announcement"
-          {...register("title")}
           errorMessage={<p>{errors.title?.message as string}</p>}
+          {...register("title")}
         />
         <Textarea
           label="Content"
           placeholder="Enter the content of the announcement"
-          {...register("content")}
           errorMessage={<p>{errors.content?.message as string}</p>}
+          {...register("content")}
         />
 
         <div className="flex w-full flex-row items-center justify-center gap-2">
@@ -158,27 +236,25 @@ function Components() {
             type="submit"
             color="primary"
             className="w-full disabled:opacity-50"
-            disabled={status === "loading"}
+            disabled={updateStatus === "loading"}
           >
-            {status === "loading" ? (
+            {updateStatus === "loading" ? (
               <Spinner size="sm" color="white" />
             ) : (
-              "Create Announcement"
+              "Update"
             )}
           </Button>
           <Button
             as={Link}
-            href="/"
+            href="/dashboard"
             color="default"
             className="w-full disabled:opacity-50"
-            disabled={status === "loading"}
+            disabled={updateStatus === "loading"}
           >
             Cancel
           </Button>
         </div>
       </form>
-
-      <p className="text-sm text-red-500">{error}</p>
     </main>
   );
 }
