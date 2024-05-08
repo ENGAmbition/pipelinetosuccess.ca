@@ -98,7 +98,7 @@ function Components() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-24">
+    <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-24">
       <div className="flex w-full flex-col items-start justify-center gap-4 bg-gray-50 p-6 sm:p-8 md:p-12 lg:w-[30rem]">
         <div className="flex w-full flex-col items-start justify-center gap-2">
           <h1 className="text-4xl font-bold">Activate Account</h1>
