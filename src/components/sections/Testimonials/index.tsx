@@ -11,12 +11,12 @@ const TestimonialsSection: FC = (): JSX.Element => {
     >
       <BackgroundLineWave className="absolute left-0 top-0 -z-10" />
 
-      <div className="z-0 flex w-full flex-col items-center gap-1.5">
+      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
         <h3 className="text-xs text-brand-neutral-600">Testimonials</h3>
         <h2 className="text-4xl font-bold text-black">
           Voices of <GradientText>Success</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-center">
+        <p className="mt-1.5 max-w-2xl">
           Discover the powerful testimonials from our community, celebrating the
           transformative journey and success our programs inspire.
         </p>

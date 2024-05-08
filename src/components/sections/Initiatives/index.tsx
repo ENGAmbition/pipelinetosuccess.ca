@@ -11,20 +11,20 @@ const InitiativesSection: FC = (): JSX.Element => {
       id="initiatives"
       className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 p-12 py-20 text-brand-neutral-600"
     >
-      <div className="z-0 flex w-full flex-col items-center gap-1.5">
+      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
         <h3 className="text-xs text-brand-neutral-600">Initiatives</h3>
         <h2 className="text-4xl font-bold text-black">
           Expanding Horizons: Our <GradientText>Initiatives</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-center">
+        <p className="mt-1.5 max-w-2xl">
           Explore our specialized initiatives that seamlessly connect academic
           learning with real-world application, preparing you for professional
           excellence.
         </p>
       </div>
 
-      <div className="mt-16 grid items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:grid-cols-2">
-        <div className="w-[330px] rounded-lg bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7]  p-[0.8px] sm:w-[500px] ">
+      <div className="mt-12 grid items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:mt-16 lg:grid-cols-2">
+        <div className="w-full max-w-lg rounded-lg bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7]  p-[0.8px] sm:w-[500px] ">
           <div className="relative left-[0.8px] top-[0.8px] flex flex-col items-start gap-y-2 rounded-lg bg-brand-neutral-50 p-8">
             <div className="flex flex-row items-center">
               <h1 className="pr-4 text-xl font-semibold lg:text-2xl">
