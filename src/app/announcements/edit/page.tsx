@@ -19,6 +19,7 @@ import { Announcement } from "@prisma/client";
 import { Status } from "@/types/status";
 import Provider from "@/lib/trpc/Provider";
 import { useRouter } from "next/navigation";
+import { Permission } from "@/types/permission";
 
 export default function Page(): JSX.Element {
   return (
@@ -115,6 +116,19 @@ function Components() {
   }
 
   /**
+   * If the user hasn't activated their account, route them to /auth/activate
+   */
+  if (session?.user.permissions.includes(Permission.PENDING_ACTIVATION)) {
+    router.push("/auth/activate");
+
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-24">
+        <Spinner color="primary" size="md" />
+      </main>
+    );
+  }
+
+  /**
    * Verify whether the user has the required permissions to access the page.
    *
    * Required: ADMIN or SUPERADMIN
@@ -135,7 +149,7 @@ function Components() {
           <Button
             color="primary"
             as={Link}
-            href="https://auth.pipelinetosuccess.ca"
+            href="/auth/signin"
             className="w-full"
           >
             Sign in

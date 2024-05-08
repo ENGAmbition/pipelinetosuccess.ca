@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import { User } from "next-auth";
 import { v4 as uuidv4 } from "uuid";
 import { Announcement } from "@prisma/client";
+import { userConfig } from "./config";
 
 export class Prisma extends PrismaClient {
   constructor() {
@@ -119,6 +120,38 @@ export class Prisma extends PrismaClient {
   };
 
   /**
+   * Get all users
+   *
+   * @returns The users
+   */
+  public static readonly getAllUsersSecure = async (): Promise<User[]> => {
+    return await Prisma.findMany("user", {
+      select: {
+        id: true,
+        email: true,
+        permissions: true,
+        createdBy: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+  };
+
+  /**
+   * Delete a user by their id
+   *
+   * @param id The user's id
+   * @returns The deleted user
+   */
+  public static readonly deleteUser = async (
+    id: string,
+  ): Promise<User | null> => {
+    return await Prisma.delete("user", {
+      where: { id },
+    });
+  };
+
+  /**
    * Get an users permissions by their id
    *
    * @param id The user's id
@@ -166,22 +199,51 @@ export class Prisma extends PrismaClient {
   };
 
   /**
+   * Activate a user account
+   *
+   * @param data The activation data
+   * @returns The activated user
+   */
+  public static readonly activateUserAccount = async (data: {
+    email: string;
+    newPassword: string;
+  }): Promise<User | null> => {
+    return await Prisma.update("user", {
+      where: { email: data.email },
+      data: { permissions: ["admin"], password: data.newPassword },
+    });
+  };
+
+  /**
    * Add a new user
    *
    * @param email The user's email
    * @returns The created user
    */
-  public static readonly createUser = async (
-    email: string,
-  ): Promise<User | null> => {
+  public static readonly createUser = async (data: {
+    email: string;
+    createdBy: string;
+  }): Promise<{ tempPassword: string; data: User | null }> => {
     const generatedPassword = uuidv4();
 
-    return await Prisma.create("user", {
+    // bcrypt the password
+    const hashedPassword = await userConfig.passwordHashFunction(
+      generatedPassword,
+      userConfig.passwordSaltRounds,
+    );
+
+    const createdUser = await Prisma.create("user", {
       data: {
-        email,
-        password: generatedPassword,
+        email: data.email,
+        createdBy: data.createdBy,
+        password: hashedPassword,
       },
     });
+
+    return {
+      tempPassword: generatedPassword,
+      data: createdUser as User | null,
+    };
   };
 
   /**

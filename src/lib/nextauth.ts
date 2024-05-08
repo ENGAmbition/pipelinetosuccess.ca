@@ -48,7 +48,7 @@ export const handler = NextAuth({
           email: credentials.email,
         });
 
-        if (!res.success || !res.user?.password) {
+        if (!res.user?.password) {
           return null;
         }
 

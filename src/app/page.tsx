@@ -10,6 +10,8 @@ import Link from "next/link";
 import { User } from "next-auth";
 import { trpc } from "@/lib/trpc/client";
 import Provider from "@/lib/trpc/Provider";
+import { Permission } from "@/types/permission";
+import { useRouter } from "next/navigation";
 
 export default function Page(): JSX.Element {
   return (
@@ -30,12 +32,27 @@ function Components() {
   const { data: announcements, status } =
     trpc.getAllAnnouncementsQuery.useQuery();
 
+  const router = useRouter();
+
   const [query, setQuery] = useState<string>("");
 
   if (status === "loading" || sessionStatus === "loading") {
     return (
       <main className="flex min-h-screen w-screen items-center justify-center">
         <Spinner size="lg" color="primary" />
+      </main>
+    );
+  }
+
+  /**
+   * If the user hasn't activated their account, route them to /auth/activate
+   */
+  if (session?.user.permissions.includes(Permission.PENDING_ACTIVATION)) {
+    router.push("/auth/activate");
+
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-24">
+        <Spinner color="primary" size="md" />
       </main>
     );
   }
@@ -58,7 +75,12 @@ function Components() {
             </p>
           </div>
 
-          <Button color="primary" as={Link} href="/signin" className="w-full">
+          <Button
+            color="primary"
+            as={Link}
+            href="/auth/signin"
+            className="w-full"
+          >
             Sign in
           </Button>
         </div>
@@ -93,7 +115,7 @@ function Components() {
 
             <Button
               as={Link}
-              href={`/users`}
+              href={`/admin/users`}
               color="default"
               className="w-full"
             >
