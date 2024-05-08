@@ -23,8 +23,7 @@ A massive thanks to all of the Engineering Ambition team member for contributing
 - Moulik @Moulik-Budhiraja
 
 ## Design
-This is the Figma design by @QasMob @magnifiques and @mahiibah
-https://www.figma.com/file/eau6aU9mmStKtNRYPOCm6a/Pipeline-Project?type=design&node-id=1%3A9&mode=design&t=G3LMlQuTWZqVXcR5-1
+This is the Figma design by @QasMob @magnifiques and @mahiibah visit it [here](https://www.figma.com/file/Nhsk6vb1hrUbarDwQvmcxn/Pipeline-to-Success-Project-(by-Mobeen%2C-Mahibah%2C-Arpit)?type=design&node-id=0%3A1&mode=design&t=mVoaT3BquP40qJmZ-1)
 
 ## GitHub Workflow
 When making changes to the library, you should create a new branch for your changes.
