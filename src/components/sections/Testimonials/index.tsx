@@ -7,7 +7,7 @@ const TestimonialsSection: FC = (): JSX.Element => {
   return (
     <section
       id="testimonials"
-      className="relative z-0 flex h-fit w-screen flex-col items-center bg-white p-12 py-20 text-brand-neutral-600"
+      className="relative z-0 flex h-fit w-screen flex-col items-center bg-white p-12 py-20 text-brand-neutral-600 sm:px-16"
     >
       <BackgroundLineWave className="absolute left-0 top-0 -z-10" />
 
@@ -22,7 +22,7 @@ const TestimonialsSection: FC = (): JSX.Element => {
         </p>
       </div>
 
-      <div className="mx-32 mt-16 flex w-full flex-col gap-16 px-7">
+      <div className="mt-16 flex w-full flex-col gap-16 px-7">
         <div className="flex w-full gap-4 sm:w-3/5">
           <Image
             src="/images/testimonials/profile-1.jpg"
