@@ -8,13 +8,15 @@ const AboutSection: FC = (): JSX.Element => {
       id="about"
       className="relative z-0 flex w-screen flex-col items-center bg-white p-12 py-20 text-brand-neutral-600"
     >
-      <h3 className="text-xs text-gray-500">About Us</h3>
-      <h2 className="mt-1 text-center text-4xl font-bold text-black">
-        Discover Our <GradientText>Identity</GradientText>
-      </h2>
-      <p className="mt-4 w-full max-w-lg text-center">
-        To Strive. To Create. To Serve. By Gryphons, For Gryphons.
-      </p>
+      <div className="z-0 flex w-full flex-col items-center gap-1.5">
+        <h3 className="text-xs text-brand-neutral-600">About Us</h3>
+        <h2 className="text-4xl font-bold text-black">
+          Discover Our <GradientText>Identity</GradientText>
+        </h2>
+        <p className="mt-1.5 max-w-2xl text-center">
+          To Strive. To Create. To Serve. By Gryphons, For Gryphons.
+        </p>
+      </div>
 
       <div className="mt-16 flex flex-row items-start justify-start gap-12">
         <div className="flex w-full max-w-2xl flex-col items-start justify-start gap-6">

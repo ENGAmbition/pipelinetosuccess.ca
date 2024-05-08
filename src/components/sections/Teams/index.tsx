@@ -12,19 +12,19 @@ const TeamsSection: FC = (): JSX.Element => {
       id="teams"
       className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 p-12 py-20 text-brand-neutral-600"
     >
-      <div className="z-0 flex flex-col items-center justify-center pb-12 text-brand-neutral-600">
-        <h3 className="text-xs text-gray-500">Our Team</h3>
-        <h2 className="mt-1 text-center text-4xl font-bold text-black">
+      <div className="z-0 flex flex-col items-center justify-center gap-1.5">
+        <h3 className="text-xs text-brand-neutral-600">Our Team</h3>
+        <h2 className="text-center text-4xl font-bold text-black">
           Join Our Wonderful <GradientText>Team!</GradientText>
         </h2>
-        <p className="mt-4 w-full max-w-[40rem] text-center">
+        <p className="mt-1.5 w-full max-w-[40rem] text-center">
           Seeking motivated individuals for diverse roles in our team. Open to
           students, professionals, and volunteers eager to contribute to our
           success. Explore opportunities and embrace challenges.
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-7">
+      <div className="mt-16 flex flex-wrap items-center justify-center gap-7">
         <TeamCard
           title="Web/Graphics Designer"
           content="Join us if you love crafting visually

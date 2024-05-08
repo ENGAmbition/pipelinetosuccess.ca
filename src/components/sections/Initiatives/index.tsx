@@ -11,15 +11,17 @@ const InitiativesSection: FC = (): JSX.Element => {
       id="initiatives"
       className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 p-12 py-20 text-brand-neutral-600"
     >
-      <h3 className="text-xs text-gray-500">Initiatives</h3>
-      <h2 className="mt-1 text-center text-4xl font-bold text-black">
-        Expanding Horizons: Our <GradientText>Initiatives</GradientText>
-      </h2>
-      <p className="mt-4 w-full max-w-lg text-center">
-        Explore our specialized initiatives that seamlessly connect academic
-        learning with real-world application, preparing you for professional
-        excellence.
-      </p>
+      <div className="z-0 flex w-full flex-col items-center gap-1.5">
+        <h3 className="text-xs text-brand-neutral-600">Initiatives</h3>
+        <h2 className="text-4xl font-bold text-black">
+          Expanding Horizons: Our <GradientText>Initiatives</GradientText>
+        </h2>
+        <p className="mt-1.5 max-w-2xl text-center">
+          Explore our specialized initiatives that seamlessly connect academic
+          learning with real-world application, preparing you for professional
+          excellence.
+        </p>
+      </div>
 
       <div className="mt-16 grid items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:grid-cols-2">
         <div className="w-[330px] rounded-lg bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7]  p-[0.8px] sm:w-[500px] ">
