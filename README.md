@@ -1,6 +1,6 @@
-# dashboard.pipelinetosuccess.ca
+# pipelinetosuccess.ca
 
-dashboard.pipelinetosuccess.ca
+pipelinetosuccess.ca
 
 ## GitHub Workflow
 
