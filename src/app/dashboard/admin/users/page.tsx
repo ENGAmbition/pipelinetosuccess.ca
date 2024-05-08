@@ -1,0 +1,687 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  Button,
+  Input,
+  NextUIProvider,
+  Navbar,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
+  Spinner,
+  NavbarMenu,
+  NavbarMenuItem,
+  NavbarMenuToggle,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  Skeleton,
+  useDisclosure,
+  ModalContent,
+} from "@nextui-org/react";
+import type { User } from "@prisma/client";
+import { SessionProvider, signOut, useSession } from "next-auth/react";
+import { Status } from "@/types/status";
+import CopyIcon from "@/components/icons/CopyIcon";
+import { hasAdminPermissions } from "@/lib/utils/permissions";
+import { trpc } from "@/lib/trpc/client";
+import Provider from "@/lib/trpc/Provider";
+import { Permission } from "@/types/permission";
+import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
+
+export default function Page() {
+  return (
+    <Provider>
+      <SessionProvider>
+        <NextUIProvider>
+          <Components />
+        </NextUIProvider>
+      </SessionProvider>
+    </Provider>
+  );
+}
+
+function Components() {
+  const [users, setUsers] = useState<User[]>([]);
+  const [email, setEmail] = useState<string>("");
+  const [error, setError] = useState<String>("");
+  const [copiedPassword, setCopiedPassword] = useState<boolean>(false);
+  const [newUserPassword, setNewUserPassword] = useState<string>("");
+
+  const [makeAdminStatus, setMakeAdminStatus] = useState<Status>("idle");
+  const [deleteUserStatus, setDeleteUserStatus] = useState<Status>("idle");
+  const [addUserStatus, setAddUserStatus] = useState<Status>("idle");
+  const [getUsersStatus, setGetUsersStatus] = useState<Status>("idle");
+
+  const [user, setUser] = useState<User | null>(null);
+  const [query, setQuery] = useState<string>("");
+
+  const { data: session, status } = useSession();
+
+  const { mutateAsync: createUser } = trpc.createUser.useMutation();
+  const { mutateAsync: getManyUsers } = trpc.getManyUsers.useMutation();
+  const { mutateAsync: deleteUser } = trpc.deleteUser.useMutation();
+  const { mutateAsync: updatePermissions } =
+    trpc.updatePermissions.useMutation();
+
+  const {
+    isOpen: isMakeAdminModalOpen,
+    onOpen: onMakeAdminModalOpen,
+    onClose: onMakeAdminModalClose,
+  } = useDisclosure();
+
+  const {
+    isOpen: isDeleteUserModalOpen,
+    onOpen: onDeleteUserModalOpen,
+    onClose: onDeleteUserModalClose,
+  } = useDisclosure();
+
+  const {
+    isOpen: isRemoveAdminModalOpen,
+    onOpen: onRemoveAdminModalOpen,
+    onClose: onRemoveAdminModalClose,
+  } = useDisclosure();
+
+  const {
+    isOpen: isAddUserModalOpen,
+    onOpen: onAddUserModalOpen,
+    onClose: onAddUserModalClose,
+  } = useDisclosure();
+
+  useEffect(() => {
+    if (getUsersStatus !== "idle" || status !== "authenticated" || !session) {
+      return;
+    }
+
+    setGetUsersStatus("loading");
+
+    getManyUsers({ auth: session.user.secret })
+      .then((res) => {
+        // convert the updatedAt and createdAt to a date object
+        setUsers(
+          res.users.map((user) => ({
+            ...user,
+            createdAt: new Date(user.createdAt),
+            updatedAt: new Date(user.updatedAt),
+          })),
+        );
+
+        setGetUsersStatus("success");
+      })
+      .catch(() => {
+        setGetUsersStatus("error");
+      });
+  }, [getUsersStatus, session, status]);
+
+  if (status === "loading") {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-24">
+        <Spinner color="primary" size="md" />
+      </main>
+    );
+  }
+
+  if (status === "unauthenticated" || !session) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-24">
+        <div className="flex flex-col items-center justify-center gap-2">
+          <h1 className="text-center text-3xl font-bold md:text-4xl">
+            Invalid session. Please sign in.
+          </h1>
+          <p className="text-brand-neutral-400 text-center text-sm">
+            You need to sign in to view this page.
+          </p>
+        </div>
+
+        <Button
+          color="primary"
+          className="w-full max-w-60"
+          as={Link}
+          href="/auth/signin"
+        >
+          Sign in
+        </Button>
+      </main>
+    );
+  }
+
+  /**
+   * Store whether the user is an admin.
+   */
+  const isAdmin = hasAdminPermissions(session.user.permissions);
+
+  if (!isAdmin) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-24">
+        <div className="flex flex-col items-center justify-center gap-2">
+          <h1 className="text-center text-3xl font-bold md:text-4xl">
+            Unauthorized.
+          </h1>
+          <p className="text-brand-neutral-400 text-center text-sm">
+            You don&apos;t have permission to see this page. Admin is required.
+          </p>
+        </div>
+
+        <Button
+          color="primary"
+          className="w-full max-w-60"
+          as={Link}
+          href="/auth/signin"
+        >
+          Sign in
+        </Button>
+      </main>
+    );
+  }
+
+  return (
+    <main className="flex min-h-screen w-full flex-row items-start justify-start gap-6">
+      {/**
+       * Sidebar with the user profile and logout button
+       */}
+      <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
+        <div className="flex w-full flex-col items-start justify-start gap-12">
+          <div className="flex w-full flex-col items-center justify-center gap-1">
+            <PipelineLogoLong className="-m-7" />
+
+            <p className="w-full max-w-lg text-center text-base">
+              {session.user.email}
+            </p>
+            <p className="text-brand-neutral-400 w-full max-w-lg truncate text-center text-xs">
+              {session.user.id}
+            </p>
+          </div>
+
+          <div className="flex w-full flex-col items-start justify-start gap-2">
+            <Button
+              href="/dashboard"
+              as={Link}
+              color="default"
+              className="w-full disabled:opacity-50"
+            >
+              Announcements
+            </Button>
+
+            <Button
+              color="default"
+              className="w-full disabled:opacity-50"
+              disabled={true}
+            >
+              Manage Users
+            </Button>
+          </div>
+        </div>
+
+        <Button
+          onClick={async () => await signOut()}
+          color="primary"
+          className="w-full"
+        >
+          Sign Out
+        </Button>
+      </div>
+
+      {/**
+       * Main Content
+       */}
+      <section className="ml-80 flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12">
+        <div className="flex w-full flex-col items-start justify-start gap-2">
+          <h1 className="text-center text-3xl font-bold md:text-4xl">
+            Admin Dashboard
+          </h1>
+          <p className="text-brand-neutral-400 text-sm">
+            Manage users and other admin settings.
+          </p>
+        </div>
+
+        <div className="flex w-full flex-col items-start justify-center gap-7">
+          <div className="flex w-full flex-col items-start justify-start gap-4">
+            <div className="flex w-full flex-col items-start justify-start gap-1">
+              <h2 className="text-xl font-bold">Create a new user</h2>
+              <p className="text-brand-neutral-400 w-full max-w-xl text-sm">
+                Enter the email of the user you would like to create. A
+                temporary password will be generated which they can use to login
+                and change their password.
+              </p>
+            </div>
+
+            <Input
+              label="Email"
+              type="email"
+              // create a config for this (zod + react-hook-form)
+              minLength={8}
+              maxLength={255}
+              className="w-full"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+              }}
+            />
+
+            <Button
+              size="md"
+              className="w-full disabled:opacity-50"
+              color="primary"
+              disabled={addUserStatus === "loading"}
+              onClick={async () => {
+                if (email.length < 8) {
+                  setError("Email must be at least 8 characters.");
+                  setAddUserStatus("error");
+
+                  return;
+                }
+
+                if (email.length > 255) {
+                  setError("Email must be at most 255 characters.");
+                  setAddUserStatus("error");
+
+                  return;
+                }
+
+                setAddUserStatus("loading");
+
+                if (users.find((user) => user.email === email)) {
+                  setError("User already exists.");
+                  setAddUserStatus("error");
+
+                  return;
+                }
+
+                await createUser({
+                  auth: session.user.secret,
+                  email,
+                })
+                  .then((res) => {
+                    setNewUserPassword(res.user.tempPassword);
+
+                    setUsers([
+                      ...users,
+                      {
+                        ...res.user.data,
+                        createdAt: new Date(res.user.data.createdAt),
+                        updatedAt: new Date(res.user.data.updatedAt),
+                      },
+                    ]);
+
+                    setAddUserStatus("success");
+                    setError("");
+
+                    onAddUserModalOpen();
+                  })
+                  .catch((error) => {
+                    setError(error.message);
+                    setAddUserStatus("error");
+                  });
+              }}
+            >
+              {addUserStatus === "loading" ? (
+                <Spinner color="white" size="sm" />
+              ) : (
+                "Create user"
+              )}
+            </Button>
+
+            {error && (
+              <p className="text-sm text-red-500">An error occurred: {error}</p>
+            )}
+          </div>
+
+          <div className="flex w-full flex-col items-start justify-start gap-1">
+            <h2 className="text-xl font-bold">Users</h2>
+            <p className="text-brand-neutral-400 text-sm">
+              View and manage all users in the system.
+            </p>
+            <Input
+              label="Search"
+              placeholder="Search for an user"
+              className="mt-2 w-full"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+
+          <div className="flex w-full flex-wrap items-start justify-start gap-4">
+            {users
+              .filter((user) =>
+                user.email.toLowerCase().includes(query.toLowerCase()),
+              )
+              .map((user) => (
+                <div
+                  key={user.id}
+                  className="bg-brand-neutral-50 relative flex h-full max-h-72 w-full min-w-fit flex-col items-start justify-start gap-3 rounded-xl p-4 lg:max-w-72"
+                >
+                  <div className="flex flex-row items-center justify-start gap-2">
+                    {user.permissions.length > 0 ? (
+                      user.permissions.map((permission) => (
+                        <p
+                          key={permission}
+                          className="text-brand-neutral-700 rounded-xl border px-2 py-1 text-xs"
+                        >
+                          {permission.toUpperCase()}
+                        </p>
+                      ))
+                    ) : (
+                      <p className="text-brand-neutral-700 rounded-xl border px-2 py-1 text-xs">
+                        USER
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex w-full flex-col items-start justify-start gap-1">
+                    <h1 className="text-2xl font-bold">
+                      {user.email.split("@")[0]}
+                    </h1>
+                    <p className="text-brand-neutral-400 text-sm">
+                      {user.email}
+                    </p>
+                  </div>
+
+                  <p className="text-brand-neutral-400 w-full truncate text-xs lg:max-w-72">
+                    This user was created{" "}
+                    {new Date(user.createdAt).toLocaleDateString()} by
+                    <br />
+                    <strong>{user.createdBy ?? "unknown"}</strong>
+                  </p>
+
+                  <div className="mt-4 flex flex-row items-center justify-start gap-2">
+                    <Button
+                      size="sm"
+                      className="w-32 disabled:opacity-50"
+                      color="default"
+                      disabled={
+                        user.id === session.user.id ||
+                        user.permissions.includes(Permission.SUPERADMIN)
+                      }
+                      onClick={() => {
+                        setUser(user);
+
+                        if (user.permissions.includes("admin")) {
+                          return onRemoveAdminModalOpen();
+                        }
+
+                        onMakeAdminModalOpen();
+                      }}
+                    >
+                      {hasAdminPermissions(user.permissions as Permission[])
+                        ? "Remove admin"
+                        : "Make admin"}
+                    </Button>
+
+                    <Button
+                      size="sm"
+                      className="w-40 disabled:opacity-50"
+                      disabled={
+                        user.id === session.user.id ||
+                        user.permissions.includes(Permission.SUPERADMIN)
+                      }
+                      color="danger"
+                      onClick={() => {
+                        setUser(user);
+
+                        onDeleteUserModalOpen();
+                      }}
+                    >
+                      Delete user
+                    </Button>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+
+        <Modal
+          size="lg"
+          isDismissable={false}
+          isOpen={isAddUserModalOpen}
+          onClose={onAddUserModalClose}
+        >
+          <ModalContent>
+            {(onClose) => (
+              <>
+                <ModalHeader>User created</ModalHeader>
+                <ModalBody>
+                  <p>
+                    The user has been created successfully. Below is a temporary
+                    password which they can use to login.{" "}
+                    <strong>Please copy it and send it to them.</strong>
+                    <br />
+                    <br />
+                    Once you close this modal, you will not be able to see this
+                    password again.
+                  </p>
+
+                  <p className="text-brand-neutral-400 mt-4 text-sm">
+                    Password for {email}:
+                  </p>
+                  <div className="flex flex-row items-center justify-between gap-2 rounded-xl border p-2">
+                    <p className="truncate text-sm">{newUserPassword}</p>
+                    <div className="flex flex-row items-center justify-center gap-2">
+                      <CopyIcon
+                        className="hover:bg-brand-neutral-100 cursor-pointer rounded-lg p-1 duration-300 ease-in-out"
+                        onClick={() => {
+                          navigator.clipboard.writeText(newUserPassword);
+
+                          setCopiedPassword(true);
+
+                          setTimeout(() => {
+                            setCopiedPassword(false);
+                          }, 2000);
+                        }}
+                      />
+
+                      {copiedPassword && <p className="text-sm">Copied!</p>}
+                    </div>
+                  </div>
+                </ModalBody>
+                <ModalFooter>
+                  <Button
+                    color="warning"
+                    className="text-white"
+                    onPress={() => {
+                      setNewUserPassword("");
+                      setEmail("");
+
+                      onClose();
+                    }}
+                  >
+                    Close
+                  </Button>
+                </ModalFooter>
+              </>
+            )}
+          </ModalContent>
+        </Modal>
+
+        {user && (
+          <>
+            <Modal
+              size="lg"
+              isOpen={isMakeAdminModalOpen}
+              onClose={onMakeAdminModalClose}
+            >
+              <ModalContent>
+                {(onClose) => (
+                  <>
+                    <ModalHeader>Make user an admin</ModalHeader>
+                    <ModalBody>
+                      <p>
+                        Are you sure you want to make this user an admin? They
+                        will have access to all admin features.
+                      </p>
+                    </ModalBody>
+                    <ModalFooter>
+                      <Button color="default" onPress={onClose}>
+                        Cancel
+                      </Button>
+                      <Button
+                        color="primary"
+                        className="disabled:opacity-50"
+                        disabled={makeAdminStatus === "loading"}
+                        onClick={async () => {
+                          setMakeAdminStatus("loading");
+
+                          await updatePermissions({
+                            userId: user.id,
+                            permissions: ["admin"],
+                          })
+                            .then((res) => {
+                              const newUsers = users.map((user) =>
+                                user.id === res.user.id
+                                  ? {
+                                      ...res.user,
+                                      createdAt: new Date(res.user.createdAt),
+                                      updatedAt: new Date(res.user.updatedAt),
+                                    }
+                                  : user,
+                              );
+
+                              setUsers(newUsers);
+                              setMakeAdminStatus("success");
+
+                              onMakeAdminModalClose();
+                            })
+                            .catch(() => {
+                              setMakeAdminStatus("error");
+                            });
+                        }}
+                      >
+                        {makeAdminStatus === "loading" ? (
+                          <Spinner color="white" size="sm" />
+                        ) : (
+                          "Make admin"
+                        )}
+                      </Button>
+                    </ModalFooter>
+                  </>
+                )}
+              </ModalContent>
+            </Modal>
+
+            <Modal
+              size="lg"
+              isOpen={isDeleteUserModalOpen}
+              onClose={onDeleteUserModalClose}
+            >
+              <ModalContent>
+                {(onClose) => (
+                  <>
+                    <ModalHeader>Delete user</ModalHeader>
+                    <ModalBody>
+                      <p>
+                        Are you sure you want to delete this user? This action
+                        cannot be undone.
+                      </p>
+                    </ModalBody>
+                    <ModalFooter>
+                      <Button color="default" onPress={onClose}>
+                        Cancel
+                      </Button>
+                      <Button
+                        color="danger"
+                        disabled={deleteUserStatus === "loading"}
+                        className="disabled:opacity-50"
+                        onClick={async () => {
+                          setDeleteUserStatus("loading");
+
+                          await deleteUser({
+                            auth: session.user.secret,
+                            userId: user.id,
+                          })
+                            .then((res) => {
+                              const newUsers = users.filter(
+                                (user) => user.id !== res.user.id,
+                              );
+
+                              setUsers(newUsers);
+                              setDeleteUserStatus("success");
+
+                              onDeleteUserModalClose();
+                            })
+                            .catch(() => {
+                              setDeleteUserStatus("error");
+                            });
+                        }}
+                      >
+                        {deleteUserStatus === "loading" ? (
+                          <Spinner color="white" size="sm" />
+                        ) : (
+                          "Delete"
+                        )}
+                      </Button>
+                    </ModalFooter>
+                  </>
+                )}
+              </ModalContent>
+            </Modal>
+
+            <Modal
+              size="lg"
+              isOpen={isRemoveAdminModalOpen}
+              onClose={onRemoveAdminModalClose}
+            >
+              <ModalContent>
+                {(onClose) => (
+                  <>
+                    <ModalHeader>Remove admin</ModalHeader>
+                    <ModalBody>
+                      <p>
+                        Are you sure you want to remove this user&apos;s admin
+                        privileges? They will no longer have access to admin
+                        features.
+                      </p>
+                    </ModalBody>
+                    <ModalFooter>
+                      <Button color="default" onPress={onClose}>
+                        Cancel
+                      </Button>
+                      <Button
+                        color="danger"
+                        disabled={makeAdminStatus === "loading"}
+                        className="disabled:opacity-50"
+                        onClick={async () => {
+                          setMakeAdminStatus("loading");
+
+                          await updatePermissions({
+                            userId: user.id,
+                            permissions: [],
+                          })
+                            .then((res) => {
+                              const newUsers = users.map((user) =>
+                                user.id === res.user.id
+                                  ? {
+                                      ...res.user,
+                                      createdAt: new Date(res.user.createdAt),
+                                      updatedAt: new Date(res.user.updatedAt),
+                                    }
+                                  : user,
+                              );
+
+                              setUsers(newUsers);
+                              setMakeAdminStatus("success");
+
+                              onRemoveAdminModalClose();
+                            })
+                            .catch(() => {
+                              setMakeAdminStatus("error");
+                            });
+                        }}
+                      >
+                        {makeAdminStatus === "loading" ? (
+                          <Spinner color="white" size="sm" />
+                        ) : (
+                          "Remove admin"
+                        )}
+                      </Button>
+                    </ModalFooter>
+                  </>
+                )}
+              </ModalContent>
+            </Modal>
+          </>
+        )}
+      </section>
+    </main>
+  );
+}

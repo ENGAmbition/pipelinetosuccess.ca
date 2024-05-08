@@ -7,20 +7,14 @@ declare module "next-auth" {
    * Returned by `useSession`, `getSession` and received as a prop on the `SessionProvider` React Context
    */
   interface User {
-    //
-    // Unique identifiers for the user (email, id, secret)
     id: string;
     secret: string;
     email: string;
-    //
-    // Announcements and permissions
-    //
+    createdAt: string;
+    updatedAt: string;
+    createdBy: string;
+    password: string;
     permissions: Permission[];
-    announcements: Announcement[];
-    //
-    // Encrypted password (bcrypt)
-    //
-    password?: string;
   }
 
   interface Session {

@@ -1,29 +1,48 @@
+"use client";
+
+import {
+  HeroSection,
+  ProgramsSection,
+  AboutSection,
+  InitiativesSection,
+  TestimonialsSection,
+  TeamsSection,
+  UpdatesSection,
+  FooterSection,
+} from "@/components/sections";
+import { Navbar } from "@/components/ui/Navbar";
+import Provider from "@/lib/trpc/Provider";
+import { NextUIProvider } from "@nextui-org/react";
+import { SessionProvider } from "next-auth/react";
 import { JSX } from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/router";
-import { hasPermissions } from "@/lib/utils/hasPermissions";
-import { Permission } from "@/types/permission";
 
 export default function Page(): JSX.Element {
-  const { data: session } = useSession();
-  const router = useRouter();
-
-  // user does not have required permissions, redirect to home page
-  if (!session || !hasPermissions(session.user.permissions, Permission.ADMIN) && !hasPermissions(session.user.permissions, Permission.SUPERADMIN)) {
-    router.push("/");
-    return <></>;
-  }
-
-  // If user has required permissions, render the page
   return (
-    <>
-      <Components />
-    </>
+    <Provider>
+      <NextUIProvider>
+        <SessionProvider>
+          <Components />
+        </SessionProvider>
+      </NextUIProvider>
+    </Provider>
   );
 }
 
 function Components() {
   return (
-    <main className="flex min-h-screen w-screen flex-col items-center justify-center gap-10 p-24"></main>
+    <>
+      <Navbar />
+
+      <main className="mx-auto mt-20 flex min-h-screen w-fit flex-col lg:w-fit">
+        <HeroSection />
+        <ProgramsSection />
+        <AboutSection />
+        <InitiativesSection />
+        <TestimonialsSection />
+        <TeamsSection />
+        <UpdatesSection />
+        <FooterSection />
+      </main>
+    </>
   );
 }
