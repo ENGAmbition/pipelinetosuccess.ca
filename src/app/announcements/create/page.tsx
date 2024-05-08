@@ -1,29 +1,170 @@
-import { JSX } from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/router";
-import { hasPermissions } from "@/lib/utils/hasPermissions";
-import { Permission } from "@/types/permission";
+"use client";
+
+import { JSX, useState } from "react";
+import { SessionProvider, useSession } from "next-auth/react";
+import { hasAdminPermissions } from "@/lib/utils/permissions";
+import {
+  Button,
+  Input,
+  Link,
+  NextUIProvider,
+  Spinner,
+  Textarea,
+} from "@nextui-org/react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import z from "zod";
+import { trpc } from "@/lib/trpc/client";
+import Provider from "@/lib/trpc/Provider";
+import { useRouter } from "next/navigation";
+import { Status } from "@/types/status";
 
 export default function Page(): JSX.Element {
-  const { data: session } = useSession();
-  const router = useRouter();
-
-  // user does not have required permissions, redirect to home page
-  if (!session || !hasPermissions(session.user.permissions, Permission.ADMIN) && !hasPermissions(session.user.permissions, Permission.SUPERADMIN)) {
-    router.push("/");
-    return <></>;
-  }
-
-  // If user has required permissions, render the page
   return (
-    <>
-      <Components />
-    </>
+    <Provider>
+      <NextUIProvider>
+        <SessionProvider>
+          <Components />
+        </SessionProvider>
+      </NextUIProvider>
+    </Provider>
   );
 }
 
 function Components() {
+  const { data: session, status: sessionStatus } = useSession();
+
+  const { mutateAsync: createAnnouncement } =
+    trpc.createAnnouncement.useMutation();
+
+  const router = useRouter();
+
+  const schema = z.object({
+    title: z.string().min(1).max(100),
+    content: z.string().min(1).max(500),
+  });
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      title: "",
+      content: "",
+    },
+    resolver: zodResolver(schema),
+  });
+
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string>("");
+
+  if (sessionStatus === "loading") {
+    return (
+      <main className="flex min-h-screen w-screen items-center justify-center">
+        <Spinner size="lg" color="primary" />
+      </main>
+    );
+  }
+
+  /**
+   * Verify whether the user has the required permissions to access the page.
+   *
+   * Required: ADMIN or SUPERADMIN
+   */
+  if (!session || !hasAdminPermissions(session.user.permissions)) {
+    return (
+      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-24">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
+          <div className="flex flex-col items-center gap-1">
+            <h1 className="text-center text-4xl font-bold">
+              Invalid permissions
+            </h1>
+            <p className="text-center text-lg">
+              You do not have the required permissions to access this page.
+            </p>
+          </div>
+
+          <Button
+            color="primary"
+            as={Link}
+            href="https://auth.pipelinetosuccess.ca"
+            className="w-full"
+          >
+            Sign in
+          </Button>
+        </div>
+      </main>
+    );
+  }
+
   return (
-    <main className="flex min-h-screen w-screen flex-col items-center justify-center gap-10 p-24"></main>
+    <main className="flex min-h-screen w-screen flex-col items-start justify-start gap-10 p-24">
+      <div className="flex w-full flex-col items-start justify-start gap-1">
+        <h1 className="text-5xl font-bold">Create Announcement</h1>
+        <p className="w-full max-w-lg text-base">
+          Welcome to the create announcement page! Here you can create a new
+          announcement.
+        </p>
+      </div>
+
+      <form
+        className="flex w-full flex-col items-start justify-start gap-4"
+        onSubmit={handleSubmit((data) => {
+          setStatus("loading");
+
+          createAnnouncement({ auth: session.user.secret, announcement: data })
+            .then(() => {
+              setStatus("success");
+
+              router.push("/");
+            })
+            .catch((error) => {
+              setStatus("error");
+
+              setError(error.message);
+            });
+        })}
+      >
+        <Input
+          label="Title"
+          placeholder="Enter the title of the announcement"
+          {...register("title")}
+          errorMessage={<p>{errors.title?.message as string}</p>}
+        />
+        <Textarea
+          label="Content"
+          placeholder="Enter the content of the announcement"
+          {...register("content")}
+          errorMessage={<p>{errors.content?.message as string}</p>}
+        />
+
+        <div className="flex w-full flex-row items-center justify-center gap-2">
+          <Button
+            type="submit"
+            color="primary"
+            className="w-full disabled:opacity-50"
+            disabled={status === "loading"}
+          >
+            {status === "loading" ? (
+              <Spinner size="sm" color="white" />
+            ) : (
+              "Create Announcement"
+            )}
+          </Button>
+          <Button
+            as={Link}
+            href="/"
+            color="default"
+            className="w-full disabled:opacity-50"
+            disabled={status === "loading"}
+          >
+            Cancel
+          </Button>
+        </div>
+      </form>
+
+      <p className="text-sm text-red-500">{error}</p>
+    </main>
   );
 }

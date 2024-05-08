@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { User } from "next-auth";
 import { v4 as uuidv4 } from "uuid";
+import { Announcement } from "@prisma/client";
 
 export class Prisma extends PrismaClient {
   constructor() {
@@ -198,6 +199,84 @@ export class Prisma extends PrismaClient {
         email: true,
         permissions: true,
       },
+    });
+  };
+
+  /**
+   * Get all announcements
+   *
+   * @returns The announcements
+   */
+  public static readonly getAnnouncements = async (): Promise<
+    Announcement[]
+  > => {
+    return await Prisma.findMany("announcement", {});
+  };
+
+  /**
+   * Get an announcement by its id
+   *
+   * @param id The announcement's id
+   * @returns The announcement
+   */
+  public static readonly getAnnouncementById = async (
+    id: string,
+  ): Promise<Announcement | null> => {
+    return await Prisma.findOne("announcement", {
+      where: { id },
+    });
+  };
+
+  /**
+   * Create an announcement
+   *
+   * @param title The announcement's title
+   * @param content The announcement's content
+   * @returns The created announcement
+   */
+  public static readonly createAnnouncement = async (data: {
+    title: string;
+    content: string;
+    author: string;
+    id: string;
+  }): Promise<Announcement | null> => {
+    return await Prisma.create("announcement", {
+      data,
+    });
+  };
+
+  /**
+   * Update an announcement
+   *
+   * @param id The announcement's id
+   * @param data The announcement's new data
+   * @returns The updated announcement
+   */
+  public static readonly updateAnnouncement = async (data: {
+    id: string;
+    title: string;
+    content: string;
+  }): Promise<Announcement | null> => {
+    return await Prisma.update("announcement", {
+      where: { id: data.id },
+      data: {
+        title: data.title,
+        content: data.content,
+      },
+    });
+  };
+
+  /**
+   * Delete an announcement
+   *
+   * @param id The announcement's id
+   * @returns The deleted announcement
+   */
+  public static readonly deleteAnnouncement = async (
+    id: string,
+  ): Promise<Announcement | null> => {
+    return await Prisma.delete("announcement", {
+      where: { id },
     });
   };
 }
