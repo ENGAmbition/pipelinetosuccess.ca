@@ -93,7 +93,7 @@ function Components() {
       {/**
        * Sidebar with the user profile and logout button
        */}
-      <div className="flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
+      <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r p-4">
         <div className="flex w-full flex-col items-start justify-start gap-12">
           <div className="flex w-full flex-col items-start justify-start gap-1">
             <h1 className="text-2xl font-bold">Dashboard</h1>
@@ -136,7 +136,7 @@ function Components() {
       {/**
        * Main Content
        */}
-      <section className="flex w-full flex-col items-start justify-start gap-6 p-12">
+      <section className="ml-80 flex w-full flex-col items-start justify-start gap-6 p-12">
         <div className="flex w-full flex-col items-start justify-start gap-1">
           <h1 className="text-5xl font-bold">Announcements</h1>
           <p className="w-full max-w-lg text-base">
