@@ -50,7 +50,7 @@ function Components() {
     router.push("/auth/activate");
 
     return (
-      <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-12">
         <Spinner color="primary" size="md" />
       </main>
     );
@@ -63,7 +63,7 @@ function Components() {
    */
   if (!session || !hasAdminPermissions(session.user.permissions)) {
     return (
-      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-24">
+      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-12">
         <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
           <div className="flex flex-col items-center gap-1">
             <h1 className="text-center text-4xl font-bold">
@@ -100,12 +100,21 @@ function Components() {
             <p className="w-full max-w-lg text-center text-base">
               {session.user.email}
             </p>
-            <p className="text-brand-neutral-400 w-full max-w-lg truncate text-center text-xs">
+            <p className="w-full max-w-lg truncate text-center text-xs text-brand-neutral-400">
               {session.user.id}
             </p>
           </div>
 
           <div className="flex w-full flex-col items-start justify-start gap-2">
+            <Button
+              href="/"
+              as={Link}
+              color="default"
+              className="w-full disabled:opacity-50"
+            >
+              Home
+            </Button>
+
             <Button
               color="default"
               className="w-full disabled:opacity-50"

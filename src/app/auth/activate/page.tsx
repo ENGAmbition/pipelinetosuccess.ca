@@ -9,27 +9,20 @@ import {
   Button,
   Input,
   Navbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarItem,
-  NavbarMenu,
-  NavbarMenuItem,
   Spinner,
-  NavbarMenuToggle,
   NextUIProvider,
 } from "@nextui-org/react";
-import { SessionProvider, signIn, signOut, useSession } from "next-auth/react";
+import { SessionProvider, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function HomePage() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   return (
     <Provider>
       <SessionProvider>
         <NextUIProvider>
+          <Navbar />
           <Components />
         </NextUIProvider>
       </SessionProvider>
@@ -49,7 +42,7 @@ function Components() {
 
   if (status === "loading") {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-12">
         <Spinner color="primary" size="md" />
       </main>
     );
@@ -57,7 +50,7 @@ function Components() {
 
   if (status === "unauthenticated" || !session) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-12">
         <div className="flex flex-col items-center justify-center gap-2">
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Invalid session. Please sign in.
@@ -79,7 +72,7 @@ function Components() {
    */
   if (!session.user.permissions.includes(Permission.PENDING_ACTIVATION)) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-12">
         <div className="flex flex-col items-center justify-center gap-2">
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Account already activated.
@@ -98,7 +91,7 @@ function Components() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-24">
+    <main className="flex min-h-screen flex-col items-center justify-start p-6 lg:p-12">
       <div className="flex w-full flex-col items-start justify-center gap-4 bg-gray-50 p-6 sm:p-8 md:p-12 lg:w-[30rem]">
         <div className="flex w-full flex-col items-start justify-center gap-2">
           <h1 className="text-4xl font-bold">Activate Account</h1>

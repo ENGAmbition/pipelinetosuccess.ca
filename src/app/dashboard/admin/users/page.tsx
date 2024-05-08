@@ -110,7 +110,7 @@ function Components() {
 
   if (status === "loading") {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-center p-6 lg:p-12">
         <Spinner color="primary" size="md" />
       </main>
     );
@@ -118,7 +118,7 @@ function Components() {
 
   if (status === "unauthenticated" || !session) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-12">
         <div className="flex flex-col items-center justify-center gap-2">
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Invalid session. Please sign in.
@@ -147,7 +147,7 @@ function Components() {
 
   if (!isAdmin) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-24">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-12">
         <div className="flex flex-col items-center justify-center gap-2">
           <h1 className="text-center text-3xl font-bold md:text-4xl">
             Unauthorized.
@@ -188,6 +188,15 @@ function Components() {
           </div>
 
           <div className="flex w-full flex-col items-start justify-start gap-2">
+            <Button
+              href="/"
+              as={Link}
+              color="default"
+              className="w-full disabled:opacity-50"
+            >
+              Home
+            </Button>
+
             <Button
               href="/dashboard"
               as={Link}
