@@ -47,7 +47,7 @@ function Components() {
         {props.children}
       </Link>
 
-      <span className="absolute z-0 h-full w-0 rounded-lg bg-gray-100 duration-300 ease-in-out group-hover:w-full"></span>
+      <span className="absolute z-0 h-full w-0 rounded-xl bg-gray-100 duration-300 ease-in-out group-hover:w-full"></span>
     </div>
   );
 

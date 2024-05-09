@@ -41,7 +41,7 @@ const HeroSection: FC = () => {
       <Image
         src="/images/hero/image.png"
         alt="Hero Image"
-        className="absolute bottom-0 right-0 -z-10 h-full w-full max-w-2xl rounded-lg opacity-10 sm:-right-32 lg:opacity-100 xl:relative xl:right-0"
+        className="absolute bottom-0 right-0 -z-10 h-full w-full max-w-2xl rounded-xl opacity-10 sm:-right-32 lg:opacity-100 xl:relative xl:right-0"
         width={550}
         height={400}
       />

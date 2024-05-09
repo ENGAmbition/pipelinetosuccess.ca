@@ -462,7 +462,7 @@ function Components() {
                     <p className="truncate text-sm">{newUserPassword}</p>
                     <div className="flex flex-row items-center justify-center gap-2">
                       <CopyIcon
-                        className="hover:bg-brand-neutral-100 cursor-pointer rounded-lg p-1 duration-300 ease-in-out"
+                        className="hover:bg-brand-neutral-100 cursor-pointer rounded-xl p-1 duration-300 ease-in-out"
                         onClick={() => {
                           navigator.clipboard.writeText(newUserPassword);
 
