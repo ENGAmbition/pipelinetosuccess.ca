@@ -22,7 +22,6 @@ import { hasAdminPermissions } from "@/lib/utils/permissions";
 import { trpc } from "@/lib/trpc/client";
 import Provider from "@/lib/trpc/Provider";
 import { Permission } from "@/types/permission";
-import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 import { Navbar } from "@/components/ui/Navbar";
 
 export default function Page() {
@@ -121,24 +120,26 @@ function Components() {
 
   if (status === "unauthenticated" || !session) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-12">
-        <div className="flex flex-col items-center justify-center gap-2">
-          <h1 className="text-center text-3xl font-bold md:text-4xl">
-            Invalid session. Please sign in.
-          </h1>
-          <p className="text-center text-sm text-brand-neutral-400">
-            You need to sign in to view this page.
-          </p>
-        </div>
+      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-12">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
+          <div className="flex flex-col items-center gap-1">
+            <h1 className="text-center text-4xl font-bold">
+              Invalid permissions
+            </h1>
+            <p className="text-center text-lg">
+              You do not have the required permissions to access this page.
+            </p>
+          </div>
 
-        <Button
-          color="primary"
-          className="w-full max-w-60"
-          as={Link}
-          href="/auth/signin"
-        >
-          Sign in
-        </Button>
+          <Button
+            color="primary"
+            as={Link}
+            href="/auth/signin"
+            className="w-full"
+          >
+            Sign in
+          </Button>
+        </div>
       </main>
     );
   }
@@ -150,24 +151,26 @@ function Components() {
 
   if (!isAdmin) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-7 p-6 lg:p-12">
-        <div className="flex flex-col items-center justify-center gap-2">
-          <h1 className="text-center text-3xl font-bold md:text-4xl">
-            Unauthorized.
-          </h1>
-          <p className="text-center text-sm text-brand-neutral-400">
-            You don&apos;t have permission to see this page. Admin is required.
-          </p>
-        </div>
+      <main className="flex min-h-screen w-screen flex-col items-center justify-center p-12">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
+          <div className="flex flex-col items-center gap-1">
+            <h1 className="text-center text-4xl font-bold">
+              Invalid permissions
+            </h1>
+            <p className="text-center text-lg">
+              You do not have the required permissions to access this page.
+            </p>
+          </div>
 
-        <Button
-          color="primary"
-          className="w-full max-w-60"
-          as={Link}
-          href="/auth/signin"
-        >
-          Sign in
-        </Button>
+          <Button
+            color="primary"
+            as={Link}
+            href="/auth/signin"
+            className="w-full"
+          >
+            Sign in
+          </Button>
+        </div>
       </main>
     );
   }
@@ -180,7 +183,7 @@ function Components() {
       <div className="fixed left-0 top-0 z-50 hidden min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4 pt-28 lg:flex">
         <div className="flex w-full flex-col items-start justify-start gap-4">
           <div className="flex w-full flex-col items-start justify-start gap-1">
-            <h3 className="text-2xl font-semibold text-black">Manage Users</h3>
+            <h1 className="text-4xl font-bold sm:text-5xl">Manage Users</h1>
             <p className="w-full max-w-lg text-base">{session.user.email}</p>
             <p className="w-full max-w-lg truncate text-xs text-brand-neutral-400">
               {session.user.id}

@@ -31,7 +31,7 @@ const InitiativesSection: FC = (): JSX.Element => {
         >
           <div className="relative left-px top-px flex flex-col items-start gap-y-2 rounded-xl bg-brand-neutral-50 p-8">
             <div className="flex flex-row items-center">
-              <h1 className="pr-4 text-xl font-semibold lg:text-2xl">
+              <h1 className="pr-4 text-center text-xl font-semibold lg:text-2xl">
                 Pipeline Workshops
               </h1>
               <NetworkIcon />
@@ -55,7 +55,7 @@ const InitiativesSection: FC = (): JSX.Element => {
           <div className="relative bottom-px right-px flex flex-col items-center justify-start rounded-xl bg-brand-neutral-50 p-8">
             <TrophyIcon />
 
-            <h1 className="m-4 text-xl font-semibold md:text-2xl">
+            <h1 className="m-4 text-center text-xl font-semibold md:text-2xl">
               Upcoming Initiatives
             </h1>
 
