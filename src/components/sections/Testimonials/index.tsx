@@ -7,9 +7,9 @@ const TestimonialsSection: FC = (): JSX.Element => {
   return (
     <section
       id="testimonials"
-      className="relative z-0 flex h-fit w-full flex-col items-center bg-white p-12 py-20 "
+      className="relative z-10 flex flex-col items-center justify-center bg-white p-12 py-20 "
     >
-      <BackgroundLineWave className="absolute left-0 top-0 -z-10" />
+      {/** <BackgroundLineWave className="absolute left-0 top-0 -z-10" /> */}
 
       <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
         <h3 className="text-xs text-brand-neutral-600">Testimonials</h3>

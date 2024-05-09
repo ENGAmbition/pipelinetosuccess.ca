@@ -19,12 +19,14 @@ import Provider from "@/lib/trpc/Provider";
 import { useRouter } from "next/navigation";
 import { Status } from "@/types/status";
 import { Permission } from "@/types/permission";
+import { Navbar } from "@/components/ui/Navbar";
 
 export default function Page(): JSX.Element {
   return (
     <Provider>
       <NextUIProvider>
         <SessionProvider>
+          <Navbar />
           <Components />
         </SessionProvider>
       </NextUIProvider>
@@ -153,7 +155,7 @@ function Components() {
           errorMessage={<p>{errors.content?.message as string}</p>}
         />
 
-        <div className="flex w-full flex-row items-center justify-center gap-2">
+        <div className="flex w-full flex-col items-center justify-center gap-2 sm:flex-row">
           <Button
             type="submit"
             color="primary"

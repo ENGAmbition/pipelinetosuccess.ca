@@ -8,7 +8,7 @@ const HeroSection: FC = () => {
   return (
     <section
       id="hero"
-      className="grid w-full grid-cols-1 items-start justify-start gap-8 px-10 py-12 sm:px-20 sm:py-20 md:grid-cols-2"
+      className="relative z-0 flex w-full flex-row items-center justify-start gap-12 bg-white p-12 py-20 xl:justify-center xl:gap-20"
     >
       <div className="flex flex-col items-start justify-start">
         <div className="flex w-full max-w-xl flex-col items-start justify-start">
@@ -26,6 +26,7 @@ const HeroSection: FC = () => {
           <PipelineButton className="font-poppins" as={Link} href="#programs">
             Get Started
           </PipelineButton>
+
           <PipelineButton
             buttonVariant="outlined"
             className="font-poppins"
@@ -37,15 +38,13 @@ const HeroSection: FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-col justify-start md:justify-end">
-        <Image
-          src="/images/hero/image.png"
-          alt="Hero Image"
-          className="hidden max-w-2xl rounded-lg md:flex"
-          width={550}
-          height={400}
-        />
-      </div>
+      <Image
+        src="/images/hero/image.png"
+        alt="Hero Image"
+        className="absolute bottom-0 right-0 -z-10 h-full w-full max-w-2xl rounded-lg opacity-10 sm:-right-32 lg:opacity-100 xl:relative xl:right-0"
+        width={550}
+        height={400}
+      />
     </section>
   );
 };
