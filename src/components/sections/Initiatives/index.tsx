@@ -4,6 +4,7 @@ import Image from "next/image";
 import NetworkIcon from "../../icons/NetworkIcon";
 import { GradientText } from "@/components/ui/GradientText";
 import { Button } from "@nextui-org/react";
+import Link from "next/link";
 
 const InitiativesSection: FC = (): JSX.Element => {
   return (
@@ -24,7 +25,10 @@ const InitiativesSection: FC = (): JSX.Element => {
       </div>
 
       <div className="flex flex-col items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:mt-16">
-        <div className="w-full max-w-lg rounded-xl bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px sm:w-[500px]">
+        <Link
+          href="https://vimeo.com/886927838/6ffa00fe48"
+          className="w-full max-w-lg rounded-xl bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px duration-500 ease-in-out hover:scale-105 sm:w-[500px]"
+        >
           <div className="relative left-px top-px flex flex-col items-start gap-y-2 rounded-xl bg-brand-neutral-50 p-8">
             <div className="flex flex-row items-center">
               <h1 className="pr-4 text-xl font-semibold lg:text-2xl">
@@ -45,7 +49,7 @@ const InitiativesSection: FC = (): JSX.Element => {
               alt="Workshop Image"
             />
           </div>
-        </div>
+        </Link>
 
         <div className="w-full max-w-sm rounded-xl bg-gradient-to-bl from-[#52CEE7] via-40% to-[#52CEE7] p-px">
           <div className="relative bottom-px right-px flex flex-col items-center justify-start rounded-xl bg-brand-neutral-50 p-8">

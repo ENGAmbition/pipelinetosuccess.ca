@@ -5,6 +5,7 @@ import { PipelineButton } from "@/components/ui/PipelineButton";
 import { TeamCard } from "@/components/ui/TeamCard";
 import { GradientText } from "@/components/ui/GradientText";
 import { FC, JSX } from "react";
+import Link from "next/link";
 
 const TeamsSection: FC = (): JSX.Element => {
   return (
@@ -34,7 +35,13 @@ const TeamsSection: FC = (): JSX.Element => {
                  leave a lasting impression."
           icon={<PeerHelpIcon />}
           button={
-            <PipelineButton className="rounded-full">Apply Now</PipelineButton>
+            <PipelineButton
+              className="rounded-full"
+              as={Link}
+              href="https://forms.gle/7VXzZwiS3NhdT2aj8"
+            >
+              Apply Now
+            </PipelineButton>
           }
         />
         <TeamCard
@@ -47,7 +54,13 @@ const TeamsSection: FC = (): JSX.Element => {
                  community."
           icon={<DNAIcon />}
           button={
-            <PipelineButton className="rounded-full">Apply Now</PipelineButton>
+            <PipelineButton
+              className="rounded-full"
+              as={Link}
+              href="https://forms.gle/7VXzZwiS3NhdT2aj8"
+            >
+              Apply Now
+            </PipelineButton>
           }
         />
         <TeamCard
@@ -60,7 +73,13 @@ const TeamsSection: FC = (): JSX.Element => {
                 resources and workshops."
           icon={<BrainIcon />}
           button={
-            <PipelineButton className="rounded-full">Apply Now</PipelineButton>
+            <PipelineButton
+              className="rounded-full"
+              as={Link}
+              href="https://forms.gle/7VXzZwiS3NhdT2aj8"
+            >
+              Apply Now
+            </PipelineButton>
           }
         />
       </div>

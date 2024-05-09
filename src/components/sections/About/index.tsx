@@ -1,4 +1,5 @@
 import { GradientText } from "@/components/ui/GradientText";
+import { Link } from "@nextui-org/react";
 import Image from "next/image";
 import { FC, JSX } from "react";
 
@@ -62,6 +63,14 @@ const AboutSection: FC = (): JSX.Element => {
               aimed at offering practical, real-world experiences in clinical
               and research settings. Each initiative is thoughtfully designed to
               offer meaningful support that enriches students' academic paths.
+            </p>
+
+            <p className="text-left text-base leading-relaxed text-brand-neutral-600">
+              Find us on{" "}
+              <Link href="https://gryphlife.uoguelph.ca/organization/pipeline">
+                GryphLife
+              </Link>
+              !
             </p>
           </div>
 

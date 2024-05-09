@@ -27,8 +27,8 @@ const HeroSection: FC = () => {
             Get Started
           </PipelineButton>
 
-          <PipelineButton buttonVariant="solid" as={Link} href="#updates">
-            Learn More
+          <PipelineButton buttonVariant="solid" as={Link} href="/announcements">
+            See our latest updates!
           </PipelineButton>
         </div>
       </div>

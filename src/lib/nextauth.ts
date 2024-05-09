@@ -1,6 +1,5 @@
 import NextAuth, { User } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { trpc } from "./trpc/serverClient";
 import { userConfig } from "./config";
 import { Prisma } from "./prisma";
 
@@ -21,7 +20,7 @@ export const handler = NextAuth({
         ...session,
         user: {
           ...user,
-          passwprd: undefined,
+          password: undefined,
         },
       };
     },
@@ -44,11 +43,9 @@ export const handler = NextAuth({
         /**
          * Fetch the user by their email (unsecure, used for next-auth credentials provider)
          */
-        const res = await trpc.getUserByEmailUnsecure({
-          email: credentials.email,
-        });
+        const user = await Prisma.getUserByEmailUnsecure(credentials.email);
 
-        if (!res.user?.password) {
+        if (!user?.password) {
           return null;
         }
 
@@ -62,10 +59,10 @@ export const handler = NextAuth({
          */
         const allowed = await userConfig.passwordCompareFunction(
           credentials.password,
-          res.user.password,
+          user.password,
         );
 
-        return allowed ? res.user : null;
+        return allowed ? user : null;
       },
     }),
   ],

@@ -2,6 +2,7 @@ import { PipelineButton } from "@/components/ui/PipelineButton";
 import { GradientText } from "@/components/ui/GradientText";
 import Image from "next/image";
 import { FC, JSX } from "react";
+import Link from "next/link";
 
 const ProgramsSection: FC = (): JSX.Element => {
   return (
@@ -44,8 +45,12 @@ const ProgramsSection: FC = (): JSX.Element => {
               <GradientText>schedule</GradientText> for Upcoming sessions.
             </p>
 
-            <PipelineButton className="w-full md:w-fit">
-              Apply Now
+            <PipelineButton
+              className="w-full md:w-fit"
+              as={Link}
+              href="https://outlook.office365.com/calendar/published/334e6ba9dc4241819891f504a37fd0df@uoguelph.ca/0bc77d83ad244821a535d8b337589b3017848355439264485850/calendar.html"
+            >
+              See upcoming sessions
             </PipelineButton>
           </div>
         </div>
@@ -75,7 +80,11 @@ const ProgramsSection: FC = (): JSX.Element => {
               operation of a healthcare clinic.
             </p>
 
-            <PipelineButton className="w-full md:w-fit">
+            <PipelineButton
+              className="w-full md:w-fit"
+              as={Link}
+              href="https://forms.gle/J3UKwbb9aCTdyxDM9"
+            >
               Apply Now
             </PipelineButton>
           </div>
@@ -104,7 +113,11 @@ const ProgramsSection: FC = (): JSX.Element => {
               in various departments, aiming to provide early research
               experience and exposure in their university career.
             </p>
-            <PipelineButton className="w-full md:w-fit">
+            <PipelineButton
+              className="w-full md:w-fit"
+              as={Link}
+              href="https://forms.gle/FQSGmBqrso1DRoNK7"
+            >
               Apply Now
             </PipelineButton>
           </div>
