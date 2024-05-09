@@ -38,7 +38,7 @@ const AboutSection: FC = (): JSX.Element => {
            */}
           <div className="hidden w-full flex-row gap-4 sm:flex lg:hidden">
             <Image
-              className="h-full w-full max-w-60 rounded-lg"
+              className="h-full w-full max-w-60 rounded-xl"
               src="/images/about/image-1.png"
               alt="About us image 1"
               width={500}
@@ -46,7 +46,7 @@ const AboutSection: FC = (): JSX.Element => {
             />
 
             <Image
-              className="h-full w-full max-w-60 rounded-lg"
+              className="h-full w-full max-w-60 rounded-xl"
               src="/images/about/image-2.png"
               alt="About us image 2"
               width={500}
@@ -71,7 +71,7 @@ const AboutSection: FC = (): JSX.Element => {
            *
            */}
           <Image
-            className="flex h-full w-full rounded-lg lg:hidden"
+            className="flex h-full w-full rounded-xl lg:hidden"
             src="/images/about/image-3.png"
             alt="About us image 3"
             width={1920}
@@ -87,7 +87,7 @@ const AboutSection: FC = (): JSX.Element => {
         <div className="flex flex-col items-center justify-center">
           <div className="hidden flex-row gap-4 lg:flex">
             <Image
-              className="h-auto w-full max-w-xs rounded-lg"
+              className="h-auto w-full max-w-xs rounded-xl"
               src="/images/about/image-1.png"
               alt="About us image 1"
               width={500}
@@ -95,7 +95,7 @@ const AboutSection: FC = (): JSX.Element => {
             />
 
             <Image
-              className="h-auto w-full max-w-xs rounded-lg"
+              className="h-auto w-full max-w-xs rounded-xl"
               src="/images/about/image-2.png"
               alt="About us image 2"
               width={500}
@@ -104,7 +104,7 @@ const AboutSection: FC = (): JSX.Element => {
           </div>
 
           <Image
-            className="hidden h-full w-full max-w-4xl rounded-lg lg:flex"
+            className="hidden h-full w-full max-w-4xl rounded-xl lg:flex"
             src="/images/about/image-3.png"
             alt="About us image 3"
             width={1920}

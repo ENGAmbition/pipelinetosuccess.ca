@@ -32,8 +32,8 @@ const TestimonialsSection: FC = (): JSX.Element => {
             height={100}
           />
 
-          <div className="rounded-lg bg-gradient-to-r from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px">
-            <div className="relative left-px top-px rounded-lg bg-white p-4">
+          <div className="rounded-xl bg-gradient-to-r from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px">
+            <div className="relative left-px top-px rounded-xl bg-white p-4">
               <div className="text-sm text-brand-neutral-600 sm:text-base">
                 I had my first day yesterday at the clinic and it was absolutely
                 phenomenal. In just a couple of hours I was able to learn some
@@ -55,8 +55,8 @@ const TestimonialsSection: FC = (): JSX.Element => {
         </div>
 
         <div className="ml-auto flex w-full max-w-2xl gap-4 px-7 xl:max-w-4xl">
-          <div className="rounded-lg bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px">
-            <div className="relative right-px top-px rounded-lg bg-white p-4">
+          <div className="rounded-xl bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px">
+            <div className="relative right-px top-px rounded-xl bg-white p-4">
               <div className="text-sm text-brand-neutral-600 sm:text-base">
                 Our volunteers are fantastic; they're a huge help around the
                 clinic, and we absolutely love having them as part of our team.
