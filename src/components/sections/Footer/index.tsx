@@ -7,7 +7,7 @@ const FooterSection: FC = (): JSX.Element => {
   return (
     <section
       id="footer"
-      className="mx-auto flex w-full flex-col items-center justify-center bg-brand-neutral-50 pb-12 pl-12 pr-8"
+      className="flex w-full flex-col items-center justify-center bg-brand-neutral-50 pb-12 pl-12 pr-8"
     >
       <div className="grid w-full max-w-4xl grid-cols-1 gap-10 py-20 lg:grid-cols-2 lg:gap-20 xl:max-w-5xl 2xl:max-w-7xl">
         <div className="flex w-full max-w-sm flex-col items-start justify-start gap-4">

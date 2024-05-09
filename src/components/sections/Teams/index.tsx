@@ -10,14 +10,14 @@ const TeamsSection: FC = (): JSX.Element => {
   return (
     <section
       id="teams"
-      className="relative z-0 flex w-screen flex-col items-center bg-brand-neutral-50 p-12 py-20 text-brand-neutral-600"
+      className="relative z-0 flex w-full flex-col items-center bg-brand-neutral-50 p-12 py-20"
     >
       <div className="z-0 flex flex-col items-center justify-center gap-1.5 text-center">
         <h3 className="text-xs text-brand-neutral-600">Our Team</h3>
         <h2 className="text-4xl font-bold text-black">
           Join Our Wonderful <GradientText>Team!</GradientText>
         </h2>
-        <p className="mt-1.5 w-full max-w-lg">
+        <p className="mt-1.5 w-full max-w-lg text-brand-neutral-600">
           Seeking motivated individuals for diverse roles in our team. Open to
           students, professionals, and volunteers eager to contribute to our
           success. Explore opportunities and embrace challenges.
