@@ -6,6 +6,7 @@ import { Button, Input, NextUIProvider, Spinner } from "@nextui-org/react";
 import { Status } from "@/types/status";
 import { Navbar } from "@/components/ui/Navbar";
 import { useRouter } from "next/navigation";
+import { PipelineButton } from "@/components/ui/PipelineButton";
 
 export default function Page(): JSX.Element {
   return (
@@ -110,7 +111,7 @@ function Components() {
             onChange={(e) => setData({ ...data, password: e.target.value })}
           />
 
-          <Button
+          <PipelineButton
             color="primary"
             type="submit"
             className="w-full disabled:opacity-50"
@@ -121,7 +122,7 @@ function Components() {
             ) : (
               "Sign in"
             )}
-          </Button>
+          </PipelineButton>
         </form>
 
         {error && <p className="text-sm text-red-500">{error}</p>}

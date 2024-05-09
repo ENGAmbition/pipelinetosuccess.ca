@@ -5,19 +5,77 @@ import { SessionProvider, signOut, useSession } from "next-auth/react";
 import { hasAdminPermissions } from "@/lib/utils/permissions";
 import { Button, Input, NextUIProvider, Spinner } from "@nextui-org/react";
 import AnnouncementCard from "@/components/ui/AnnouncementCard/AnnouncementCard";
-import Link from "next/link";
 import { trpc } from "@/lib/trpc/client";
 import Provider from "@/lib/trpc/Provider";
 import { Permission } from "@/types/permission";
 import { useRouter } from "next/navigation";
-import { Navbar } from "@/components/ui/Navbar";
+import {
+  Navbar as NextUINavbar,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
+  NavbarMenuToggle,
+  NavbarMenu,
+  NavbarMenuItem,
+  Link,
+} from "@nextui-org/react";
+import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
+import { PipelineButton } from "@/components/ui/PipelineButton";
 
 export default function Page(): JSX.Element {
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+
   return (
     <Provider>
       <NextUIProvider>
         <SessionProvider>
-          <Navbar />
+          <NextUINavbar
+            onMenuOpenChange={setIsMenuOpen}
+            position="sticky"
+            maxWidth="full"
+            isBlurred={false}
+          >
+            <NavbarContent
+              justify="start"
+              className="flex flex-row justify-between"
+            >
+              <NavbarBrand>
+                <PipelineLogoLong className="-mx-7 h-12" />
+              </NavbarBrand>
+
+              <NavbarMenuToggle
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              />
+            </NavbarContent>
+
+            <NavbarMenu>
+              <NavbarMenuItem>
+                <Link href="/" className="hover:underline">
+                  Home
+                </Link>
+              </NavbarMenuItem>
+              <NavbarMenuItem>
+                <Link href="/dashboard" className="hover:underline">
+                  Manage Announcements
+                </Link>
+              </NavbarMenuItem>
+              <NavbarMenuItem>
+                <Link href="/dashboard/admin/users" className="hover:underline">
+                  Manage Users
+                </Link>
+              </NavbarMenuItem>
+              <NavbarMenuItem>
+                <PipelineButton
+                  onClick={async () => await signOut()}
+                  size="md"
+                  color="default"
+                >
+                  Sign out
+                </PipelineButton>
+              </NavbarMenuItem>
+            </NavbarMenu>
+          </NextUINavbar>
+
           <Components />
         </SessionProvider>
       </NextUIProvider>
@@ -75,83 +133,91 @@ function Components() {
             </p>
           </div>
 
-          <Button
+          <PipelineButton
             color="primary"
             as={Link}
             href="/auth/signin"
             className="w-full"
           >
             Sign in
-          </Button>
+          </PipelineButton>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-screen w-full flex-row items-start justify-start gap-6">
+    <main className="flex min-h-screen w-full flex-col items-start justify-start gap-4 p-12">
       {/**
-       * Sidebar with the user profile and logout button
+       * User info
        */}
-      <div className="fixed left-0 top-0 z-50 hidden min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4 pt-28 lg:flex">
-        <div className="flex w-full flex-col items-start justify-start gap-4">
-          <div className="flex w-full flex-col items-start justify-start gap-1">
-            <h3 className="text-2xl font-semibold text-black">Dashboard</h3>
-            <p className="w-full max-w-lg text-base">{session.user.email}</p>
-            <p className="w-full max-w-lg truncate text-xs text-brand-neutral-400">
-              {session.user.id}
-            </p>
+      <section className="flex w-full flex-col items-start justify-start gap-6 rounded-xl border p-6">
+        <div className="flex w-full flex-col items-start justify-start gap-1">
+          <h1 className="text-4xl font-bold">
+            Welcome, {session.user.email.split("@")[0]}!
+          </h1>
+          {/** Email */}
+          <p className="w-full max-w-lg text-base">
+            You are currently signed in as {session.user.email}.
+          </p>
+
+          {/** Permissions list */}
+          <div className="flex flex-row items-center justify-start gap-2">
+            {session.user.permissions.length > 0 ? (
+              session.user.permissions.map((permission) => (
+                <p
+                  key={permission}
+                  className="rounded-xl border px-2 py-1 text-xs text-brand-neutral-700"
+                >
+                  {permission.toUpperCase()}
+                </p>
+              ))
+            ) : (
+              <p className="rounded-xl border px-2 py-1 text-xs text-brand-neutral-700">
+                USER
+              </p>
+            )}
           </div>
 
-          <div className="flex w-full flex-col items-start justify-start gap-2">
-            <Button
+          <div className="mt-4 flex w-full flex-row items-center justify-start gap-2">
+            <PipelineButton
+              onClick={async () => await signOut()}
               color="default"
-              className="w-full disabled:opacity-50"
-              disabled={true}
             >
-              Announcements
-            </Button>
+              Sign out
+            </PipelineButton>
 
-            <Button
+            <PipelineButton
               as={Link}
               href="/dashboard/admin/users"
-              color="default"
-              className="w-full"
+              color="primary"
             >
               Manage Users
-            </Button>
+            </PipelineButton>
           </div>
         </div>
-
-        <Button
-          onClick={async () => await signOut()}
-          color="primary"
-          className="w-full"
-        >
-          Sign Out
-        </Button>
-      </div>
+      </section>
 
       {/**
-       * Main Content
+       * Manage announcements
        */}
-      <section className="flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12 lg:ml-72">
+      <section className="flex w-full flex-col items-start justify-start gap-6 rounded-xl border p-6">
         <div className="flex w-full flex-col items-start justify-start gap-1">
-          <h1 className="text-4xl font-bold sm:text-5xl">Announcements</h1>
+          <h1 className="text-4xl font-bold">Manage Announcements</h1>
           <p className="w-full max-w-lg text-base">
             Welcome to the announcements page! Here you can view all of the
             announcements that have been made.
           </p>
 
           <div className="mt-2 flex w-full flex-row items-center justify-start gap-2">
-            <Button
+            <PipelineButton
               as={Link}
               href="/dashboard/announcements/create"
               color="primary"
               className="w-full max-w-52 disabled:opacity-50 sm:max-w-72"
             >
               Create Announcement
-            </Button>
+            </PipelineButton>
             <Input
               type="search"
               placeholder="Search"

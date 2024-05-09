@@ -22,13 +22,16 @@ const PipelineButton: FC<ButtonProps> = (props): JSX.Element => {
   /**
    * Return the button with the outline
    */
-  if (buttonVariant === "solid") {
+  if (buttonVariant === "gradient") {
+    /**
+     * Return the button with the blue gradient
+     */
     return (
       <NextUIButton
         size="lg"
         {...rest}
         className={cn(
-          "text-black duration-300 ease-in-out disabled:opacity-50",
+          "bg-gradient-to-r from-sky-400 to-blue-500 text-white hover:from-sky-500 hover:to-blue-600",
           props.className,
         )}
       >
@@ -38,17 +41,10 @@ const PipelineButton: FC<ButtonProps> = (props): JSX.Element => {
   }
 
   /**
-   * Return the button with the blue gradient
+   * Return regular next ui button
    */
   return (
-    <NextUIButton
-      size="lg"
-      {...rest}
-      className={cn(
-        "bg-gradient-to-r from-sky-400 to-blue-500 text-white hover:from-sky-500 hover:to-blue-600 disabled:opacity-50",
-        props.className,
-      )}
-    >
+    <NextUIButton size="lg" {...rest}>
       {props.children}
     </NextUIButton>
   );

@@ -1,7 +1,7 @@
 import { FC, JSX } from "react";
 import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
-import Link from "next/link";
 import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
+import { Link } from "@nextui-org/react";
 
 const FooterSection: FC = (): JSX.Element => {
   return (

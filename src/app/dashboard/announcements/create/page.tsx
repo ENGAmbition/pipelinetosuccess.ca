@@ -20,6 +20,7 @@ import { useRouter } from "next/navigation";
 import { Status } from "@/types/status";
 import { Permission } from "@/types/permission";
 import { Navbar } from "@/components/ui/Navbar";
+import { PipelineButton } from "@/components/ui/PipelineButton";
 
 export default function Page(): JSX.Element {
   return (
@@ -101,14 +102,14 @@ function Components() {
             </p>
           </div>
 
-          <Button
+          <PipelineButton
             color="primary"
             as={Link}
             href="/auth/signin"
             className="w-full"
           >
             Sign in
-          </Button>
+          </PipelineButton>
         </div>
       </main>
     );
@@ -156,7 +157,7 @@ function Components() {
         />
 
         <div className="flex w-full flex-col items-center justify-center gap-2 sm:flex-row">
-          <Button
+          <PipelineButton
             type="submit"
             color="primary"
             className="w-full disabled:opacity-50"
@@ -167,8 +168,8 @@ function Components() {
             ) : (
               "Create Announcement"
             )}
-          </Button>
-          <Button
+          </PipelineButton>
+          <PipelineButton
             as={Link}
             href="/dashboard"
             color="default"
@@ -176,7 +177,7 @@ function Components() {
             disabled={status === "loading"}
           >
             Cancel
-          </Button>
+          </PipelineButton>
         </div>
       </form>
 
