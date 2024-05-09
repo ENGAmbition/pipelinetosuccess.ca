@@ -27,7 +27,18 @@ const config = {
     },
   },
   darkMode: "class",
-  plugins: [nextui()],
+  plugins: [
+    nextui({
+      defaultTheme: "light",
+      themes: {
+        light: {
+          colors: {
+            background: "#fff",
+          },
+        },
+      },
+    }),
+  ],
 };
 
 export default config;
