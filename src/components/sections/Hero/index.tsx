@@ -8,7 +8,7 @@ const HeroSection: FC = () => {
   return (
     <section
       id="hero"
-      className="grid grid-cols-1 items-start justify-start gap-8 px-10 py-12 sm:px-20 sm:py-20 md:grid-cols-2"
+      className="grid w-full grid-cols-1 items-start justify-start gap-8 px-10 py-12 sm:px-20 sm:py-20 md:grid-cols-2"
     >
       <div className="flex flex-col items-start justify-start">
         <div className="flex w-full max-w-xl flex-col items-start justify-start">
@@ -16,7 +16,7 @@ const HeroSection: FC = () => {
             Building <GradientText>Bridges</GradientText> from Academia to
             Real-World <GradientText>Success</GradientText>
           </h1>
-          <p className="text-gray-00 mb-8 text-xl">
+          <p className="text-gray-00 mb-8 text-xl text-brand-neutral-600">
             Empowering Guelph's students through practical experience and career
             development.
           </p>

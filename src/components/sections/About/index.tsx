@@ -6,23 +6,23 @@ const AboutSection: FC = (): JSX.Element => {
   return (
     <section
       id="about"
-      className="relative z-0 flex w-screen flex-col items-center bg-white p-12 py-20 text-brand-neutral-600"
+      className="relative z-0 flex w-full flex-col items-center bg-white p-12 py-20"
     >
       <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
         <h3 className="text-xs text-brand-neutral-600">About Us</h3>
         <h2 className="text-4xl font-bold text-black">
           Discover Our <GradientText>Identity</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl">
+        <p className="mt-1.5 max-w-2xl text-brand-neutral-600">
           To Strive. To Create. To Serve. By Gryphons, For Gryphons.
         </p>
       </div>
 
-      <div className="mt-12 flex flex-row items-start justify-start gap-12 lg:mt-16">
+      <div className="mt-12 flex w-full flex-row items-center justify-center gap-12 lg:mt-16">
         <div className="flex w-full max-w-2xl flex-col items-start justify-start gap-6">
           <div className="flex flex-col items-start justify-start gap-4">
-            <h2 className="text-3xl font-semibold ">About Us!</h2>
-            <p className="text-left text-base leading-relaxed text-gray-600">
+            <h2 className="text-3xl font-semibold">About Us!</h2>
+            <p className="text-left text-base leading-relaxed text-brand-neutral-600">
               Established by Katherine Yu, Pipeline to Success stands as a
               beacon for students navigating the transition from university life
               to their future careers. As an official student organization,
@@ -36,7 +36,7 @@ const AboutSection: FC = (): JSX.Element => {
            * These images are hidden on desktop
            *
            */}
-          <div className="hidden flex-row gap-4 sm:flex lg:hidden">
+          <div className="hidden w-full flex-row gap-4 sm:flex lg:hidden">
             <Image
               className="h-full w-full max-w-60 rounded-lg"
               src="/images/about/image-1.png"
@@ -56,7 +56,7 @@ const AboutSection: FC = (): JSX.Element => {
 
           <div className="flex flex-col items-start justify-start gap-4">
             <h2 className="text-3xl font-semibold ">Our Mission!</h2>
-            <p className="text-left text-base leading-relaxed text-gray-600">
+            <p className="text-left text-base leading-relaxed text-brand-neutral-600">
               Our mission is to create essential links that advance students
               towards their career ambitions. We provide a variety of programs
               aimed at offering practical, real-world experiences in clinical
