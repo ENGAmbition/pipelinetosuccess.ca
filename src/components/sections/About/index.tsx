@@ -8,12 +8,12 @@ const AboutSection: FC = (): JSX.Element => {
       id="about"
       className="relative z-10 flex w-full flex-col items-center justify-center bg-white p-12 py-20"
     >
-      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
+      <div className="flex w-full flex-col items-center gap-2 text-center">
         <h3 className="text-xs text-brand-neutral-600">About Us</h3>
         <h2 className="text-4xl font-bold text-black">
           Discover Our <GradientText>Identity</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-brand-neutral-600">
+        <p className="mt-1 max-w-2xl text-brand-neutral-600">
           To Strive. To Create. To Serve. By Gryphons, For Gryphons.
         </p>
       </div>
@@ -39,7 +39,7 @@ const AboutSection: FC = (): JSX.Element => {
           <div className="hidden w-full flex-row gap-4 sm:flex lg:hidden">
             <Image
               className="h-full w-full max-w-60 rounded-xl"
-              src="/images/about/image-1.png"
+              src="/images/about/image-1.webp"
               alt="About us image 1"
               width={500}
               height={500}
@@ -47,7 +47,7 @@ const AboutSection: FC = (): JSX.Element => {
 
             <Image
               className="h-full w-full max-w-60 rounded-xl"
-              src="/images/about/image-2.png"
+              src="/images/about/image-2.webp"
               alt="About us image 2"
               width={500}
               height={500}
@@ -72,7 +72,7 @@ const AboutSection: FC = (): JSX.Element => {
            */}
           <Image
             className="flex h-full w-full rounded-xl lg:hidden"
-            src="/images/about/image-3.png"
+            src="/images/about/image-3.webp"
             alt="About us image 3"
             width={1920}
             height={1080}
@@ -88,7 +88,7 @@ const AboutSection: FC = (): JSX.Element => {
           <div className="hidden flex-row gap-4 lg:flex">
             <Image
               className="h-auto w-full max-w-xs rounded-xl"
-              src="/images/about/image-1.png"
+              src="/images/about/image-1.webp"
               alt="About us image 1"
               width={500}
               height={500}
@@ -96,7 +96,7 @@ const AboutSection: FC = (): JSX.Element => {
 
             <Image
               className="h-auto w-full max-w-xs rounded-xl"
-              src="/images/about/image-2.png"
+              src="/images/about/image-2.webp"
               alt="About us image 2"
               width={500}
               height={500}
@@ -105,7 +105,7 @@ const AboutSection: FC = (): JSX.Element => {
 
           <Image
             className="hidden h-full w-full max-w-4xl rounded-xl lg:flex"
-            src="/images/about/image-3.png"
+            src="/images/about/image-3.webp"
             alt="About us image 3"
             width={1920}
             height={1080}

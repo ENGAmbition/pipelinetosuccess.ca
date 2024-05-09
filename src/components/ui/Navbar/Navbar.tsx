@@ -89,11 +89,7 @@ function Components() {
 
       <NavbarContent justify="end" className="hidden sm:flex">
         <NavbarItem>
-          <PipelineButton
-            buttonVariant="outlined"
-            as={Link}
-            href="/auth/signin"
-          >
+          <PipelineButton buttonVariant="solid" as={Link} href="/auth/signin">
             Sign in
           </PipelineButton>
         </NavbarItem>
@@ -136,7 +132,7 @@ function Components() {
         </NavbarMenuItem>
         <NavbarMenuItem className="flex flex-row gap-2">
           <PipelineButton
-            buttonVariant="outlined"
+            buttonVariant="solid"
             as={Link}
             href="/auth/signin"
             className="mt-4"
@@ -145,7 +141,7 @@ function Components() {
           </PipelineButton>
           {session && hasAdminPermissions(session.user.permissions) && (
             <PipelineButton
-              buttonVariant="outlined"
+              buttonVariant="solid"
               as={Link}
               href="/dashboard/admin/users"
               className="mt-4"

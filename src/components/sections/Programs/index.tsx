@@ -7,14 +7,14 @@ const ProgramsSection: FC = (): JSX.Element => {
   return (
     <section
       id="programs"
-      className="flex w-full flex-col items-center justify-center bg-brand-neutral-50 p-12 py-20"
+      className="relative z-10 flex w-full flex-col items-center justify-center bg-brand-neutral-50 p-12 py-20"
     >
-      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
+      <div className="flex w-full flex-col items-center gap-2 text-center">
         <h3 className="text-xs text-brand-neutral-600">Programs</h3>
         <h2 className="text-4xl font-bold text-black">
           Explore Our <GradientText>Programs!</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-brand-neutral-600">
+        <p className="w-full max-w-xl text-brand-neutral-600">
           Discover the possibilities within our exclusive PIPELINE programs,
           each tailored to bridge the gap between academic theory and
           professional practice.
@@ -25,26 +25,26 @@ const ProgramsSection: FC = (): JSX.Element => {
         {/**
          * MCAT Mastery Sessions at Guelph
          */}
-        <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
+        <div className="flex w-full flex-col gap-8 p-4 md:flex-row">
           <Image
-            src="/images/programs/MCAT.png"
+            src="/images/programs/MCAT.webp"
             width={489}
             height={300}
             alt="MCAT Image"
-            className="mt-1 w-3/4 max-w-2xl sm:w-full"
+            className="w-3/4 max-w-2xl sm:w-full"
           />
-          <div className="flex w-full flex-initial flex-col gap-1">
-            <h1 className="text-xl font-bold text-black">
+          <div className="flex w-full flex-initial flex-col gap-6">
+            <h1 className="text-2xl font-bold text-black">
               MCAT Mastery Sessions at Guelph
             </h1>
-            <p className="text-sm text-brand-neutral-600">
+            <p className="w-full max-w-xl text-base text-brand-neutral-600">
               Begin MCAT prep early at MCAT@Guelph! Our current leads are
               content experts or high achievers on the MCAT (90+ percentile,
               including a top scorer). Each session costs only $2. Check our{" "}
               <GradientText>schedule</GradientText> for Upcoming sessions.
             </p>
 
-            <PipelineButton className="font-brand-neutral mt-2 w-fit">
+            <PipelineButton className="w-full md:w-fit">
               Apply Now
             </PipelineButton>
           </div>
@@ -55,27 +55,27 @@ const ProgramsSection: FC = (): JSX.Element => {
         {/**
          * Pipeline to Clinical Experience
          */}
-        <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
+        <div className="flex w-full flex-col gap-8 p-4 md:flex-row">
           <Image
-            src="/images/programs/clinical_experience.png"
+            src="/images/programs/clinical_experience.webp"
             width={489}
             height={300}
             alt="Clinical Experience Image"
-            /* The image has some whitespace at the top. We'll use -mt-2 to offset it. */
-            className="-mt-2 w-3/4 max-w-2xl sm:w-full md:-mt-4"
+            className="w-3/4 max-w-2xl sm:w-full"
           />
 
-          <div className="flex w-full max-w-[40rem] flex-initial flex-col gap-1">
-            <h1 className="text-xl font-bold text-black">
+          <div className="flex w-full max-w-2xl flex-initial flex-col gap-6">
+            <h1 className="text-2xl font-bold text-black">
               Pipeline to Clinical Experience
             </h1>
-            <p className="text-sm text-brand-neutral-600">
+            <p className="w-full max-w-xl text-base text-brand-neutral-600">
               We connect students to volunteer opportunities in local healthcare
               clinics in Guelph. Volunteers get training and experience with
               entry-level clinical tasks, and learn about the day-to-day
               operation of a healthcare clinic.
             </p>
-            <PipelineButton className="font-brand-neutral mt-2 w-fit">
+
+            <PipelineButton className="w-full md:w-fit">
               Apply Now
             </PipelineButton>
           </div>
@@ -86,26 +86,25 @@ const ProgramsSection: FC = (): JSX.Element => {
         {/**
          * Pipeline to Research
          */}
-        <div className="grid w-full max-w-5xl grid-cols-1 gap-2 p-4 sm:grid-cols-2">
+        <div className="flex w-full flex-col gap-8 p-4 md:flex-row">
           <Image
-            src="/images/programs/pipeline_research.png"
+            src="/images/programs/pipeline_research.webp"
             width={489}
             height={300}
             alt="Pipeline Research Image"
-            /* The image has some whitespace at the top. We'll use -mt-2 to offset it. */
-            className="-mt-2 w-3/4 max-w-2xl sm:w-full md:-mt-4"
+            className="w-3/4 max-w-2xl sm:w-full"
           />
 
-          <div className="flex w-full max-w-[40rem] flex-initial flex-col gap-1">
-            <h1 className="text-xl font-bold text-black">
+          <div className="flex w-full max-w-2xl flex-initial flex-col gap-6">
+            <h1 className="text-2xl font-bold text-black">
               Pipeline to Research
             </h1>
-            <p className="text-sm text-brand-neutral-600">
+            <p className="text-base text-brand-neutral-600">
               We link first and second year students to research opportunities
               in various departments, aiming to provide early research
               experience and exposure in their university career.
             </p>
-            <PipelineButton className="font-brand-neutral mt-2 w-fit">
+            <PipelineButton className="w-full md:w-fit">
               Apply Now
             </PipelineButton>
           </div>
