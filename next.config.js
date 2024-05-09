@@ -7,7 +7,6 @@ const nextConfig = {
     ],
   },
   experimental: {
-    optimizeCss: true,
     serverActions: {
       bodySizeLimit: "5mb",
     },
