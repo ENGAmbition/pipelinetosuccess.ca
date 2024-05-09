@@ -1,5 +1,6 @@
 "use client";
 
+import { PipelineButton } from "@/components/ui/PipelineButton";
 import config from "@/lib/config/user.config";
 import { trpc } from "@/lib/trpc/client";
 import Provider from "@/lib/trpc/Provider";
@@ -11,9 +12,9 @@ import {
   Navbar,
   Spinner,
   NextUIProvider,
+  Link,
 } from "@nextui-org/react";
 import { SessionProvider, useSession } from "next-auth/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -60,9 +61,14 @@ function Components() {
           </p>
         </div>
 
-        <Button color="primary" className="w-full max-w-60" as={Link} href="/">
+        <PipelineButton
+          color="primary"
+          className="w-full max-w-60"
+          as={Link}
+          href="/"
+        >
           Sign in
-        </Button>
+        </PipelineButton>
       </main>
     );
   }
@@ -83,9 +89,14 @@ function Components() {
           </p>
         </div>
 
-        <Button color="primary" className="w-full max-w-60" as={Link} href="/">
+        <PipelineButton
+          color="primary"
+          className="w-full max-w-60"
+          as={Link}
+          href="/"
+        >
           Go to dashboard
-        </Button>
+        </PipelineButton>
       </main>
     );
   }
@@ -115,7 +126,7 @@ function Components() {
           onChange={(e) => setPassword(e.target.value)}
           value={password}
         />
-        <Button
+        <PipelineButton
           size="md"
           className="w-full disabled:opacity-50"
           color="primary"
@@ -143,7 +154,7 @@ function Components() {
           ) : (
             "Sign in"
           )}
-        </Button>
+        </PipelineButton>
 
         {updateStatus === "success" && (
           <p className="text-sm text-green-500">

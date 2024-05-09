@@ -1,5 +1,4 @@
 import { JSX, FC, useState } from "react";
-import { HTMLNavbarProps } from "./Navbar.types";
 import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 import { PipelineButton } from "../PipelineButton";
 import {
@@ -12,28 +11,29 @@ import {
   NavbarMenuItem,
   Link,
   LinkProps,
+  NavbarProps,
 } from "@nextui-org/react";
 import { hasAdminPermissions } from "@/lib/utils/permissions";
-import { SessionProvider, useSession } from "next-auth/react";
+import { SessionProvider, signOut, useSession } from "next-auth/react";
 
 /**
  * Navbar Component
  *
- * @param {HTMLNavbarProps} props - Component props
+ * @param {NavbarProps} props - Component props
  * @returns JSX.Element
  *
  * @example
  * <Navbar />
  */
-const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
+const Navbar: FC<NavbarProps> = (props): JSX.Element => {
   return (
     <SessionProvider>
-      <Components />
+      <Components {...props} />
     </SessionProvider>
   );
 };
 
-function Components() {
+function Components(props: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { data: session } = useSession();
@@ -57,8 +57,8 @@ function Components() {
       position="sticky"
       maxWidth="full"
       height="100px"
-      className="z-[100]"
       isBlurred={false}
+      {...props}
     >
       <NavbarContent justify="start" className="flex flex-row justify-between">
         <NavbarBrand>
@@ -90,17 +90,17 @@ function Components() {
       <NavbarContent justify="end" className="hidden sm:flex">
         <NavbarItem>
           {session && hasAdminPermissions(session.user.permissions) ? (
-            <PipelineButton buttonVariant="solid" as={Link} href="/dashboard">
+            <PipelineButton as={Link} href="/dashboard">
               Dashboard
             </PipelineButton>
           ) : (
-            <PipelineButton buttonVariant="solid" as={Link} href="/auth/signin">
+            <PipelineButton as={Link} href="/auth/signin">
               Sign in
             </PipelineButton>
           )}
         </NavbarItem>
         <NavbarItem>
-          <PipelineButton as={Link} href="/#programs">
+          <PipelineButton buttonVariant="gradient" as={Link} href="/#programs">
             Get Started
           </PipelineButton>
         </NavbarItem>
@@ -135,33 +135,18 @@ function Components() {
 
         <NavbarMenuItem className="mt-4 flex flex-row gap-2">
           {session && hasAdminPermissions(session.user.permissions) ? (
-            <PipelineButton
-              buttonVariant="solid"
-              as={Link}
-              href="/dashboard"
-              size="md"
-            >
+            <PipelineButton as={Link} href="/dashboard" size="md">
               Dashboard
             </PipelineButton>
           ) : (
-            <PipelineButton
-              buttonVariant="solid"
-              as={Link}
-              href="/auth/signin"
-              size="md"
-            >
+            <PipelineButton as={Link} href="/auth/signin" size="md">
               Sign in
             </PipelineButton>
           )}
 
           {session && hasAdminPermissions(session.user.permissions) && (
-            <PipelineButton
-              buttonVariant="solid"
-              as={Link}
-              href="/dashboard/admin/users"
-              size="md"
-            >
-              Manage Users
+            <PipelineButton onClick={async () => await signOut()} size="md">
+              Sign out
             </PipelineButton>
           )}
         </NavbarMenuItem>

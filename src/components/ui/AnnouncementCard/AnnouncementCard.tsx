@@ -23,6 +23,7 @@ import { FaChevronDown } from "react-icons/fa";
 import { AnnouncementCardProps } from "./AnnouncementCard.types";
 import { trpc } from "@/lib/trpc/client";
 import { hasAdminPermissions } from "@/lib/utils/permissions";
+import { PipelineButton } from "../PipelineButton";
 
 /**
  * AnnouncementCard Component
@@ -54,9 +55,9 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
             {user && hasAdminPermissions(user.permissions) ? (
               <Dropdown>
                 <DropdownTrigger>
-                  <Button className="bg-transparent" size="sm">
+                  <PipelineButton className="bg-transparent" size="sm">
                     <FaChevronDown />
-                  </Button>
+                  </PipelineButton>
                 </DropdownTrigger>
 
                 <DropdownMenu>
@@ -108,7 +109,7 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
                   </p>
                 </ModalBody>
                 <ModalFooter>
-                  <Button
+                  <PipelineButton
                     color="default"
                     variant="light"
                     onPress={onClose}
@@ -116,8 +117,8 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
                     className="disabled:opacity-50"
                   >
                     Close
-                  </Button>
-                  <Button
+                  </PipelineButton>
+                  <PipelineButton
                     color="danger"
                     className="disabled:opacity-50"
                     disabled={status === "loading"}
@@ -141,7 +142,7 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
                     ) : (
                       "Delete"
                     )}
-                  </Button>
+                  </PipelineButton>
                 </ModalFooter>
               </>
             )}

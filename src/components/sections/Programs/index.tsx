@@ -2,7 +2,7 @@ import { PipelineButton } from "@/components/ui/PipelineButton";
 import { GradientText } from "@/components/ui/GradientText";
 import Image from "next/image";
 import { FC, JSX } from "react";
-import Link from "next/link";
+import { Link } from "@nextui-org/react";
 
 const ProgramsSection: FC = (): JSX.Element => {
   return (
@@ -46,6 +46,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             </p>
 
             <PipelineButton
+              buttonVariant="gradient"
               className="w-full md:w-fit"
               as={Link}
               href="https://outlook.office365.com/calendar/published/334e6ba9dc4241819891f504a37fd0df@uoguelph.ca/0bc77d83ad244821a535d8b337589b3017848355439264485850/calendar.html"
@@ -81,6 +82,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             </p>
 
             <PipelineButton
+              buttonVariant="gradient"
               className="w-full md:w-fit"
               as={Link}
               href="https://forms.gle/J3UKwbb9aCTdyxDM9"
@@ -114,6 +116,7 @@ const ProgramsSection: FC = (): JSX.Element => {
               experience and exposure in their university career.
             </p>
             <PipelineButton
+              buttonVariant="gradient"
               className="w-full md:w-fit"
               as={Link}
               href="https://forms.gle/FQSGmBqrso1DRoNK7"

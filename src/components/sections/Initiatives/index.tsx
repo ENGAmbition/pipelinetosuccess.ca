@@ -3,8 +3,8 @@ import TrophyIcon from "../../icons/TrophyIcon";
 import Image from "next/image";
 import NetworkIcon from "../../icons/NetworkIcon";
 import { GradientText } from "@/components/ui/GradientText";
-import { Button } from "@nextui-org/react";
-import Link from "next/link";
+import { Button, Link } from "@nextui-org/react";
+import { PipelineButton } from "@/components/ui/PipelineButton";
 
 const InitiativesSection: FC = (): JSX.Element => {
   return (
@@ -65,9 +65,9 @@ const InitiativesSection: FC = (): JSX.Element => {
               of Guelph. COMING WINTER 2024
             </p>
 
-            <Button className="mt-8 bg-brand-neutral-600 text-white">
+            <PipelineButton className="mt-8 bg-brand-neutral-600 text-white">
               Coming Winter 2024
-            </Button>
+            </PipelineButton>
           </div>
         </div>
       </div>

@@ -1,10 +1,9 @@
 "use client";
 
 import { FC, JSX } from "react";
-import BackgroundLineWave from "./BackgroundLineWave";
 import { GradientText } from "@/components/ui/GradientText";
 import { PipelineButton } from "@/components/ui/PipelineButton";
-import Link from "next/link";
+import { Link } from "@nextui-org/react";
 
 const UpdatesSection: FC = (): JSX.Element => {
   return (
@@ -32,7 +31,11 @@ const UpdatesSection: FC = (): JSX.Element => {
        * Input to enter email for signing up for updates
        */}
       <div className="mt-7 flex h-auto w-full flex-row items-center justify-center gap-2">
-        <PipelineButton as={Link} href="https://forms.gle/JvBFeRmVgc8wSxVp6">
+        <PipelineButton
+          buttonVariant="gradient"
+          as={Link}
+          href="https://forms.gle/JvBFeRmVgc8wSxVp6"
+        >
           Join Now
         </PipelineButton>
       </div>

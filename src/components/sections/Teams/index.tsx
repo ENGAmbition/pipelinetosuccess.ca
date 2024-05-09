@@ -5,7 +5,7 @@ import { PipelineButton } from "@/components/ui/PipelineButton";
 import { TeamCard } from "@/components/ui/TeamCard";
 import { GradientText } from "@/components/ui/GradientText";
 import { FC, JSX } from "react";
-import Link from "next/link";
+import { Link } from "@nextui-org/react";
 
 const TeamsSection: FC = (): JSX.Element => {
   return (
@@ -36,6 +36,7 @@ const TeamsSection: FC = (): JSX.Element => {
           icon={<PeerHelpIcon />}
           button={
             <PipelineButton
+              buttonVariant="gradient"
               className="rounded-full"
               as={Link}
               href="https://forms.gle/7VXzZwiS3NhdT2aj8"
@@ -55,6 +56,7 @@ const TeamsSection: FC = (): JSX.Element => {
           icon={<DNAIcon />}
           button={
             <PipelineButton
+              buttonVariant="gradient"
               className="rounded-full"
               as={Link}
               href="https://forms.gle/7VXzZwiS3NhdT2aj8"
@@ -74,6 +76,7 @@ const TeamsSection: FC = (): JSX.Element => {
           icon={<BrainIcon />}
           button={
             <PipelineButton
+              buttonVariant="gradient"
               className="rounded-full"
               as={Link}
               href="https://forms.gle/7VXzZwiS3NhdT2aj8"

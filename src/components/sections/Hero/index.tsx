@@ -2,7 +2,7 @@ import { FC } from "react";
 import Image from "next/image";
 import { GradientText } from "@/components/ui/GradientText";
 import { PipelineButton } from "@/components/ui/PipelineButton";
-import Link from "next/link";
+import { Link } from "@nextui-org/react";
 
 const HeroSection: FC = () => {
   return (
@@ -23,11 +23,11 @@ const HeroSection: FC = () => {
         </div>
 
         <div className="flex flex-wrap items-start justify-start gap-4">
-          <PipelineButton as={Link} href="#programs">
+          <PipelineButton as={Link} href="#programs" buttonVariant="gradient">
             Get Started
           </PipelineButton>
 
-          <PipelineButton buttonVariant="solid" as={Link} href="/announcements">
+          <PipelineButton as={Link} href="/announcements">
             See our latest updates!
           </PipelineButton>
         </div>
