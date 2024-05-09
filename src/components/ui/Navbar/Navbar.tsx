@@ -13,6 +13,8 @@ import {
   Link,
   LinkProps,
 } from "@nextui-org/react";
+import { hasAdminPermissions } from "@/lib/utils/permissions";
+import { SessionProvider, useSession } from "next-auth/react";
 
 /**
  * Navbar Component
@@ -24,7 +26,17 @@ import {
  * <Navbar />
  */
 const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
+  return (
+    <SessionProvider>
+      <Components />
+    </SessionProvider>
+  );
+};
+
+function Components() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { data: session } = useSession();
 
   const NavbarButton: FC<LinkProps> = (props): JSX.Element => (
     <div className="group relative flex flex-col items-center justify-center px-6 py-2">
@@ -45,6 +57,7 @@ const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
       position="sticky"
       maxWidth="full"
       height="100px"
+      className="z-[100]"
       isBlurred={false}
     >
       <NavbarContent justify="start" className="flex flex-row justify-between">
@@ -121,7 +134,7 @@ const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
             Updates
           </Link>
         </NavbarMenuItem>
-        <NavbarMenuItem>
+        <NavbarMenuItem className="flex flex-row gap-2">
           <PipelineButton
             buttonVariant="outlined"
             as={Link}
@@ -130,11 +143,21 @@ const Navbar: FC<HTMLNavbarProps> = (props): JSX.Element => {
           >
             Sign in
           </PipelineButton>
+          {session && hasAdminPermissions(session.user.permissions) && (
+            <PipelineButton
+              buttonVariant="outlined"
+              as={Link}
+              href="/dashboard/admin/users"
+              className="mt-4"
+            >
+              Manage Users
+            </PipelineButton>
+          )}
         </NavbarMenuItem>
       </NavbarMenu>
     </NextUINavbar>
   );
-};
+}
 
 /**
  * Export the component by default

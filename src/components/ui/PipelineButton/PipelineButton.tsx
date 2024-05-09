@@ -24,7 +24,7 @@ const PipelineButton: FC<ButtonProps> = (props): JSX.Element => {
    */
   if (buttonVariant === "outlined") {
     const className = cn(
-      "w-34 font-md h-12 rounded-lg border border-spruce-light bg-transparent px-6 py-3 font-poppins text-base text-spruce-default duration-300 ease-in-out hover:bg-spruce-light/50 disabled:opacity-50",
+      "w-34 font-md h-12 rounded-lg border border-spruce-light px-6 py-3 font-poppins text-base text-spruce-default duration-300 ease-in-out hover:bg-spruce-light/50 disabled:opacity-50",
       props.className,
     );
 

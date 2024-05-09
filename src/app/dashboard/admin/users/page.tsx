@@ -23,12 +23,15 @@ import { trpc } from "@/lib/trpc/client";
 import Provider from "@/lib/trpc/Provider";
 import { Permission } from "@/types/permission";
 import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
+import { Navbar } from "@/components/ui/Navbar";
 
 export default function Page() {
   return (
     <Provider>
       <SessionProvider>
         <NextUIProvider>
+          <Navbar />
+
           <Components />
         </NextUIProvider>
       </SessionProvider>
@@ -174,15 +177,13 @@ function Components() {
       {/**
        * Sidebar with the user profile and logout button
        */}
-      <div className="fixed z-50 flex min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4">
+      <div className="fixed z-50 hidden min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4 lg:flex">
         <div className="flex w-full flex-col items-start justify-start gap-12">
-          <div className="flex w-full flex-col items-center justify-center gap-1">
-            <PipelineLogoLong className="-m-7" />
+          <div className="flex w-full flex-col items-start justify-start gap-1">
+            <h3 className="text-2xl font-semibold text-black">Manage Users</h3>
 
-            <p className="w-full max-w-lg text-center text-base">
-              {session.user.email}
-            </p>
-            <p className="w-full max-w-lg truncate text-center text-xs text-brand-neutral-400">
+            <p className="w-full max-w-lg text-base">{session.user.email}</p>
+            <p className="w-full max-w-lg truncate text-xs text-brand-neutral-400">
               {session.user.id}
             </p>
           </div>
@@ -228,13 +229,13 @@ function Components() {
       {/**
        * Main Content
        */}
-      <section className="ml-80 flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12">
+      <section className="flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12 lg:ml-72">
         <div className="flex w-full flex-col items-start justify-start gap-2">
           <h1 className="text-center text-3xl font-bold md:text-4xl">
-            Admin Dashboard
+            Manage Users
           </h1>
           <p className="text-sm text-brand-neutral-400">
-            Manage users and other admin settings.
+            Manage and create users in the system.
           </p>
         </div>
 

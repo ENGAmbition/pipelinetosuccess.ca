@@ -6,7 +6,7 @@ const AboutSection: FC = (): JSX.Element => {
   return (
     <section
       id="about"
-      className="relative z-0 flex w-full flex-col items-center bg-white p-12 py-20"
+      className="relative z-10 flex w-full flex-col items-center justify-center bg-white p-12 py-20"
     >
       <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
         <h3 className="text-xs text-brand-neutral-600">About Us</h3>
@@ -20,7 +20,7 @@ const AboutSection: FC = (): JSX.Element => {
 
       <div className="mt-12 flex w-full flex-row items-center justify-center gap-12 lg:mt-16">
         <div className="flex w-full max-w-2xl flex-col items-start justify-start gap-6">
-          <div className="flex flex-col items-start justify-start gap-4">
+          <div className="flex flex-col gap-4">
             <h2 className="text-3xl font-semibold">About Us!</h2>
             <p className="text-left text-base leading-relaxed text-brand-neutral-600">
               Established by Katherine Yu, Pipeline to Success stands as a
@@ -54,8 +54,8 @@ const AboutSection: FC = (): JSX.Element => {
             />
           </div>
 
-          <div className="flex flex-col items-start justify-start gap-4">
-            <h2 className="text-3xl font-semibold ">Our Mission!</h2>
+          <div className="flex flex-col gap-4">
+            <h2 className="text-3xl font-semibold">Our Mission!</h2>
             <p className="text-left text-base leading-relaxed text-brand-neutral-600">
               Our mission is to create essential links that advance students
               towards their career ambitions. We provide a variety of programs

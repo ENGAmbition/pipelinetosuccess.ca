@@ -10,9 +10,9 @@ const UpdatesSection: FC = (): JSX.Element => {
   return (
     <section
       id="updates"
-      className="relative flex w-full flex-col items-center justify-center p-12 py-20"
+      className="relative z-10 flex flex-col items-center justify-center p-12 py-20"
     >
-      <BackgroundLineWave className="absolute left-0 top-0 -z-10" />
+      {/** <BackgroundLineWave className="absolute left-0 top-0 -z-10" /> */}
 
       {/**
        * Header
