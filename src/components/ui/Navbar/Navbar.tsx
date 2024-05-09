@@ -94,11 +94,7 @@ function Components() {
           </PipelineButton>
         </NavbarItem>
         <NavbarItem>
-          <PipelineButton
-            buttonVariant="blue-gradient"
-            as={Link}
-            href="/#programs"
-          >
+          <PipelineButton as={Link} href="/#programs">
             Get Started
           </PipelineButton>
         </NavbarItem>
@@ -130,21 +126,23 @@ function Components() {
             Updates
           </Link>
         </NavbarMenuItem>
-        <NavbarMenuItem className="flex flex-row gap-2">
+
+        <NavbarMenuItem className="mt-4 flex flex-row gap-2">
           <PipelineButton
             buttonVariant="solid"
             as={Link}
             href="/auth/signin"
-            className="mt-4"
+            size="md"
           >
             Sign in
           </PipelineButton>
+
           {session && hasAdminPermissions(session.user.permissions) && (
             <PipelineButton
               buttonVariant="solid"
               as={Link}
               href="/dashboard/admin/users"
-              className="mt-4"
+              size="md"
             >
               Manage Users
             </PipelineButton>

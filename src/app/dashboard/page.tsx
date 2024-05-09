@@ -65,7 +65,7 @@ function Components() {
   if (!session || !hasAdminPermissions(session.user.permissions)) {
     return (
       <main className="flex min-h-screen w-screen flex-col items-center justify-center p-12">
-        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6 bg-brand-neutral-50">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
           <div className="flex flex-col items-center gap-1">
             <h1 className="text-center text-4xl font-bold">
               Invalid permissions
