@@ -32,7 +32,7 @@ const UpdatesSection: FC = (): JSX.Element => {
        * Input to enter email for signing up for updates
        */}
       <div className="mt-7 flex h-auto w-full flex-row items-center justify-center gap-2">
-        <PipelineButton as={Link} href="/#">
+        <PipelineButton as={Link} href="https://forms.gle/JvBFeRmVgc8wSxVp6">
           Join Now
         </PipelineButton>
       </div>

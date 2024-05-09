@@ -33,7 +33,7 @@ function Components() {
     <>
       <Navbar />
 
-      <main className="flex min-h-screen w-screen flex-1 flex-col">
+      <main className="flex min-h-screen w-screen flex-col">
         <HeroSection />
         <ProgramsSection />
         <AboutSection />
@@ -41,8 +41,9 @@ function Components() {
         <TestimonialsSection />
         <TeamsSection />
         <UpdatesSection />
-        <FooterSection />
       </main>
+
+      <FooterSection />
     </>
   );
 }

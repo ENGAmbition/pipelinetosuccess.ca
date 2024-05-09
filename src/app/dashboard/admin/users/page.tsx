@@ -516,6 +516,7 @@ function Components() {
                           setMakeAdminStatus("loading");
 
                           await updatePermissions({
+                            auth: session.user.secret,
                             userId: user.id,
                             permissions: ["admin"],
                           })
@@ -637,6 +638,7 @@ function Components() {
                           setMakeAdminStatus("loading");
 
                           await updatePermissions({
+                            auth: session.user.secret,
                             userId: user.id,
                             permissions: [],
                           })

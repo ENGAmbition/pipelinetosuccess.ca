@@ -22,6 +22,7 @@ import { FC, JSX } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import { AnnouncementCardProps } from "./AnnouncementCard.types";
 import { trpc } from "@/lib/trpc/client";
+import { hasAdminPermissions } from "@/lib/utils/permissions";
 
 /**
  * AnnouncementCard Component
@@ -50,31 +51,35 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
           <div className="flex w-full items-center justify-between">
             <h3 className="text-2xl">{announcement.title}</h3>
 
-            <Dropdown>
-              <DropdownTrigger>
-                <Button className="bg-transparent" size="sm">
-                  <FaChevronDown />
-                </Button>
-              </DropdownTrigger>
+            {user && hasAdminPermissions(user.permissions) ? (
+              <Dropdown>
+                <DropdownTrigger>
+                  <Button className="bg-transparent" size="sm">
+                    <FaChevronDown />
+                  </Button>
+                </DropdownTrigger>
 
-              <DropdownMenu>
-                <DropdownSection>
-                  <DropdownItem
-                    href={`/dashboard/announcements/edit?id=${announcement.id}`}
-                  >
-                    Edit
-                  </DropdownItem>
+                <DropdownMenu>
+                  <DropdownSection>
+                    <DropdownItem
+                      href={`/dashboard/announcements/edit?id=${announcement.id}`}
+                    >
+                      Edit
+                    </DropdownItem>
 
-                  <DropdownItem
-                    className="text-danger"
-                    color="danger"
-                    onPress={onOpen}
-                  >
-                    Delete
-                  </DropdownItem>
-                </DropdownSection>
-              </DropdownMenu>
-            </Dropdown>
+                    <DropdownItem
+                      className="text-danger"
+                      color="danger"
+                      onPress={onOpen}
+                    >
+                      Delete
+                    </DropdownItem>
+                  </DropdownSection>
+                </DropdownMenu>
+              </Dropdown>
+            ) : (
+              <></>
+            )}
           </div>
 
           <p className="text-xs text-brand-neutral-400">
@@ -87,59 +92,64 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
           <p>{announcement.content}</p>
         </CardBody>
       </Card>
-      <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader className="flex flex-col gap-1">
-                Delete Announcement
-              </ModalHeader>
-              <ModalBody>
-                <p>
-                  Are you sure you want to delete the announcement{" "}
-                  <strong>{announcement.title}</strong>?
-                </p>
-              </ModalBody>
-              <ModalFooter>
-                <Button
-                  color="default"
-                  variant="light"
-                  onPress={onClose}
-                  disabled={status === "loading"}
-                  className="disabled:opacity-50"
-                >
-                  Close
-                </Button>
-                <Button
-                  color="danger"
-                  className="disabled:opacity-50"
-                  disabled={status === "loading"}
-                  onPress={() => {
-                    deleteAnnouncement({
-                      auth: user.secret,
-                      announcement: {
-                        id: announcement.id,
-                      },
-                    })
-                      .then(() => {
-                        onClose();
+
+      {user && hasAdminPermissions(user.permissions) ? (
+        <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+          <ModalContent>
+            {(onClose) => (
+              <>
+                <ModalHeader className="flex flex-col gap-1">
+                  Delete Announcement
+                </ModalHeader>
+                <ModalBody>
+                  <p>
+                    Are you sure you want to delete the announcement{" "}
+                    <strong>{announcement.title}</strong>?
+                  </p>
+                </ModalBody>
+                <ModalFooter>
+                  <Button
+                    color="default"
+                    variant="light"
+                    onPress={onClose}
+                    disabled={status === "loading"}
+                    className="disabled:opacity-50"
+                  >
+                    Close
+                  </Button>
+                  <Button
+                    color="danger"
+                    className="disabled:opacity-50"
+                    disabled={status === "loading"}
+                    onPress={() => {
+                      deleteAnnouncement({
+                        auth: user.secret,
+                        announcement: {
+                          id: announcement.id,
+                        },
                       })
-                      .catch(() => {
-                        onClose();
-                      });
-                  }}
-                >
-                  {status === "loading" ? (
-                    <Spinner size="sm" color="white" />
-                  ) : (
-                    "Delete"
-                  )}
-                </Button>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+                        .then(() => {
+                          onClose();
+                        })
+                        .catch(() => {
+                          onClose();
+                        });
+                    }}
+                  >
+                    {status === "loading" ? (
+                      <Spinner size="sm" color="white" />
+                    ) : (
+                      "Delete"
+                    )}
+                  </Button>
+                </ModalFooter>
+              </>
+            )}
+          </ModalContent>
+        </Modal>
+      ) : (
+        <></>
+      )}
     </>
   );
 };

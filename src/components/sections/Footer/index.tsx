@@ -52,7 +52,7 @@ const FooterSection: FC = (): JSX.Element => {
             <ul className="list-disc pl-4">
               <li>
                 <Link
-                  href="/#"
+                  href="/announcements"
                   className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   New
@@ -60,7 +60,7 @@ const FooterSection: FC = (): JSX.Element => {
               </li>
               <li>
                 <Link
-                  href="/#"
+                  href="/announcements"
                   className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Blog
@@ -128,7 +128,7 @@ const FooterSection: FC = (): JSX.Element => {
             <h3 className="text-xl font-medium">Stay up to date</h3>
 
             <Link
-              href="#updates"
+              href="https://forms.gle/JvBFeRmVgc8wSxVp6"
               className="text-sm text-brand-neutral-600 hover:underline"
             >
               Subscribe to our newsletter
@@ -150,10 +150,10 @@ const FooterSection: FC = (): JSX.Element => {
             Privacy Policy
           </Link>
           <Link
-            href="/terms-of-use"
+            href="/terms-of-service"
             className="text-sm text-brand-neutral-600 hover:underline"
           >
-            Terms of Use
+            Terms of Service
           </Link>
         </div>
       </div>

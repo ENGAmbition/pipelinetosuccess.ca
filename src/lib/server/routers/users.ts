@@ -47,8 +47,23 @@ export const usersRouter = {
    * permissions of the user. If they do not, we must return an error.
    */
   updatePermissions: publicProcedure
-    .input(z.object({ userId: z.string(), permissions: z.array(z.string()) }))
+    .input(
+      z.object({
+        auth: z.string(),
+        userId: z.string(),
+        permissions: z.array(z.string()),
+      }),
+    )
     .mutation(async ({ input }) => {
+      const authUser = await Prisma.getUserBySecret(input.auth);
+      if (!authUser) {
+        throw new Error("Unauthorized");
+      }
+
+      if (!hasAdminPermissions(authUser.permissions)) {
+        throw new Error("Unauthorized");
+      }
+
       const user = await Prisma.getUserPermissionsById(input.userId);
       if (!user) {
         throw new Error("User not found");
@@ -68,18 +83,6 @@ export const usersRouter = {
       }
 
       return { user: updatedUser };
-    }),
-
-  /**
-   * Get an user by their email. This is unsecure because it also fetches the users
-   * password. This tRPC endpoint is only for the next-auth credentials provider.
-   */
-  getUserByEmailUnsecure: publicProcedure
-    .input(z.object({ email: z.string() }))
-    .mutation(async ({ input }) => {
-      const user = await Prisma.getUserByEmailUnsecure(input.email);
-
-      return { user };
     }),
 
   /**

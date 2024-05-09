@@ -3,5 +3,5 @@ import { User } from "next-auth";
 
 export type AnnouncementCardProps = {
   announcement: Announcement;
-  user: User;
+  user?: User;
 };
