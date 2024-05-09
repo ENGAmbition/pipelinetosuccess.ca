@@ -224,9 +224,7 @@ function Components() {
        */}
       <section className="flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12 lg:ml-72">
         <div className="flex w-full flex-col items-start justify-start gap-2">
-          <h1 className="text-center text-3xl font-bold md:text-4xl">
-            Manage Users
-          </h1>
+          <h3 className="text-2xl font-semibold text-black">Admin Dashboard</h3>
           <p className="text-sm text-brand-neutral-400">
             Manage and create users in the system.
           </p>

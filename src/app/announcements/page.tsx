@@ -34,7 +34,7 @@ function Components() {
 
       <main className="flex min-h-screen w-screen flex-col gap-6 p-12">
         <div className="flex flex-col items-start justify-start gap-3">
-          <h1 className="text-4xl font-bold text-black lg:text-5xl">
+          <h1 className="text-4xl font-bold text-black sm:text-6xl xl:text-7xl">
             Stay <GradientText>Updated</GradientText>
           </h1>
           <p className="w-full max-w-3xl text-lg text-brand-neutral-600">

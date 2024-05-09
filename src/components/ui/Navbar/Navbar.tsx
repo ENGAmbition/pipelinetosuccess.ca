@@ -89,9 +89,15 @@ function Components() {
 
       <NavbarContent justify="end" className="hidden sm:flex">
         <NavbarItem>
-          <PipelineButton buttonVariant="solid" as={Link} href="/auth/signin">
-            Sign in
-          </PipelineButton>
+          {session && hasAdminPermissions(session.user.permissions) ? (
+            <PipelineButton buttonVariant="solid" as={Link} href="/dashboard">
+              Dashboard
+            </PipelineButton>
+          ) : (
+            <PipelineButton buttonVariant="solid" as={Link} href="/auth/signin">
+              Sign in
+            </PipelineButton>
+          )}
         </NavbarItem>
         <NavbarItem>
           <PipelineButton as={Link} href="/#programs">
@@ -128,14 +134,25 @@ function Components() {
         </NavbarMenuItem>
 
         <NavbarMenuItem className="mt-4 flex flex-row gap-2">
-          <PipelineButton
-            buttonVariant="solid"
-            as={Link}
-            href="/auth/signin"
-            size="md"
-          >
-            Sign in
-          </PipelineButton>
+          {session && hasAdminPermissions(session.user.permissions) ? (
+            <PipelineButton
+              buttonVariant="solid"
+              as={Link}
+              href="/dashboard"
+              size="md"
+            >
+              Dashboard
+            </PipelineButton>
+          ) : (
+            <PipelineButton
+              buttonVariant="solid"
+              as={Link}
+              href="/auth/signin"
+              size="md"
+            >
+              Sign in
+            </PipelineButton>
+          )}
 
           {session && hasAdminPermissions(session.user.permissions) && (
             <PipelineButton
