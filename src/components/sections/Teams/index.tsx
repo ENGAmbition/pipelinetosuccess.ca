@@ -10,14 +10,14 @@ const TeamsSection: FC = (): JSX.Element => {
   return (
     <section
       id="teams"
-      className="relative z-0 flex w-full flex-col items-center bg-brand-neutral-50 p-12 py-20"
+      className="relative z-10 flex w-full flex-col items-center bg-brand-neutral-50 p-12 py-20"
     >
-      <div className="z-0 flex flex-col items-center justify-center gap-1.5 text-center">
+      <div className="flex flex-col items-center justify-center gap-2 text-center">
         <h3 className="text-xs text-brand-neutral-600">Our Team</h3>
         <h2 className="text-4xl font-bold text-black">
           Join Our Wonderful <GradientText>Team!</GradientText>
         </h2>
-        <p className="mt-1.5 w-full max-w-lg text-brand-neutral-600">
+        <p className="mt-1 w-full max-w-lg text-brand-neutral-600">
           Seeking motivated individuals for diverse roles in our team. Open to
           students, professionals, and volunteers eager to contribute to our
           success. Explore opportunities and embrace challenges.
@@ -34,9 +34,7 @@ const TeamsSection: FC = (): JSX.Element => {
                  leave a lasting impression."
           icon={<PeerHelpIcon />}
           button={
-            <PipelineButton className="rounded-full font-poppins">
-              Apply Now
-            </PipelineButton>
+            <PipelineButton className="rounded-full">Apply Now</PipelineButton>
           }
         />
         <TeamCard
@@ -49,9 +47,7 @@ const TeamsSection: FC = (): JSX.Element => {
                  community."
           icon={<DNAIcon />}
           button={
-            <PipelineButton className="rounded-full font-poppins">
-              Apply Now
-            </PipelineButton>
+            <PipelineButton className="rounded-full">Apply Now</PipelineButton>
           }
         />
         <TeamCard
@@ -64,9 +60,7 @@ const TeamsSection: FC = (): JSX.Element => {
                 resources and workshops."
           icon={<BrainIcon />}
           button={
-            <PipelineButton className="rounded-full font-poppins">
-              Apply Now
-            </PipelineButton>
+            <PipelineButton className="rounded-full">Apply Now</PipelineButton>
           }
         />
       </div>

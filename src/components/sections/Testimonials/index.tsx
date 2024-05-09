@@ -11,12 +11,12 @@ const TestimonialsSection: FC = (): JSX.Element => {
     >
       {/** <BackgroundLineWave className="absolute left-0 top-0 -z-10" /> */}
 
-      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
+      <div className="flex w-full flex-col items-center gap-2 text-center">
         <h3 className="text-xs text-brand-neutral-600">Testimonials</h3>
         <h2 className="text-4xl font-bold text-black">
           Voices of <GradientText>Success</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-brand-neutral-600">
+        <p className="mt-1 max-w-2xl text-brand-neutral-600">
           Discover the powerful testimonials from our community, celebrating the
           transformative journey and success our programs inspire.
         </p>
@@ -25,7 +25,7 @@ const TestimonialsSection: FC = (): JSX.Element => {
       <div className="mt-16 flex w-full flex-col gap-16">
         <div className="flex w-full max-w-2xl gap-4 xl:max-w-4xl">
           <Image
-            src="/images/testimonials/profile-1.jpg"
+            src="/images/testimonials/profile-1.webp"
             alt="Profile of User 1"
             className="h-fit w-36 rounded-full"
             width={100}
@@ -76,7 +76,7 @@ const TestimonialsSection: FC = (): JSX.Element => {
           </div>
 
           <Image
-            src="/images/testimonials/profile-2.jpg"
+            src="/images/testimonials/profile-2.webp"
             alt="Profile of User 2"
             className="h-fit w-36 rounded-full"
             width={100}

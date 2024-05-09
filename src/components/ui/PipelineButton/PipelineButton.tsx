@@ -22,14 +22,16 @@ const PipelineButton: FC<ButtonProps> = (props): JSX.Element => {
   /**
    * Return the button with the outline
    */
-  if (buttonVariant === "outlined") {
-    const className = cn(
-      "w-34 font-md h-12 rounded-xl border border-spruce-light px-6 py-3 font-poppins text-base text-spruce-default duration-300 ease-in-out hover:bg-spruce-light/50 disabled:opacity-50",
-      props.className,
-    );
-
+  if (buttonVariant === "solid") {
     return (
-      <NextUIButton {...rest} className={className}>
+      <NextUIButton
+        size="lg"
+        {...rest}
+        className={cn(
+          "text-black duration-300 ease-in-out disabled:opacity-50",
+          props.className,
+        )}
+      >
         {props.children}
       </NextUIButton>
     );
@@ -38,13 +40,15 @@ const PipelineButton: FC<ButtonProps> = (props): JSX.Element => {
   /**
    * Return the button with the blue gradient
    */
-  const className = cn(
-    "w-34 font-md h-12 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 px-6 py-3 font-poppins text-base text-white duration-300 ease-in-out hover:from-sky-500 hover:to-blue-600 disabled:opacity-50",
-    props.className,
-  );
-
   return (
-    <NextUIButton {...rest} className={className}>
+    <NextUIButton
+      size="lg"
+      {...rest}
+      className={cn(
+        "bg-gradient-to-r from-sky-400 to-blue-500 text-white hover:from-sky-500 hover:to-blue-600 disabled:opacity-50",
+        props.className,
+      )}
+    >
       {props.children}
     </NextUIButton>
   );

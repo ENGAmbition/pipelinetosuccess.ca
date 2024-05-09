@@ -17,12 +17,12 @@ const UpdatesSection: FC = (): JSX.Element => {
       {/**
        * Header
        */}
-      <div className="flex w-full flex-col items-center justify-center gap-1.5 text-center">
+      <div className="flex w-full flex-col items-center justify-center gap-2 text-center">
         <h3 className="text-xs text-brand-neutral-600">Updates</h3>
         <h1 className="text-3xl font-semibold">
           Sign Up Now For <GradientText>Updates!</GradientText>
         </h1>
-        <p className="mt-1.5 max-w-lg text-brand-neutral-600">
+        <p className="mt-1 max-w-lg text-brand-neutral-600">
           Get the latest news, exclusive offers, and exciting announcements
           delivered straight to your inbox. Join our mailing list now!
         </p>
@@ -32,11 +32,7 @@ const UpdatesSection: FC = (): JSX.Element => {
        * Input to enter email for signing up for updates
        */}
       <div className="mt-7 flex h-auto w-full flex-row items-center justify-center gap-2">
-        <PipelineButton
-          as={Link}
-          href="#"
-          className="flex h-12 w-full max-w-32 flex-col items-center justify-center text-center font-poppins font-normal"
-        >
+        <PipelineButton as={Link} href="/#">
           Join Now
         </PipelineButton>
       </div>

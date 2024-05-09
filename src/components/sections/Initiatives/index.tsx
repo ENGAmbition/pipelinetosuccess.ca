@@ -9,21 +9,21 @@ const InitiativesSection: FC = (): JSX.Element => {
   return (
     <section
       id="initiatives"
-      className="relative z-0 flex w-full flex-col items-center gap-12 bg-brand-neutral-50 p-12 py-20"
+      className="relative z-10 flex w-full flex-col items-center gap-12 bg-brand-neutral-50 p-12 py-20"
     >
-      <div className="z-0 flex w-full flex-col items-center gap-1.5 text-center">
+      <div className="flex w-full flex-col items-center gap-2 text-center">
         <h3 className="text-xs text-brand-neutral-600">Initiatives</h3>
         <h2 className="text-4xl font-bold text-black">
           Expanding Horizons: Our <GradientText>Initiatives</GradientText>
         </h2>
-        <p className="mt-1.5 max-w-2xl text-brand-neutral-600">
+        <p className="mt-1 max-w-2xl text-brand-neutral-600">
           Explore our specialized initiatives that seamlessly connect academic
           learning with real-world application, preparing you for professional
           excellence.
         </p>
       </div>
 
-      <div className="grid items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:mt-16 lg:grid-cols-2">
+      <div className="flex flex-col items-center justify-items-center gap-12 pb-4 md:flex-row md:pb-12 lg:mt-16">
         <div className="w-full max-w-lg rounded-xl bg-gradient-to-l from-brand-neutral-950 via-[#3988F7] via-30% to-[#52CEE7] p-px sm:w-[500px]">
           <div className="relative left-px top-px flex flex-col items-start gap-y-2 rounded-xl bg-brand-neutral-50 p-8">
             <div className="flex flex-row items-center">
@@ -33,12 +33,12 @@ const InitiativesSection: FC = (): JSX.Element => {
               <NetworkIcon />
             </div>
 
-            <p className="text-md pt-2 text-brand-neutral-600 md:text-lg">
+            <p className="pt-2 text-brand-neutral-600 md:text-lg">
               Introductory Anki Workshop
             </p>
 
             <Image
-              src="/images/initiatives/workshop.png"
+              src="/images/initiatives/workshop.webp"
               className="pt-2"
               width={500}
               height={500}
@@ -51,17 +51,17 @@ const InitiativesSection: FC = (): JSX.Element => {
           <div className="relative bottom-px right-px flex flex-col items-center justify-start rounded-xl bg-brand-neutral-50 p-8">
             <TrophyIcon />
 
-            <h1 className="pr-4 pt-4 text-xl font-semibold md:text-2xl">
+            <h1 className="m-4 text-xl font-semibold md:text-2xl">
               Upcoming Initiatives
             </h1>
 
-            <p className="text-md mt-4 text-center text-brand-neutral-400 md:text-lg">
+            <p className="text-center text-brand-neutral-400 md:text-lg">
               We plan to host academic contests, to encourage scholarship in the
               basic sciences and recognize academic excellence at the University
               of Guelph. COMING WINTER 2024
             </p>
 
-            <Button className="text-md mt-12 rounded-xl bg-brand-neutral-600 px-6 py-4 text-white">
+            <Button className="mt-8 bg-brand-neutral-600 text-white">
               Coming Winter 2024
             </Button>
           </div>

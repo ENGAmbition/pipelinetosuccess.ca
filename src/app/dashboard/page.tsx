@@ -65,7 +65,7 @@ function Components() {
   if (!session || !hasAdminPermissions(session.user.permissions)) {
     return (
       <main className="flex min-h-screen w-screen flex-col items-center justify-center p-12">
-        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6">
+        <div className="flex w-full max-w-xl flex-col items-center justify-center gap-6 bg-brand-neutral-50">
           <div className="flex flex-col items-center gap-1">
             <h1 className="text-center text-4xl font-bold">
               Invalid permissions
@@ -93,11 +93,10 @@ function Components() {
       {/**
        * Sidebar with the user profile and logout button
        */}
-      <div className="fixed z-50 hidden min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4 lg:flex">
-        <div className="flex w-full flex-col items-start justify-start gap-12">
+      <div className="fixed left-0 top-0 z-50 hidden min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4 pt-28 lg:flex">
+        <div className="flex w-full flex-col items-start justify-start gap-4">
           <div className="flex w-full flex-col items-start justify-start gap-1">
             <h3 className="text-2xl font-semibold text-black">Dashboard</h3>
-
             <p className="w-full max-w-lg text-base">{session.user.email}</p>
             <p className="w-full max-w-lg truncate text-xs text-brand-neutral-400">
               {session.user.id}
@@ -105,15 +104,6 @@ function Components() {
           </div>
 
           <div className="flex w-full flex-col items-start justify-start gap-2">
-            <Button
-              href="/"
-              as={Link}
-              color="default"
-              className="w-full disabled:opacity-50"
-            >
-              Home
-            </Button>
-
             <Button
               color="default"
               className="w-full disabled:opacity-50"
