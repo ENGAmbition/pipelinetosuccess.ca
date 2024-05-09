@@ -8,7 +8,7 @@ const HeroSection: FC = () => {
   return (
     <section
       id="hero"
-      className="relative z-10 flex w-full flex-row items-center justify-start gap-12 bg-white p-12 py-20 xl:justify-center xl:gap-0 xl:-space-x-12"
+      className="relative z-10 flex w-full flex-row items-center justify-start gap-12 bg-white p-12 py-20 xl:justify-center xl:gap-0 xl:-space-x-40"
     >
       <div className="flex flex-col items-start justify-start gap-8">
         <div className="flex w-full max-w-xl flex-col items-start justify-start gap-2">

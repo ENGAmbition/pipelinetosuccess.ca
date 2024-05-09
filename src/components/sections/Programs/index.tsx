@@ -31,7 +31,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             width={489}
             height={300}
             alt="MCAT Image"
-            className="w-3/4 max-w-2xl sm:w-full"
+            className="w-3/4 max-w-lg sm:w-full"
           />
           <div className="flex w-full flex-initial flex-col gap-6">
             <h1 className="text-2xl font-bold text-black">
@@ -61,7 +61,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             width={489}
             height={300}
             alt="Clinical Experience Image"
-            className="w-3/4 max-w-2xl sm:w-full"
+            className="w-3/4 max-w-lg sm:w-full"
           />
 
           <div className="flex w-full max-w-2xl flex-initial flex-col gap-6">
@@ -92,7 +92,7 @@ const ProgramsSection: FC = (): JSX.Element => {
             width={489}
             height={300}
             alt="Pipeline Research Image"
-            className="w-3/4 max-w-2xl sm:w-full"
+            className="w-3/4 max-w-lg sm:w-full"
           />
 
           <div className="flex w-full max-w-2xl flex-initial flex-col gap-6">
