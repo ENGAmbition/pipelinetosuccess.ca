@@ -183,7 +183,10 @@ function Components() {
       <div className="fixed left-0 top-0 z-50 hidden min-h-screen w-72 flex-col items-start justify-between gap-6 border-r bg-white p-4 pt-28 lg:flex">
         <div className="flex w-full flex-col items-start justify-start gap-4">
           <div className="flex w-full flex-col items-start justify-start gap-1">
-            <h1 className="text-4xl font-bold sm:text-5xl">Manage Users</h1>
+            <h3 className="text-2xl font-semibold text-black">
+              Admin Dashboard
+            </h3>
+
             <p className="w-full max-w-lg text-base">{session.user.email}</p>
             <p className="w-full max-w-lg truncate text-xs text-brand-neutral-400">
               {session.user.id}
@@ -224,7 +227,7 @@ function Components() {
        */}
       <section className="flex min-h-screen w-full flex-col items-start justify-start gap-6 p-12 lg:ml-72">
         <div className="flex w-full flex-col items-start justify-start gap-2">
-          <h3 className="text-2xl font-semibold text-black">Admin Dashboard</h3>
+          <h1 className="text-4xl font-bold sm:text-5xl">Manage Users</h1>
           <p className="text-sm text-brand-neutral-400">
             Manage and create users in the system.
           </p>
