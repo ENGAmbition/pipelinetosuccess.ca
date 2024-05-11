@@ -144,16 +144,18 @@ function Components() {
         })}
       >
         <Input
+          {...register("title")}
           label="Title"
           placeholder="Enter the title of the announcement"
-          {...register("title")}
-          errorMessage={<p>{errors.title?.message as string}</p>}
+          isInvalid={!!errors.title}
+          errorMessage={errors.title?.message}
         />
         <Textarea
+          {...register("content")}
           label="Content"
           placeholder="Enter the content of the announcement"
-          {...register("content")}
-          errorMessage={<p>{errors.content?.message as string}</p>}
+          isInvalid={!!errors.content}
+          errorMessage={errors.content?.message}
         />
 
         <div className="flex w-full flex-col items-center justify-center gap-2 sm:flex-row">
