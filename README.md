@@ -25,6 +25,8 @@ Here's the video on how to make changes to the home page sections: https://youtu
 ## Final remarks
 I suggest you find a developer since this will streamline the editing process. Since I no longer have my team with me, if you need me to make changes, I'd have to consider it as freelance and charge money (I truly am sorry). Nonetheless, it was amazing working with you, and I truly appreciate your cooperation, passion, and enthusiasm for this project to be developed!
 
+If there's anything that's broken or missing, please let me know.
+
 All the best,
 Tristan
 
