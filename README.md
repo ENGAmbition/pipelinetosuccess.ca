@@ -1,6 +1,23 @@
 # pipelinetosuccess.ca
 Welcome to the website for Pipeline to Success!
 
+## For Pipeline to Success
+Thank you for letting us develop the website for you. Below is how you can make changes on your own!
+
+### Production vs. Development
+There are two main branches, `dev` and `main`. The `dev` branch is the development branch, and the `main` branch is the production branch. If you hire a developer, they should know the difference between these two things.
+
+If you want to make a change, and it automatically be updated on your site `pipelinetosuccess.ca`, make changes in the `main` branch (or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main)). If you just want to experiment, make changes in the `dev` branch (or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/dev)). If you decide later you want those experimental changes to update on your site, you can create and accept a pull request and the changes will be updated automatically. I've attached videos on how to switch between branches, create, and accept pull requests below.
+
+### Making changes to the home page
+All of the sections for the home page can be found [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main/src/components/sections). I've attached a video on how you can make changes below.
+
+## Final remarks
+I suggest you find a developer since this will streamline the editing process. Since I no longer have my team with me, if you need me to make changes, I'd have to consider it as freelance and charge money (I truly am sorry). Nonetheless, it was amazing working with you, and I truly appreciate your cooperation, passion, and enthusiasm for this project to be developed!
+
+All the best,
+Tristan
+
 ## Contributors
 A massive thanks to all of the Engineering Ambition team member for contributing to the project this semester!
 
