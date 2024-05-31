@@ -14,7 +14,7 @@ const HeroSection: FC = () => {
         <div className="flex w-full max-w-xl flex-col items-start justify-start gap-2">
           <h1 className="text-4xl font-bold text-black lg:text-5xl">
             Building <GradientText>Bridges</GradientText> from Academia to
-            Real-World <GradientText>Success</GradientText>
+            Real-World <GradientText>Success</GradientText> 
           </h1>
           <p className="text-xl text-brand-neutral-600">
             Empowering Guelph's students through practical experience and career
