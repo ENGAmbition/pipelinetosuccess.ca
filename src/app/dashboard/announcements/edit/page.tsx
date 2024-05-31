@@ -224,13 +224,15 @@ function Components() {
         <Input
           label="Title"
           placeholder="Enter the title of the announcement"
-          errorMessage={<p>{errors.title?.message as string}</p>}
+          isInvalid={!!errors.title}
+          errorMessage={errors.title?.message}
           {...register("title")}
         />
         <Textarea
           label="Content"
           placeholder="Enter the content of the announcement"
-          errorMessage={<p>{errors.content?.message as string}</p>}
+          isInvalid={!!errors.content}
+          errorMessage={errors.content?.message}
           {...register("content")}
         />
 
