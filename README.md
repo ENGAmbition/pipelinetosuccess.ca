@@ -9,6 +9,9 @@ There are two main branches, `dev` and `main`. The `dev` branch is the developme
 
 If you want to make a change, and it automatically be updated on your site `pipelinetosuccess.ca`, make changes in the `main` branch (or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main)). If you just want to experiment, make changes in the `dev` branch (or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/dev)). If you decide later you want those experimental changes to update on your site, you can create and accept a pull request and the changes will be updated automatically. I've attached videos on how to switch between branches, create, and accept pull requests below.
 
+#### How to switch between branches
+Here's the video on how to switch between `dev` and `main` branches: https://youtu.be/9qKTSjuIbg8
+
 ### Making changes to the home page
 All of the sections for the home page can be found [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main/src/components/sections). I've attached a video on how you can make changes below.
 
