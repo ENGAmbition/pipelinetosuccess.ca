@@ -9,6 +9,10 @@ There are two main branches, `dev` and `main`. The `dev` branch is the developme
 
 If you want to make a change, and it automatically be updated on your site `pipelinetosuccess.ca`, make changes in the `main` branch (or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main)). I've attached videos on how to switch between branches below.
 
+To verify if your changes were successful, you can check the deployments section on the home screen, or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/deployments)
+
+<img width="284" alt="Screenshot 2024-05-31 at 7 17 46 PM" src="https://github.com/ENGAmbition/pipelinetosuccess.ca/assets/75189508/93a4ff65-4d68-4549-aefd-b02acb5d3084">
+
 #### How to switch between branches
 Here's the video on how to switch between `dev` and `main` branches: https://youtu.be/9qKTSjuIbg8
 
