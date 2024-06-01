@@ -1,5 +1,10 @@
 import { FC, JSX } from "react";
-import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaInstagram,
+} from "react-icons/fa";
 import PipelineLogoLong from "@/components/icons/PipelineLogoLong";
 import { Link } from "@nextui-org/react";
 
@@ -19,7 +24,7 @@ const FooterSection: FC = (): JSX.Element => {
 
           <div className="flex flex-row items-start justify-start gap-3">
             <Link
-              href="https://www.facebook.com"
+              href="https://www.facebook.com/profile.php?id=61559885638318"
               target="_blank"
               rel="noreferrer"
               className="rounded-full p-2 hover:bg-gray-200"
@@ -27,7 +32,7 @@ const FooterSection: FC = (): JSX.Element => {
               <FaFacebookF size={24} />
             </Link>
             <Link
-              href="https://www.twitter.com"
+              href="https://x.com/pipelineguelph"
               target="_blank"
               rel="noreferrer"
               className="rounded-full p-2 hover:bg-gray-200"
@@ -35,12 +40,20 @@ const FooterSection: FC = (): JSX.Element => {
               <FaTwitter size={24} />
             </Link>
             <Link
-              href="https://www.linkedin.com"
+              href="https://www.linkedin.com/company/pipeline-to-success"
               target="_blank"
               rel="noreferrer"
               className="rounded-full p-2 hover:bg-gray-200"
             >
               <FaLinkedinIn size={24} />
+            </Link>
+            <Link
+              href="https://www.instagram.com/pipelineguelph"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full p-2 hover:bg-gray-200"
+            >
+              <FaInstagram size={24} />
             </Link>
           </div>
         </div>
@@ -68,15 +81,7 @@ const FooterSection: FC = (): JSX.Element => {
               </li>
               <li>
                 <Link
-                  href="/#"
-                  className="text-sm text-brand-neutral-600 hover:underline"
-                >
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#"
+                  href="https://www.youtube.com/@pipelineguelph"
                   className="text-sm text-brand-neutral-600 hover:underline"
                 >
                   Tutorials
@@ -145,7 +150,7 @@ const FooterSection: FC = (): JSX.Element => {
         <div className="mx-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
           <Link
             href="/privacy-policy"
-            className="mtext-sm text-brand-neutral-600 hover:underline"
+            className="text-sm text-brand-neutral-600 hover:underline"
           >
             Privacy Policy
           </Link>
