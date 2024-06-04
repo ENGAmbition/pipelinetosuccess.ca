@@ -220,8 +220,9 @@ function Components() {
             </PipelineButton>
             <Input
               type="search"
-              placeholder="Search"
-              className="w-full"
+              placeholder="Search for an announcement"
+              label="Search"
+              className="h-12 w-full"
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
@@ -245,6 +246,9 @@ function Components() {
                   updatedAt: new Date(announcement.updatedAt),
                 }}
                 user={session.user}
+                onDelete={async () => {
+                  router.refresh();
+                }}
               />
             );
           })
