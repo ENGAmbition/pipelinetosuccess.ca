@@ -4,7 +4,6 @@ import { FooterSection } from "@/components/sections";
 import { AnnouncementCard } from "@/components/ui/AnnouncementCard";
 import { GradientText } from "@/components/ui/GradientText";
 import { Navbar } from "@/components/ui/Navbar";
-import { PipelineButton } from "@/components/ui/PipelineButton";
 import Provider from "@/lib/trpc/Provider";
 import { trpc } from "@/lib/trpc/client";
 import { Link, NextUIProvider, Spinner } from "@nextui-org/react";

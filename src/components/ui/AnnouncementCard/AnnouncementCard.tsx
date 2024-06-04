@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   Card,
   CardBody,
   CardHeader,
@@ -17,6 +16,7 @@ import {
   ModalFooter,
   useDisclosure,
   Spinner,
+  Button,
 } from "@nextui-org/react";
 import { FC, JSX } from "react";
 import { FaChevronDown } from "react-icons/fa";
@@ -55,12 +55,12 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
             {user && hasAdminPermissions(user.permissions) ? (
               <Dropdown>
                 <DropdownTrigger>
-                  <PipelineButton className="bg-transparent" size="sm">
+                  <Button className="bg-transparent" size="sm">
                     <FaChevronDown />
-                  </PipelineButton>
+                  </Button>
                 </DropdownTrigger>
 
-                <DropdownMenu>
+                <DropdownMenu aria-label="Announcement Dropdown">
                   <DropdownSection>
                     <DropdownItem
                       href={`/dashboard/announcements/edit?id=${announcement.id}`}
@@ -130,6 +130,10 @@ const AnnouncementCard: FC<AnnouncementCardProps> = (props): JSX.Element => {
                         },
                       })
                         .then(() => {
+                          if (props.onDelete) {
+                            props.onDelete();
+                          }
+
                           onClose();
                         })
                         .catch(() => {
