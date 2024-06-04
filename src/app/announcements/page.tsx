@@ -4,11 +4,11 @@ import { FooterSection } from "@/components/sections";
 import { AnnouncementCard } from "@/components/ui/AnnouncementCard";
 import { GradientText } from "@/components/ui/GradientText";
 import { Navbar } from "@/components/ui/Navbar";
-import { PipelineButton } from "@/components/ui/PipelineButton";
 import Provider from "@/lib/trpc/Provider";
 import { trpc } from "@/lib/trpc/client";
 import { Link, NextUIProvider, Spinner } from "@nextui-org/react";
 import { SessionProvider } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { JSX } from "react";
 
 export default function Page(): JSX.Element {
@@ -27,6 +27,8 @@ export default function Page(): JSX.Element {
 
 function Components() {
   const { data: announcements } = trpc.getAllAnnouncementsQuery.useQuery();
+
+  const router = useRouter();
 
   return (
     <>
@@ -56,6 +58,9 @@ function Components() {
                 ...announcement,
                 updatedAt: new Date(announcement.updatedAt),
                 createdAt: new Date(announcement.createdAt),
+              }}
+              onDelete={async () => {
+                router.refresh();
               }}
             />
           ))

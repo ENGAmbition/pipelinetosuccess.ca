@@ -11,6 +11,19 @@ const nextConfig = {
       bodySizeLimit: "5mb",
     },
   },
+
+  rewrites: async () => {
+    return [
+      {
+        source: "/terms-of-service",
+        destination: "/PipelineTermsOfUse.html",
+      },
+      {
+        source: "/privacy-policy",
+        destination: "/PipelinePrivacyPolicy.html",
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
