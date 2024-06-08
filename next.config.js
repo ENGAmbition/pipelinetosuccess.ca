@@ -16,11 +16,11 @@ const nextConfig = {
     return [
       {
         source: "/terms-of-service",
-        destination: "/PipelineTermsOfUse.html",
+        destination: "/terms.html",
       },
       {
         source: "/privacy-policy",
-        destination: "/PipelinePrivacyPolicy.html",
+        destination: "/privacy.html",
       },
     ];
   },
