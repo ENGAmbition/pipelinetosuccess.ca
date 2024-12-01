@@ -16,7 +16,7 @@ const ProgramsSection: FC = (): JSX.Element => {
           Explore Our <GradientText>Programs!</GradientText>
         </h2>
         <p className="w-full max-w-xl text-brand-neutral-600">
-          Discover the possibilities within our exclusive PIPELINE programs,
+          Discover the possibilities within our exclusive Pipeline programs,
           each tailored to bridge the gap between academic theory and
           professional practice.
         </p>
