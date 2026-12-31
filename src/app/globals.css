@@ -178,14 +178,10 @@ h2 {
   font-size: 17px;
 }
 
-.nav .home {
-  flex: none;
-}
-
 .nav svg {
   display: block;
-  width: auto;
-  height: 40px;
+  width: 116px;
+  height: auto;
 }
 
 .nav div {
@@ -650,6 +646,13 @@ h2 {
 
 .add .result {
   grid-column: 1 / -1;
+}
+
+/* Keeps the logo away from the pipe on tablets */
+@media (min-width: 821px) and (max-width: 1200px) {
+  .nav svg {
+    width: 96px;
+  }
 }
 
 @media (max-width: 820px) {
