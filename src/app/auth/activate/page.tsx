@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { getMe } from "@/server/auth";
 import { isPending } from "@/server/permissions";
 
-export const metadata = { title: "Pick a password" };
+export const metadata = { title: "Set your new password" };
 
 export default async function ActivatePage() {
   const me = await getMe();
@@ -20,7 +20,7 @@ export default async function ActivatePage() {
 
   return (
     <>
-      <PageHeader title="Pick a password" />
+      <PageHeader title="Set your new password" />
       <main className="page">
         <ActivateForm />
       </main>

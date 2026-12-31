@@ -20,9 +20,9 @@ const SIDE_PADDING = 0.125;
 const TOP_PADDING = 0.3;
 const OPEN_TURN = Math.PI / 4;
 
-const BLUE = new Color(COLORS.blue);
-const YELLOW = new Color(COLORS.yellow);
-const NAVY = new Color(COLORS.navy);
+const ROYAL = new Color(COLORS.royal);
+const GOLD = new Color(COLORS.gold);
+const INK = new Color(COLORS.ink);
 const WHITE = new Color(COLORS.white);
 
 /** One of the boxes with a program's name on it. */
@@ -56,9 +56,8 @@ function addBox({ group, word, radius, front, pageWidth }: StationOptions) {
   const box = new Mesh(
     geometry,
     new MeshStandardMaterial({
-      color: COLORS.blue,
+      color: COLORS.royal,
       roughness: 0.6,
-      envMapIntensity: 0.32,
     }),
   );
 
@@ -78,7 +77,7 @@ function addValve({ group, valveAt, radius, isPhone }: StationOptions): Group {
   const size = radius * (isPhone ? 1.9 : 1.75);
   const valve = new Group();
   const material = new MeshStandardMaterial({
-    color: COLORS.red,
+    color: COLORS.gold,
     roughness: 0.32,
   });
   const spokeShape = new CylinderGeometry(size * 0.11, size * 0.11, size * 2);
@@ -109,8 +108,8 @@ export function addStation(options: StationOptions): Station {
       const angle = isPicked ? OPEN_TURN : 0;
 
       valve.rotation.z = MathUtils.lerp(valve.rotation.z, angle, ease);
-      box.material.color.lerp(isPicked ? YELLOW : BLUE, ease);
-      name.material.color.lerp(isPicked ? NAVY : WHITE, ease);
+      box.material.color.lerp(isPicked ? GOLD : ROYAL, ease);
+      name.material.color.lerp(isPicked ? INK : WHITE, ease);
     },
   };
 }

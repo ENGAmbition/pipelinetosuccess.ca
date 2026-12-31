@@ -6,9 +6,9 @@ import {
   type Group,
   InstancedMesh,
   LessDepth,
+  type Material,
   Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
   Object3D,
   SphereGeometry,
@@ -18,23 +18,10 @@ import {
 import { COLLAR, COLORS } from "./constants";
 import { type Corner, type Pipe } from "./pipe";
 
-const TUBE_STEP = 9;
-const TUBE_SIDES = 28;
+const TUBE_STEP = 14;
+const TUBE_SIDES = 20;
 const SHADOW_DEPTH = 3;
-const PLASTIC = { roughness: 0.45, envMapIntensity: 0.7 };
-
-export function createGlass(radius: number): MeshPhysicalMaterial {
-  return new MeshPhysicalMaterial({
-    color: COLORS.white,
-    transmission: 1,
-    thickness: radius * 0.5,
-    ior: 1.22,
-    roughness: 0.02,
-    envMapIntensity: 1.1,
-    attenuationColor: new Color("#8fc1ff"),
-    attenuationDistance: radius * 5,
-  });
-}
+const PLASTIC = { roughness: 0.45 };
 
 /** Flattens a shape onto the page, a bit down and to the right. */
 export function addShadow(
@@ -56,7 +43,7 @@ export function addShadow(
   }
 
   const material = new MeshBasicMaterial({
-    color: COLORS.navy,
+    color: COLORS.ink,
     transparent: true,
     opacity: 0.2,
     // Where shadows cross, only the first one shows
@@ -71,12 +58,16 @@ export function addTube(
   group: Group,
   { path }: Pipe,
   radius: number,
-  glass: MeshPhysicalMaterial,
+  glass: Material,
 ): void {
   const steps = Math.ceil(path.getLength() / TUBE_STEP);
   const geometry = new TubeGeometry(path, steps, radius, TUBE_SIDES);
 
-  group.add(new Mesh(geometry, glass));
+  const tube = new Mesh(geometry, glass);
+
+  // Before the shadows, so you don't see them through the glass
+  tube.renderOrder = -1;
+  group.add(tube);
   addShadow(group, geometry, radius);
 }
 
@@ -116,7 +107,10 @@ export function addJoints(
   radius: number,
 ): void {
   const geometry = new SphereGeometry(radius * 1.45, 36, 24);
-  const material = new MeshStandardMaterial({ ...PLASTIC, color: COLORS.blue });
+  const material = new MeshStandardMaterial({
+    ...PLASTIC,
+    color: COLORS.royal,
+  });
 
   joints.forEach((point) => {
     const joint = new Mesh(geometry, material);

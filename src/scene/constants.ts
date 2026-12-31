@@ -1,10 +1,12 @@
+/** The club's own colours, from their posters. The CSS has the same ones. */
 export const COLORS = {
-  blue: "#0b3df5",
-  navy: "#071a4d",
+  royal: "#184e95",
+  blue: "#3a68aa",
+  light: "#9bb3d4",
+  cream: "#eae6d9",
   white: "#ffffff",
-  yellow: "#ffd02e",
-  red: "#ff3b4e",
-  sky: "#7fb2ff",
+  gold: "#edbf51",
+  ink: "#0f2a52",
 };
 
 /** Screens this wide and under get the phone layout. The CSS uses it too. */

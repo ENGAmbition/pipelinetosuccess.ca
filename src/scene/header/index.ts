@@ -1,12 +1,14 @@
 import { type Group, MathUtils } from "three";
-import { addBeads } from "../beads";
+import { createBeads, getBeadSize } from "../beads";
 import { COLORS, PHONE, SPEED } from "../constants";
 import { addGround } from "../ground";
 import { type Corner, createTrack, layPipe } from "../pipe";
-import { addCollars, addTube, createGlass } from "../plumbing";
+import { createGlass } from "../glass";
+import { addCollars, addTube } from "../plumbing";
 import { type Pointer } from "../pointer";
 import { runScene, type StopScene, type World } from "../runScene";
 import { createPlacer, type Placer } from "../space";
+import { addSpheres } from "../spheres";
 
 const FRONT = 60;
 const JOINT_EVERY = 330;
@@ -40,20 +42,26 @@ function buildHeader(
   const pipe = layPipe([start, end], radius);
   const track = createTrack(pipe.path);
 
-  addGround(group, { top: 0, height }, width, COLORS.blue);
-  addTube(group, pipe, radius, createGlass(radius));
+  addGround(group, { top: 0, height }, width, COLORS.royal);
+  addTube(group, pipe, radius, createGlass());
   addCollars(group, planJoints(width, y, at), radius, () => COLORS.white);
 
-  const beads = addBeads({
-    group,
+  const beads = createBeads({
     radius,
     getRoute: () => [track],
     getBranch: () => 0,
     pointer,
   });
 
+  const spheres = addSpheres(group, getBeadSize(radius), beads.count);
+
   return {
-    update: (seconds, flow) => beads.move(SPEED * flow * seconds),
+    update: (seconds, flow, view) => {
+      beads.move(SPEED * flow * seconds);
+      spheres.start(view);
+      beads.draw(spheres);
+      spheres.finish();
+    },
   };
 }
 
