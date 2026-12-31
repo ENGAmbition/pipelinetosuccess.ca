@@ -52,7 +52,7 @@ It's on http://localhost:3000. `npm run check` runs the types, the linter and th
 - Every action in `src/server` checks who's asking. Do that in new ones too, because hiding a button doesn't stop anybody.
 - Superadmins can't be changed or removed on the site, only in the database.
 - `main` is the live site and `dev` is for trying things out.
-- Vercel builds `main` every time it changes. It needs the variables in `.env.example`, and the Neon integration fills in the database ones.
+- Vercel builds `main` every time it changes. It needs the variables in `.env.example`, and the Neon integration fills in the database ones. If you change one, redeploy, because the live site keeps the old values until then.
 
 ## Contributors
 
