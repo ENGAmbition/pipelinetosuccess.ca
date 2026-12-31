@@ -1,10 +1,11 @@
-const LETTER =
-  "M354 283H545C615 283 650 285 683 292C755 312 803 380 803 464C803 545 755 620 683 638C645 645 610 648 580 648H472V869H354ZM472 382V549H568C600 548 618 545 634 540C662 530 681 502 681 465C681 427 655 394 612 385C590 382 560 382 530 382Z";
+import letters from "@/content/logo.json";
 
 export function Logo() {
   return (
-    <svg viewBox="354 283 449 586" fill="currentColor" aria-hidden="true">
-      <path fillRule="evenodd" d={LETTER} />
+    <svg viewBox="80 60 1400 345" fill="currentColor" aria-hidden="true">
+      {letters.map(({ d, at }) => (
+        <path key={at + d.length} d={d} transform={`translate(${at})`} />
+      ))}
     </svg>
   );
 }
