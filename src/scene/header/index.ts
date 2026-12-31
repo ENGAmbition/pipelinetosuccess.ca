@@ -48,16 +48,16 @@ function buildHeader(
 
   const beads = createBeads({
     radius,
-    getRoute: () => [track],
-    getBranch: () => 0,
+    routes: [[track]],
+    getPicked: () => 0,
     pointer,
   });
 
-  const spheres = addSpheres(group, getBeadSize(radius), beads.count);
+  const spheres = addSpheres(group, getBeadSize(radius), beads.most);
 
   return {
     update: (seconds, flow, view) => {
-      beads.move(SPEED * flow * seconds);
+      beads.move(SPEED * flow * seconds, 1);
       spheres.start(view);
       beads.draw(spheres);
       spheres.finish();

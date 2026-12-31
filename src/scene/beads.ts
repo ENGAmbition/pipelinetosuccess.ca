@@ -18,25 +18,30 @@ const GROWTH = 0.42;
 const REACH = 7;
 
 /** The tracks a bead goes through, one after another. */
-export type GetRoute = (branch: number) => Track[];
+export type Route = Track[];
 
 interface Bead {
   stage: number;
   along: number;
-  branch: number;
+  /** Goes from 0 to 1 when it shows up. */
+  size: number;
+  color: Color;
 }
 
 interface BeadOptions {
   radius: number;
-  getRoute: GetRoute;
-  getBranch: () => number;
+  routes: Route[];
+  /** Which one of the routes they're going through right now. */
+  getPicked: () => number;
   pointer: Pointer;
   onFallOut?: () => void;
 }
 
 export interface Beads {
-  count: number;
-  move: (distance: number) => void;
+  /** How many there are when the longest route is full. */
+  most: number;
+  /** `ease` is how much closer new ones get to their full size. */
+  move: (distance: number, ease: number) => void;
   draw: (spheres: Spheres) => void;
 }
 
@@ -48,30 +53,36 @@ export function getBeadColor(index: number): Color {
   return BEAD_COLORS[(index * 7 + (index % 5)) % BEAD_COLORS.length];
 }
 
-function fillPipe(getRoute: GetRoute, branch: number, spacing: number): Bead[] {
-  const total = getRoute(branch).reduce((sum, { length }) => sum + length, 0);
+function countBeads(route: Route, spacing: number): number {
+  const total = route.reduce((sum, { length }) => sum + length, 0);
 
-  return Array.from({ length: Math.floor(total / spacing) }, (_, index) => ({
+  return Math.floor(total / spacing);
+}
+
+function fillRoute(route: Route, spacing: number): Bead[] {
+  return Array.from({ length: countBeads(route, spacing) }, (_, index) => ({
     stage: 0,
     along: index * spacing + ((index * 37) % 11),
-    branch,
+    size: 1,
+    color: getBeadColor(index),
   }));
 }
 
 /** The beads that are in the pipe. */
 export function createBeads({
   radius,
-  getRoute,
-  getBranch,
+  routes,
+  getPicked,
   pointer,
   onFallOut,
 }: BeadOptions): Beads {
-  const beads = fillPipe(getRoute, getBranch(), radius * SPACING);
+  const spacing = radius * SPACING;
   const spot = new Vector3();
+  let route = routes[getPicked()];
+  let beads = fillRoute(route, spacing);
 
   /** Moves a bead on to the next track once it's at the end of this one. */
   const settle = (bead: Bead): void => {
-    const route = getRoute(bead.branch);
     const { length } = route[bead.stage];
 
     if (bead.along <= length) {
@@ -86,11 +97,38 @@ export function createBeads({
       onFallOut?.();
     }
 
-    if (bead.stage <= 1) {
-      bead.branch = getBranch();
-    }
-
     settle(bead);
+  };
+
+  /** Spreads new beads out between the last one before the split and the first one after it. */
+  const fillBranch = (before: Bead[], after: Bead[]): Bead[] => {
+    const [feed, branch] = route;
+    const last = Math.max(0, ...before.map(({ along }) => along));
+    const first = Math.min(spacing, ...after.map(({ along }) => along));
+    const gap = feed.length - last + branch.length + first;
+    const spaces = Math.max(1, Math.round(gap / spacing));
+
+    return Array.from({ length: spaces - 1 }, (_, index) => {
+      const bead = {
+        stage: 0,
+        along: last + ((index + 1) * gap) / spaces,
+        size: 0,
+        color: getBeadColor(index),
+      };
+
+      settle(bead);
+
+      return bead;
+    });
+  };
+
+  /** Puts beads in the new branch right away, so you don't have to wait for them to get there. */
+  const switchRoute = (next: Route): void => {
+    const before = beads.filter(({ stage }) => stage === 0);
+    const after = beads.filter(({ stage }) => stage === next.length - 1);
+
+    route = next;
+    beads = [...before, ...fillBranch(before, after), ...after];
   };
 
   /** The ones next to your mouse grow a bit. */
@@ -101,17 +139,24 @@ export function createBeads({
   };
 
   return {
-    count: beads.length,
-    move: (distance) => {
+    most: Math.max(...routes.map((each) => countBeads(each, spacing))),
+    move: (distance, ease) => {
+      const next = routes[getPicked()];
+
+      if (next !== route) {
+        switchRoute(next);
+      }
+
       beads.forEach((bead) => {
         bead.along += distance;
+        bead.size += (1 - bead.size) * ease;
         settle(bead);
       });
     },
     draw: (spheres) => {
-      beads.forEach(({ branch, stage, along }, index) => {
-        readTrack(getRoute(branch)[stage], along, spot);
-        spheres.add(spot, getScale(spot), getBeadColor(index));
+      beads.forEach(({ stage, along, size, color }) => {
+        readTrack(route[stage], along, spot);
+        spheres.add(spot, getScale(spot) * size, color);
       });
     },
   };
