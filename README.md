@@ -1,49 +1,74 @@
 # pipelinetosuccess.ca
-Welcome to the website for Pipeline to Success!
 
-## For Pipeline to Success
-Thank you for letting us develop the website for you. Below is how you can make changes on your own!
+The website for Pipeline to Success, a student club at the University of Guelph. It's live at https://www.pipelinetosuccess.ca.
 
-### Production vs. Development
-There are two branches, `dev` and `main`. The `dev` branch is the development branch, and the `main` branch is the production branch. If you hire a developer, they should know the difference between these two things.
+![The site](docs/screenshot.png)
 
-### Making Changes
+It's built with Next.js, React, TypeScript and three.js, with Prisma and Postgres for the data. The site from before this one is in [pipelinetosuccess-2024](https://github.com/ENGAmbition/pipelinetosuccess-2024).
 
-#### How to switch between branches
-If you want to make a change, and it automatically be updated on your site `pipelinetosuccess.ca`, make changes in the `main` branch (or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main)). I've attached videos on how to switch between branches below.
+## Changing what it says
 
-https://youtu.be/9qKTSjuIbg8
+You can do these on GitHub. Open the file, press the pencil, make your change and commit it to `main`. The live site updates a couple minutes later.
 
-#### How to make changes to a home page section
-All of the sections for the home page can be found [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/tree/main/src/components/sections). I've attached a video on how you can make changes below.
+- Programs, quotes, roles and their forms: [src/content/home.ts](src/content/home.ts)
+- Menu and social links: [src/content/links.ts](src/content/links.ts)
+- Headings and the rest of the home page: [src/app/page.tsx](src/app/page.tsx)
+- Privacy policy and terms: [src/content/privacy.html](src/content/privacy.html) and [src/content/terms.html](src/content/terms.html)
 
-https://youtu.be/JNhaCLUec7E
+Announcements don't need any code. Sign in on the site and post them from the dashboard. You can add other people there too. They get a temporary password and pick their own the first time they sign in.
 
-#### Verifying the changes were successful
-To verify if your changes were successful, you can check the deployments section on the home screen, or [here](https://github.com/ENGAmbition/pipelinetosuccess.ca/deployments)
+## Run it
 
-<img width="284" alt="Screenshot 2024-05-31 at 7 17 46 PM" src="https://github.com/ENGAmbition/pipelinetosuccess.ca/assets/75189508/93a4ff65-4d68-4549-aefd-b02acb5d3084">
+You need Node 22 or newer, and your own Postgres.
 
-## Final remarks
-I suggest you find a developer since this will streamline the editing process. Since I no longer have my team with me, if you need me to make changes, I'd have to consider it as freelance and charge money (I truly am sorry). Nonetheless, it was amazing working with you, and I truly appreciate your cooperation, passion, and enthusiasm for this project to be developed!
+1. Copy `.env.example` to `.env` and fill it in.
+2. Start a database. With Docker, this one goes with `postgresql://postgres:postgres@localhost:5432/postgres`:
 
-If there's anything that's broken or missing, please let me know.
+```bash
+docker run --name pipeline-db -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres
+```
 
-All the best,
-Tristan
+3. Install, make the tables and start it:
+
+```bash
+npm install
+npx prisma migrate deploy
+npm run dev
+```
+
+It's on http://localhost:3000. `npm run check` runs the types, the linter and the formatter.
+
+## Where things are
+
+- `src/app`: the pages
+- `src/content`: the words and links
+- `src/components`: the parts the pages use
+- `src/scene`: the pipe. `home/plan.ts` is where it goes on the page.
+- `src/server`: sign-in and everything that touches the database
+
+## Good to know
+
+- The pipe reads where the text is and goes around it, so you can change the words and it still fits. Look at it on a phone after, though.
+- Every action in `src/server` checks who's asking. Do that in new ones too, because hiding a button doesn't stop anybody.
+- Superadmins can't be changed or removed on the site, only in the database.
+- `main` is the live site and `dev` is for trying things out.
 
 ## Contributors
-A massive thanks to all of the Engineering Ambition team member for contributing to the project this semester!
+
+A massive thanks to all of the Engineering Ambition team members who built the first version.
 
 ### Lead
+
 - Tristan Simpson @realTristan
 
-### Design Team
+### Design team
+
 - Mobeen Qasim @QasMob
 - Arpit @magnifiques
 - Mahibah Imran @mahiibah
 
-### Software Team 
+### Software team
+
 - Duaa Imran @duaaimran
 - Arpit @magnifiques
 - Faiz Mustansar @faizm10
@@ -52,27 +77,3 @@ A massive thanks to all of the Engineering Ambition team member for contributing
 - Mahibah Imran @mahiibah
 - Maya Saltzman @mayasaltzman
 - Moulik @Moulik-Budhiraja
-
-## Design
-This is the Figma design by @QasMob @magnifiques and @mahiibah visit it [here](https://www.figma.com/file/Nhsk6vb1hrUbarDwQvmcxn/Pipeline-to-Success-Project-(by-Mobeen%2C-Mahibah%2C-Arpit)?type=design&node-id=0%3A1&mode=design&t=mVoaT3BquP40qJmZ-1)
-
-## GitHub Workflow
-When making changes to the library, you should create a new branch for your changes.
-
-### Making Changes
-
-If you're making changes to a repo on GitHub, copy/paste the following commands when you're making your **first** commit:
-
-```
-git checkout -b "your-name/feature"
-git add .
-git commit -m "New Feature"
-git push --set-upstream origin "your-name/feature"
-git checkout dev
-```
-
-REPLACE `your-name/feature` with your name and the feature you're adding! If it's not your first commit, use `git push` rather than `git push --set-upstream origin your-name/feature`
-
-Then head over to the GitHub repo online and create a pull request from the branch you just created.
-
-After the first commit you don't need to copy/paste the above again, you can make commits as usual.
