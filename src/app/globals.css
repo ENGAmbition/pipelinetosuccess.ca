@@ -268,9 +268,9 @@ h2 {
   flex-direction: column;
   height: 100vh;
   height: 100svh;
-  min-height: 660px;
+  min-height: 700px;
   max-height: 1100px;
-  padding-top: 150px;
+  padding-top: 192px;
   padding-bottom: 56px;
 }
 

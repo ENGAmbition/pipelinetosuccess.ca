@@ -1,6 +1,6 @@
 import { type Group, Vector3 } from "three";
 import { getPickedProgram } from "@/components/pickedProgram";
-import { createBeads, getBeadColor, getBeadSize } from "../beads";
+import { createBeads, getBeadColor, getBeadSize, type Route } from "../beads";
 import { COLORS, SPEED, WORD_DEPTH } from "../constants";
 import { addGround } from "../ground";
 import { createPile, type Pile } from "../pile";
@@ -56,8 +56,8 @@ function getCollarColor({ y }: Vector3, { sections }: Layout): string {
   return isOnWhite ? COLORS.royal : COLORS.white;
 }
 
-/** Draws the glass and the joints, and gives you the way through for the beads. */
-function addPipes(group: Group, plan: Plan, layout: Layout) {
+/** Draws the glass and the joints, and gives you every way through for the beads. */
+function addPipes(group: Group, plan: Plan, layout: Layout): Route[] {
   const { radius } = plan;
   const lay = (points: Vector3[]) => layPipe(points, radius * BEND);
   const feed = lay(plan.feed);
@@ -83,9 +83,8 @@ function addPipes(group: Group, plan: Plan, layout: Layout) {
 
   const start = createTrack(feed.path);
   const end = createTrack(out.path);
-  const routes = branches.map(({ path }) => [start, createTrack(path), end]);
 
-  return (branch: number) => routes[branch];
+  return branches.map(({ path }) => [start, createTrack(path), end]);
 }
 
 function addStations(group: Group, plan: Plan, layout: Layout): Station[] {
@@ -137,15 +136,15 @@ export function buildHome(
   const pile = createEndPile(plan, layout);
   const beads = createBeads({
     radius: plan.radius,
-    getRoute: addPipes(group, plan, layout),
-    getBranch: getPickedProgram,
+    routes: addPipes(group, plan, layout),
+    getPicked: getPickedProgram,
     pointer,
     onFallOut: pile.drop,
   });
   const spheres = addSpheres(
     group,
     getBeadSize(plan.radius),
-    beads.count + pile.balls.length,
+    beads.most + pile.balls.length,
   );
 
   const showPicked = (ease: number): void => {
@@ -165,7 +164,7 @@ export function buildHome(
       target.add(
         spot.set(x, y, plan.front),
         PILE_GROWTH,
-        getBeadColor(beads.count + index),
+        getBeadColor(beads.most + index),
       );
     });
   };
@@ -174,14 +173,16 @@ export function buildHome(
 
   return {
     update: (seconds, flow, view) => {
+      // It still has to change when nothing's allowed to move
+      const ease = seconds === 0 ? 1 : 1 - Math.exp(-seconds * PICK_SPEED);
+
       movePile(seconds);
-      beads.move(SPEED * flow * seconds);
+      beads.move(SPEED * flow * seconds, ease);
       spheres.start(view);
       beads.draw(spheres);
       drawPile(spheres);
       spheres.finish();
-      // It still has to change when nothing's allowed to move
-      showPicked(seconds === 0 ? 1 : 1 - Math.exp(-seconds * PICK_SPEED));
+      showPicked(ease);
     },
   };
 }
