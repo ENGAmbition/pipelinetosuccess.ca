@@ -7,7 +7,7 @@ import { MAILING_LIST, QUOTES, ROLE_FORM, ROLES, VALUES } from "@/content/home";
 
 function Hero() {
   return (
-    <section className="hero blue">
+    <section className="hero royal">
       <h1>
         <Word>Pipeline</Word>
       </h1>
@@ -48,7 +48,7 @@ function About() {
 
 function Quotes() {
   return (
-    <section className="quotes white">
+    <section className="quotes cream">
       {QUOTES.map(({ text, from }) => (
         <figure key={from}>
           <blockquote className="lead">&quot;{text}&quot;</blockquote>
@@ -61,7 +61,7 @@ function Quotes() {
 
 function Team() {
   return (
-    <section className="team yellow" id="team">
+    <section className="team light" id="team">
       <h2>Help us run it</h2>
       <ul>
         {ROLES.map(({ name, text }) => (
@@ -86,7 +86,7 @@ function Team() {
 
 function SignUp() {
   return (
-    <section className="end blue">
+    <section className="end royal">
       <div>
         <h2>Hear about it first</h2>
         <p className="lead">

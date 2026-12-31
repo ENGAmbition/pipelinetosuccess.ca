@@ -31,8 +31,7 @@ export function ActivateForm() {
       }}
     >
       <p className="lead">
-        The one you signed in with is temporary. Pick your own and you&apos;re
-        in.
+        Choose a password to finish setting up your account.
       </p>
       <Field
         name="password"
@@ -46,7 +45,7 @@ export function ActivateForm() {
         isRequired
       />
       <button className="button" disabled={isBusy}>
-        {isBusy ? "Saving" : "Save it"}
+        {isBusy ? "Saving" : "Save password"}
       </button>
       <ResultLine result={result} />
     </form>

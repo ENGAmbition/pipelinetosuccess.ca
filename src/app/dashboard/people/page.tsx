@@ -10,7 +10,7 @@ export const metadata = { title: "People" };
 
 function describe(person: Person): string {
   if (isPending(person)) {
-    return "Hasn't picked a password yet";
+    return "Hasn't set a password yet";
   }
 
   if (isSuperadmin(person)) {

@@ -15,7 +15,7 @@ You can do these on GitHub. Open the file, press the pencil, make your change an
 - Headings and the rest of the home page: [src/app/page.tsx](src/app/page.tsx)
 - Privacy policy and terms: [src/content/privacy.html](src/content/privacy.html) and [src/content/terms.html](src/content/terms.html)
 
-Announcements don't need any code. Sign in on the site and post them from the dashboard. You can add other people there too. They get a temporary password and pick their own the first time they sign in.
+Announcements don't need any code. Sign in on the site and post them from the dashboard. You can add other people there too. They get a temporary password and set their own the first time they sign in.
 
 ## Run it
 

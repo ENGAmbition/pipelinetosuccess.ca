@@ -16,14 +16,18 @@ import { DISTANCE } from "./constants";
 import { createFlow } from "./flow";
 import { type Pointer, watchPointer } from "./pointer";
 import { createQuality } from "./quality";
+import { type View } from "./spheres";
 
 const LONGEST_FRAME = 0.05;
+
+/** Any brighter and the colours stop matching the ones on the page. */
+const ROOM_LIGHT = 0.45;
 
 export type StopScene = () => void;
 
 export interface World {
   /** Moves everything. `flow` is how fast the beads are going, where 1 is normal. */
-  update: (seconds: number, flow: number) => void;
+  update: (seconds: number, flow: number, view: View) => void;
 }
 
 interface SceneOptions {
@@ -62,6 +66,7 @@ function addLight(scene: Scene, renderer: WebGLRenderer): () => void {
   const sun = new DirectionalLight("#ffffff", 1.1);
 
   scene.environment = target.texture;
+  scene.environmentIntensity = ROOM_LIGHT;
   sun.position.set(-500, 900, 1200);
   scene.add(sun);
   room.dispose();
@@ -78,7 +83,11 @@ export function runScene({
   onReady,
 }: SceneOptions): StopScene {
   const isStill = matchMedia("(prefers-reduced-motion: reduce)");
-  const renderer = new WebGLRenderer({ canvas, antialias: true });
+  const renderer = new WebGLRenderer({
+    canvas,
+    antialias: true,
+    powerPreference: "high-performance",
+  });
   const scene = new Scene();
   const group = new Group();
   const camera = new PerspectiveCamera(40, 1, DISTANCE / 2, DISTANCE * 2);
@@ -105,12 +114,16 @@ export function runScene({
     const top = placeCanvas();
 
     camera.position.set(0, -top - canvas.clientHeight / 2, DISTANCE);
-    world.update(isStill.matches ? 0 : seconds, getFlow(seconds));
+    world.update(isStill.matches ? 0 : seconds, getFlow(seconds), {
+      top: -top,
+      bottom: -top - canvas.clientHeight,
+    });
     renderer.render(scene, camera);
   };
 
+  // Not the canvas itself, because that's still in its old spot when you jump down the page
   const isOnScreen = (): boolean => {
-    const { top, bottom } = canvas.getBoundingClientRect();
+    const { top, bottom } = watched.getBoundingClientRect();
 
     return bottom > 0 && top < innerHeight;
   };

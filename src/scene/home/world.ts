@@ -1,13 +1,15 @@
 import { type Group, Vector3 } from "three";
 import { getPickedProgram } from "@/components/pickedProgram";
-import { addBeads, getBeadSize } from "../beads";
+import { createBeads, getBeadColor, getBeadSize } from "../beads";
 import { COLORS, SPEED, WORD_DEPTH } from "../constants";
 import { addGround } from "../ground";
 import { createPile, type Pile } from "../pile";
 import { createTrack, layPipe } from "../pipe";
-import { addCollars, addJoints, addTube, createGlass } from "../plumbing";
+import { createGlass } from "../glass";
+import { addCollars, addJoints, addTube } from "../plumbing";
 import { type Pointer } from "../pointer";
 import { type World } from "../runScene";
+import { addSpheres, type Spheres } from "../spheres";
 import { addStation, type Station } from "../stations";
 import { addWord } from "../words";
 import { type Layout, readLayout } from "./layout";
@@ -23,35 +25,35 @@ const PAST_THE_ENDS = 2000;
 function addGrounds(group: Group, { sections, width }: Layout): void {
   const { hero, programs, about, quotes, team, end } = sections;
 
-  addGround(group, hero, width, COLORS.blue);
+  addGround(group, hero, width, COLORS.royal);
   addGround(group, programs, width, COLORS.white);
   addGround(group, about, width, COLORS.blue);
-  addGround(group, quotes, width, COLORS.white);
-  addGround(group, team, width, COLORS.yellow);
-  addGround(group, end, width, COLORS.blue);
+  addGround(group, quotes, width, COLORS.cream);
+  addGround(group, team, width, COLORS.light);
+  addGround(group, end, width, COLORS.royal);
 
   // For when you scroll too far
   addGround(
     group,
     { top: 1 - PAST_THE_ENDS, height: PAST_THE_ENDS },
     width,
-    COLORS.blue,
+    COLORS.royal,
   );
   addGround(
     group,
     { top: end.bottom, height: PAST_THE_ENDS },
     width,
-    COLORS.navy,
+    COLORS.ink,
   );
 }
 
-/** Blue joints where the page is white, and white ones on the colours. */
+/** Blue joints on white and cream, and white ones on the blues. */
 function getCollarColor({ y }: Vector3, { sections }: Layout): string {
   const isOnWhite = [sections.programs, sections.quotes].some(
     ({ top, bottom }) => -y > top && -y < bottom,
   );
 
-  return isOnWhite ? COLORS.blue : COLORS.white;
+  return isOnWhite ? COLORS.royal : COLORS.white;
 }
 
 /** Draws the glass and the joints, and gives you the way through for the beads. */
@@ -67,7 +69,7 @@ function addPipes(group: Group, plan: Plan, layout: Layout) {
     ...plan.extra.map(lay),
     out,
   ];
-  const glass = createGlass(radius);
+  const glass = createGlass();
   const rim = [out.path.getPoint(1), out.path.getPoint(0.99)] as const;
 
   drawn.forEach((pipe) => addTube(group, pipe, radius, glass));
@@ -133,15 +135,18 @@ export function buildHome(
 
   const stations = addStations(group, plan, layout);
   const pile = createEndPile(plan, layout);
-  const beads = addBeads({
-    group,
+  const beads = createBeads({
     radius: plan.radius,
     getRoute: addPipes(group, plan, layout),
     getBranch: getPickedProgram,
     pointer,
-    loose: pile.balls.length,
     onFallOut: pile.drop,
   });
+  const spheres = addSpheres(
+    group,
+    getBeadSize(plan.radius),
+    beads.count + pile.balls.length,
+  );
 
   const showPicked = (ease: number): void => {
     stations.forEach((station, index) => {
@@ -153,18 +158,28 @@ export function buildHome(
     if (scrollY + innerHeight > end.top - PILE_WAKES_UP) {
       pile.step(seconds, pointer);
     }
+  };
 
+  const drawPile = (target: Spheres): void => {
     pile.balls.forEach(({ x, y }, index) => {
-      beads.placeLoose(index, spot.set(x, y, plan.front), PILE_GROWTH);
+      target.add(
+        spot.set(x, y, plan.front),
+        PILE_GROWTH,
+        getBeadColor(beads.count + index),
+      );
     });
   };
 
   showPicked(1);
 
   return {
-    update: (seconds, flow) => {
+    update: (seconds, flow, view) => {
       movePile(seconds);
       beads.move(SPEED * flow * seconds);
+      spheres.start(view);
+      beads.draw(spheres);
+      drawPile(spheres);
+      spheres.finish();
       // It still has to change when nothing's allowed to move
       showPicked(seconds === 0 ? 1 : 1 - Math.exp(-seconds * PICK_SPEED));
     },

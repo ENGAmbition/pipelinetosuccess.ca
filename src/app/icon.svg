@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0b3df5" />
-  <path d="M22 54V29a9 9 0 0 1 9-9h23" fill="none" stroke="#fff" stroke-width="16" />
-  <circle cx="22" cy="42" r="4.5" fill="#ff3b4e" />
-  <circle cx="42" cy="20" r="4.5" fill="#ffd02e" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="178 176 800 800">
+  <linearGradient id="blue" x1="400" y1="308" x2="618" y2="643" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#2b6be4" />
+    <stop offset="1" stop-color="#0f2a40" />
+  </linearGradient>
+  <rect x="178" y="176" width="800" height="800" rx="180" fill="#fff" />
+  <path fill="url(#blue)" fill-rule="evenodd" d="M354 283H545C615 283 650 285 683 292C755 312 803 380 803 464C803 545 755 620 683 638C645 645 610 648 580 648H472V869H354ZM472 382V549H568C600 548 618 545 634 540C662 530 681 502 681 465C681 427 655 394 612 385C590 382 560 382 530 382Z" />
 </svg>

@@ -25,7 +25,7 @@ export async function DashboardPage({
 
   return (
     <div className="dashboard">
-      <header className="blue">
+      <header className="royal">
         <Nav links={LINKS}>
           <SignOutButton />
         </Nav>
