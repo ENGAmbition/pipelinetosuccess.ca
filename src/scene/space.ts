@@ -1,9 +1,14 @@
 import { Vector3 } from "three";
-import { DISTANCE } from "./constants";
+import { DISTANCE, PHONE } from "./constants";
+
+/** Phones don't get perspective, because it makes the big letters drift when you scroll. */
+export function isFlat(): boolean {
+  return innerWidth <= PHONE;
+}
 
 /** Things closer to you look bigger, so they're made a bit smaller to line up with the page. */
 export function getShrink(depth: number): number {
-  return (DISTANCE - depth) / DISTANCE;
+  return isFlat() ? 1 : (DISTANCE - depth) / DISTANCE;
 }
 
 export type Placer = (x: number, y: number, z?: number) => Vector3;

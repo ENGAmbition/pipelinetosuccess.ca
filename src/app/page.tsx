@@ -1,4 +1,5 @@
 import { Footer } from "@/components/Footer";
+import { Loader } from "@/components/Loader";
 import { Nav } from "@/components/Nav";
 import { PipeHome } from "@/components/PipeHome";
 import { ProgramPicker } from "@/components/ProgramPicker";
@@ -10,6 +11,7 @@ function Hero() {
     <section className="hero royal">
       <h1>
         <Word>Pipeline</Word>
+        <Loader />
       </h1>
       <div className="under">
         <p className="lead">

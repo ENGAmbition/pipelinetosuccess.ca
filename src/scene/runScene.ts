@@ -2,16 +2,15 @@ import {
   DirectionalLight,
   Group,
   InstancedMesh,
-  MathUtils,
   Mesh,
   type Material,
   type MeshBasicMaterial,
-  PerspectiveCamera,
   PMREMGenerator,
   Scene,
   WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { createCamera } from "./camera";
 import { DISTANCE } from "./constants";
 import { createFlow } from "./flow";
 import { type Pointer, watchPointer } from "./pointer";
@@ -37,6 +36,8 @@ interface SceneOptions {
   build: (group: Group, pointer: Pointer) => World;
   /** Puts the canvas where it needs to be, and says how far down the page that is. */
   placeCanvas: () => number;
+  /** Runs after every frame. */
+  onDraw?: (top: number) => void;
   onReady: () => void;
 }
 
@@ -59,7 +60,7 @@ function clear(group: Group): void {
   group.clear();
 }
 
-function addLight(scene: Scene, renderer: WebGLRenderer): () => void {
+function addLight(scene: Scene, renderer: WebGLRenderer) {
   const maker = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
   const target = maker.fromScene(room, 0.03);
@@ -72,7 +73,12 @@ function addLight(scene: Scene, renderer: WebGLRenderer): () => void {
   room.dispose();
   maker.dispose();
 
-  return () => target.dispose();
+  return {
+    remove: () => {
+      scene.remove(sun);
+      target.dispose();
+    },
+  };
 }
 
 export function runScene({
@@ -80,6 +86,7 @@ export function runScene({
   watched,
   build,
   placeCanvas,
+  onDraw,
   onReady,
 }: SceneOptions): StopScene {
   const isStill = matchMedia("(prefers-reduced-motion: reduce)");
@@ -90,13 +97,15 @@ export function runScene({
   });
   const scene = new Scene();
   const group = new Group();
-  const camera = new PerspectiveCamera(40, 1, DISTANCE / 2, DISTANCE * 2);
-  const disposeLight = addLight(scene, renderer);
+  const listeners = new AbortController();
   const pointer = watchPointer();
   const getFlow = createFlow(pointer);
   const checkQuality = createQuality(renderer);
+  let light = addLight(scene, renderer);
+  let camera = createCamera(canvas.clientWidth, canvas.clientHeight);
   let world: World;
-  let size = "";
+  let pageSize = "";
+  let canvasSize = "";
   let last = performance.now();
 
   scene.add(group);
@@ -105,9 +114,7 @@ export function runScene({
     const { clientWidth, clientHeight } = canvas;
 
     renderer.setSize(clientWidth, clientHeight, false);
-    camera.aspect = clientWidth / clientHeight;
-    camera.fov = MathUtils.radToDeg(2 * Math.atan(clientHeight / 2 / DISTANCE));
-    camera.updateProjectionMatrix();
+    camera = createCamera(clientWidth, clientHeight);
   };
 
   const draw = (seconds: number): void => {
@@ -119,6 +126,7 @@ export function runScene({
       bottom: -top - canvas.clientHeight,
     });
     renderer.render(scene, camera);
+    onDraw?.(top);
   };
 
   // Not the canvas itself, because that's still in its old spot when you jump down the page
@@ -128,33 +136,48 @@ export function runScene({
     return bottom > 0 && top < innerHeight;
   };
 
-  const rebuild = (): void => {
-    const now = `${watched.clientWidth} ${watched.clientHeight} ${canvas.clientHeight}`;
+  /** The canvas can change on its own, like when a phone's address bar hides. That's no reason to start over. */
+  const resize = (): void => {
+    const nextPage = `${watched.clientWidth} ${watched.clientHeight}`;
+    const nextCanvas = `${canvas.clientWidth} ${canvas.clientHeight}`;
 
-    if (now === size) {
+    if (nextPage === pageSize && nextCanvas === canvasSize) {
       return;
     }
 
-    size = now;
     fit();
-    clear(group);
-    world = build(group, pointer);
+
+    if (nextPage !== pageSize) {
+      clear(group);
+      world = build(group, pointer);
+    }
+
+    pageSize = nextPage;
+    canvasSize = nextCanvas;
     // Drawing right away stops it from flashing
     draw(0);
   };
 
-  const observer = new ResizeObserver(rebuild);
+  /** Phones throw the reflections out when they need the memory back. */
+  const relight = (): void => {
+    light.remove();
+    light = addLight(scene, renderer);
+  };
 
-  rebuild();
+  const observer = new ResizeObserver(resize);
+
+  resize();
   observer.observe(watched);
+  observer.observe(canvas);
+  canvas.addEventListener("webglcontextrestored", relight, listeners);
   renderer.setAnimationLoop((now) => {
     const seconds = Math.min((now - last) / 1000, LONGEST_FRAME);
 
     last = now;
 
     if (isOnScreen()) {
-      draw(seconds);
       checkQuality(seconds);
+      draw(seconds);
     }
   });
   onReady();
@@ -164,7 +187,8 @@ export function runScene({
     observer.disconnect();
     pointer.stop();
     clear(group);
-    disposeLight();
+    listeners.abort();
+    light.remove();
     renderer.dispose();
   };
 }

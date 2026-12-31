@@ -35,6 +35,9 @@ export function useScene(
     // Without 3D it's still a normal page
     start().catch((error: unknown) => {
       console.warn("The pipe couldn't be drawn", error);
+      target
+        .closest<HTMLElement>(".pipe-page")
+        ?.setAttribute("data-failed", "");
     });
 
     return () => {
