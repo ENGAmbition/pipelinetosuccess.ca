@@ -19,7 +19,7 @@ Announcements don't need any code. Sign in on the site and post them from the da
 
 ## Run it
 
-You need Node 22 or newer, and your own Postgres.
+You need Node 22, and your own Postgres.
 
 1. Copy `.env.example` to `.env` and fill it in.
 2. Start a database. With Docker, this one goes with `postgresql://postgres:postgres@localhost:5432/postgres`:
