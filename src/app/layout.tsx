@@ -1,48 +1,26 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import "@/styles/globals.css";
+import { type Metadata, type Viewport } from "next";
+import { Archivo } from "next/font/google";
+import "./globals.css";
 
-const poppins = Poppins({
+const archivo = Archivo({
   subsets: ["latin"],
-  display: "swap",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  axes: ["wdth"],
+  variable: "--archivo",
 });
 
+const NAME = "Pipeline to Success";
+const DESCRIPTION =
+  "A student club at the University of Guelph that helps you get into clinics, research and MCAT prep.";
+
 export const metadata: Metadata = {
-  title: "Pipeline to Success",
-  description:
-    "Pipeline to Success is a non-profit organization at the University of Guelph.",
-  keywords: [
-    "pipeline to success",
-    "non-profit",
-    "organization",
-    "student",
-    "university",
-    "guelph",
-    "MCAT",
-    "mastery",
-    "clinical",
-    "experience",
-    "research",
-    "volunteer",
-    "connect",
-    "training",
-    "healthcare",
-    "initiative",
-    "opportunities",
-    "departments",
-    "exposure",
-    "workshops",
-    "seminars",
-    "resources",
-  ],
-  authors: [
-    {
-      name: "Pipeline to Success",
-      url: "https://pipelinetosuccess.ca",
-    },
-  ],
+  metadataBase: new URL("https://www.pipelinetosuccess.ca"),
+  title: { default: NAME, template: `%s | ${NAME}` },
+  description: DESCRIPTION,
+  openGraph: { title: NAME, description: DESCRIPTION, siteName: NAME },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#0b3df5" };
 
 export default function RootLayout({
   children,
@@ -50,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,73 +1,34 @@
-// prisma/schema.prisma
 datasource db {
   provider  = "postgresql"
-  url       = env("POSTGRES_PRISMA_URL") // uses connection pooling
-  directUrl = env("POSTGRES_URL_NON_POOLING") // uses a direct connection
+  url       = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
 generator client {
   provider = "prisma-client-js"
 }
 
-//
-// The User model
-//
-// This will be used to store the users of the application
-//
 model User {
-  //
-  // Unique identifiers for the user
-  //
   id          String   @id @unique @default(uuid())
+  /// The old site signed requests with this. Nothing uses it anymore, but the column's still there.
   secret      String   @unique @default(uuid())
   email       String   @unique
-  //
-  // When the user was created and last updated. Also who created the user
-  //
   createdAt   DateTime @default(now())
   updatedAt   DateTime @default(now()) @updatedAt
+  /// The email of whoever added them
   createdBy   String?
-  //
-  // We store the users encrypted password (bcrypt)
-  //
+  /// A bcrypt hash
   password    String
-  //
-  // Store the users permissions
-  //
-  // These can be: Admin, SuperAdmin, Default: []
-  //
+  /// "pending" until they pick their own password, then "admin". "superadmin" can't be removed on the site.
   permissions String[] @default(["pending"])
 }
 
-// SQL Command to create a new user with the "superadmin" permission
-// INSERT INTO "User" (id, secret, email, password, permissions) VALUES ('49e9432247be586b6dc6ebba77c2eadb4dee0c72f9b937aeed659b1231762d81', 'b32c8cbd65593d84ffe639be107f916ac275ee45b21886099680bacce9c9bb7c', 'tristan@simpsonresearch.ca', '$2a$12$7fu7ZSKNt72OqhQnMwznBeraOoJECl1tjgq.5AtEAPw2ZjK/Jjfn2', '{"superadmin"}');
-
-//
-// The Announcement model
-//
-// This will be used to store the announcements that are created by 
-// admins and shown to frontend users
-//
 model Announcement {
-  //
-  // Unique identifiers for the announcement
-  //
   id        String   @id @unique @default(uuid())
-  //
-  // Modifyable fields for the announcement
-  //
   title     String
   content   String
-  //
-  // The date the announcement was created and last updated
-  //
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  //
-  // The author that wrote the announcement
-  //
+  /// The email of whoever wrote it
   author    String
 }
-
-// npx prisma generate
-// npx prisma migrate dev --name init

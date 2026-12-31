@@ -1,49 +1,119 @@
-"use client";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
+import { PipeHome } from "@/components/PipeHome";
+import { ProgramPicker } from "@/components/ProgramPicker";
+import { Word } from "@/components/Word";
+import { MAILING_LIST, QUOTES, ROLE_FORM, ROLES, VALUES } from "@/content/home";
 
-import {
-  HeroSection,
-  ProgramsSection,
-  AboutSection,
-  InitiativesSection,
-  TestimonialsSection,
-  TeamsSection,
-  UpdatesSection,
-  FooterSection,
-} from "@/components/sections";
-import { Navbar } from "@/components/ui/Navbar";
-import Provider from "@/lib/trpc/Provider";
-import { NextUIProvider } from "@nextui-org/react";
-import { SessionProvider } from "next-auth/react";
-import { JSX } from "react";
-
-export default function Page(): JSX.Element {
+function Hero() {
   return (
-    <Provider>
-      <NextUIProvider>
-        <SessionProvider>
-          <Components />
-        </SessionProvider>
-      </NextUIProvider>
-    </Provider>
+    <section className="hero blue">
+      <h1>
+        <Word>Pipeline</Word>
+      </h1>
+      <div className="under">
+        <p className="lead">
+          Get from class to the clinic, the lab and the MCAT.
+        </p>
+        <a className="button" href="#programs">
+          Pick a program
+        </a>
+      </div>
+    </section>
   );
 }
 
-function Components() {
+function Programs() {
   return (
-    <>
-      <Navbar />
+    <section className="programs white" id="programs">
+      <h2>Where do you want to go?</h2>
+      <ProgramPicker />
+    </section>
+  );
+}
 
-      <main className="flex min-h-screen w-screen flex-col">
-        <HeroSection />
-        <ProgramsSection />
-        <AboutSection />
-        <InitiativesSection />
-        <TestimonialsSection />
-        <TeamsSection />
-        <UpdatesSection />
+function About() {
+  return (
+    <section className="about blue" id="about">
+      {VALUES.map((value) => (
+        <Word key={value}>{value}</Word>
+      ))}
+      <p className="lead">
+        By Gryphons, for Gryphons. We&apos;re an official student organization
+        at Guelph, and we get you real experience before you graduate.
+      </p>
+    </section>
+  );
+}
+
+function Quotes() {
+  return (
+    <section className="quotes white">
+      {QUOTES.map(({ text, from }) => (
+        <figure key={from}>
+          <blockquote className="lead">&quot;{text}&quot;</blockquote>
+          <figcaption>{from}</figcaption>
+        </figure>
+      ))}
+    </section>
+  );
+}
+
+function Team() {
+  return (
+    <section className="team yellow" id="team">
+      <h2>Help us run it</h2>
+      <ul>
+        {ROLES.map(({ name, text }) => (
+          <li key={name}>
+            <h3>{name}</h3>
+            <div>
+              <p>{text}</p>
+              <a
+                className="button small dark"
+                href={ROLE_FORM}
+                aria-label={`Apply for ${name}`}
+              >
+                Apply
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SignUp() {
+  return (
+    <section className="end blue">
+      <div>
+        <h2>Hear about it first</h2>
+        <p className="lead">
+          New sessions and openings, straight to your inbox.
+        </p>
+        <a className="button" href={MAILING_LIST}>
+          Join the mailing list
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <div className="pipe-page">
+      <PipeHome />
+      <Nav />
+      <main>
+        <Hero />
+        <Programs />
+        <About />
+        <Quotes />
+        <Team />
+        <SignUp />
       </main>
-
-      <FooterSection />
-    </>
+      <Footer />
+    </div>
   );
 }
